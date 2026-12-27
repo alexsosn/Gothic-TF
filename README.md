@@ -26,9 +26,15 @@ F, E = api.F, api.E
 
 ## Text-Fabric browser
 
-After building locally, run `text-fabric alexsosn/Gothic-TF:clone` from a conventional Text-Fabric clone location (`~/github/alexsosn/Gothic-TF`). The app configuration is in `app/config.yaml`. The dataset is currently available as a CI artifact; a persistent repository copy is pending.
+Clone the repository (the validated TF dataset is included), then run `text-fabric alexsosn/Gothic-TF:clone` from a conventional Text-Fabric clone location (`~/github/alexsosn/Gothic-TF`). The app configuration is in `app/config.yaml`. The native dataset is published in [`tf/ud-1.0`](tf/ud-1.0).
 
 See the [feature reference](docs/features.md) for BHSA-compatible aliases, original annotations and limitations.
+
+## Static web browser
+
+The initial client-side browser is in `site/`. Enable GitHub Actions as the Pages source under Settings → Pages, then run the **Deploy corpus browser** workflow manually. Intended URL: https://alexsosn.github.io/Gothic-TF/. Deployment and browser tests are pending.
+
+For local development, run `python export_web.py` followed by `python -m http.server 8000 --directory site`, then open http://localhost:8000/.
 
 ## Model
 
