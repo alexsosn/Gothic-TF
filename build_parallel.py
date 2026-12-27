@@ -98,8 +98,8 @@ def build(source, target, output, lemma_recovery=False):
             if t.get("antecedent-id"):
                 relations.append(("antecedent",t.get("antecedent-id"),"antecedent"))
             relations.extend(("slash",s.attrib["target-id"],s.attrib["relation"]) for s in t.findall("slash"))
-            for feature,target,label in relations:
-                dest = nodes[kind,target]
+            for feature,target_id,label in relations:
+                dest = nodes[kind,target_id]
                 targets = ef[prefix+"_"+feature].setdefault(node,{})
                 assert dest not in targets or targets[dest]==label
                 targets[dest] = label
