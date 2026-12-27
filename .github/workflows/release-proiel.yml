@@ -1,0 +1,47 @@
+name: Package native PROIEL
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - convert_proiel.py
+      - .github/workflows/release-proiel.yml
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install text-fabric==13.1.0
+      - run: python convert_proiel.py --source-only --output local/proiel-source
+      - name: Validate and package standalone PROIEL
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from tf.fabric import Fabric
+          import hashlib,json,zipfile
+          root=Path("local/proiel-source")
+          a=Fabric(locations=str(root),silent="deep").loadAll()
+          assert a and len(a.F.otype.s("token"))==57211
+          assert len(a.F.otype.s("sentence"))==5457
+          assert not a.F.otype.s("ud_link")
+          files=[p for p in sorted(root.glob("*.tf")) if p.is_file()]
+          assert not any(p.name in ("ud_slot.tf","ud_part.tf") for p in files)
+          source=Path("sources/proiel/gothic-nt.xml")
+          manifest=dict(source="https://github.com/proiel/proiel-treebank",revision="8e388967a1335ed12335ddc655fe46993ee7d57a",source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),license="CC BY-NC-SA 4.0",features={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
+          out=Path("dist");out.mkdir()
+          archive=out/"Gothic-TF-proiel-source-1.0.zip"
+          with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED) as z:
+              for p in files:z.write(p,"tf/proiel-source-1.0/"+p.name)
+              z.writestr("SOURCE.json",json.dumps(manifest,indent=2))
+              z.writestr("LICENSE.md","Derived from PROIEL treebank, pinned revision in SOURCE.json. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/ . Conversion to Text-Fabric; original token attributes and labeled edges retained. Cite Haug and Jøhndal (2008), Creating a Parallel Treebank of the Old Indo-European Bible Translations, LaTeCH, pp. 27–34, and Project Wulfila for Gothic text and tokenization. No UD-derived correspondence nodes included.")
+          (out/"SHA256SUMS").write_text(hashlib.sha256(archive.read_bytes()).hexdigest()+"  "+archive.name+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proiel-source-release-candidate
+          path: dist/
+          if-no-files-found: error
