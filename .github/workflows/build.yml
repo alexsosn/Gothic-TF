@@ -21,6 +21,7 @@ jobs:
       - run: python validate_ud.py
       - run: python inspect_proiel.py
       - run: python align_proiel.py
+      - run: python convert_proiel.py
       - uses: actions/upload-artifact@v4
         with:
           name: gothic-tf-ud
