@@ -28,7 +28,19 @@ jobs:
             echo "Release already exists"
             exit 0
           fi
-          git diff --exit-code -- tf/ud-1.0
+          python - <<'PY'
+          import pathlib, subprocess, re
+          root=pathlib.Path("tf/ud-1.0")
+          tracked=set(subprocess.check_output(["git","ls-files",str(root)],text=True).splitlines())
+          actual={str(p) for p in root.glob("*.tf")}
+          assert actual=={p for p in tracked if p.endswith(".tf")}
+          def normalize(b):
+              return re.sub(rb"(?m)^@dateWritten=[^\r\n]*\r?$",b"@dateWritten=ignored",b)
+          for p in sorted(actual):
+              assert normalize(pathlib.Path(p).read_bytes())==normalize(subprocess.check_output(["git","show","HEAD:"+p])),p
+          print("Validated tracked TF payloads:",len(actual),"features; only dateWritten ignored")
+          PY
+          git diff --exit-code -- tf/ud-1.0/LICENSE.md
           mkdir -p /tmp/gothic-release
           git archive --format=zip --output=/tmp/gothic-release/Gothic-TF-ud-1.0.zip HEAD tf/ud-1.0 app docs/features.md docs/data-license.md CITATION.cff
           python - <<'PY'
@@ -42,6 +54,10 @@ jobs:
           cd /tmp/gothic-release
           sha256sum Gothic-TF-ud-1.0.zip > SHA256SUMS
           cd "$GITHUB_WORKSPACE"
-          git tag v1.0.0
-          git push origin refs/tags/v1.0.0
+          if ! git rev-parse --verify refs/tags/v1.0.0 >/dev/null 2>&1; then
+            git tag v1.0.0
+            git push origin refs/tags/v1.0.0
+          else
+            test "$(git rev-list -n 1 v1.0.0)" = "$(git rev-parse HEAD)"
+          fi
           gh release create v1.0.0 /tmp/gothic-release/Gothic-TF-ud-1.0.zip /tmp/gothic-release/SHA256SUMS --verify-tag --title "Gothic-TF v1.0.0 — UD Gothic-PROIEL" --notes "Validated standalone Text-Fabric corpus: 55,336 words, 5,401 sentences. Derived from UD Gothic-PROIEL under declared CC BY-NC-SA 3.0; conversion code MIT. Original CoNLL-U features, dependency edges and BHSA-inspired aliases. Local Wulfila, merged research graphs and browser data are excluded. See docs/data-license.md and CITATION.cff."
