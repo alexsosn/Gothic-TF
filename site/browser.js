@@ -210,7 +210,18 @@ function showManuscript(t){
  }
  });
 }
+let inspectorTrigger=null;
+function openInspector(form,lemma,features){
+ const panel=$("word-overview");panel.replaceChildren();
+ element("strong",form,panel);element("p",lemma||"No lemma",panel);
+ element("small",features.filter(Boolean).join(" · "),panel);
+ inspectorTrigger=document.activeElement;
+ $("inspector").classList.add("is-open");
+}
+$("inspector-close").onclick=()=>{$("inspector").classList.remove("is-open");if(inspectorTrigger?.isConnected)inspectorTrigger.focus();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("inspector").classList.contains("is-open"))$("inspector-close").click();});
 function inspect(t,s) {
+  openInspector(script(t),t.lemma,[t.upos,...Object.entries(t).filter(([k])=>k.startsWith("morph_")).map(([k,v])=>k.slice(6)+": "+v)]);
   const head = s.tokens.find(x=>t.heads.includes(x.id));
   const dependents = s.tokens.filter(x=>x.heads.includes(t.id));
   const fields = Object.entries(t).filter(([k])=>k!=="heads").map(([k,v])=>k+": "+v);
