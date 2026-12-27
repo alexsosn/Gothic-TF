@@ -33,8 +33,9 @@ const WulfilaDictionary=(()=>{
    const b=element("button",bothScripts(e.head)+" · "+e.id,a);b.type="button";b.onclick=()=>open(e.id);
    element("p",e.l.pos.join(", ")+" · "+index[e.id].count+" candidate token occurrences",a);
    if(e.score!==undefined)element("small","Text similarity: "+e.score.toFixed(3),a);
-   element("p","English: "+(GothicEnglish.glosses(e.english).slice(0,4).join("; ")||"No Wiktionary spelling match"),a);
-   element("p",e.gloss.trim()?"Streitberg (German): "+e.gloss.trim().slice(0,200):"No linked Streitberg definition",a);
+   const glosses=GothicEnglish.glosses(e.english).slice(0,4);
+   if(glosses.length)element("p","English: "+glosses.join("; "),a);
+   if(e.gloss.trim())element("p","German: "+e.gloss.trim().slice(0,200),a);
   }
   offset+=30;$("dict-more").hidden=offset>=matches.length;
  }
@@ -48,8 +49,8 @@ const WulfilaDictionary=(()=>{
    element("h3",bothScripts(e.head)+" · "+e.id,panel);
    element("p",e.l.pos.join(", "),panel);
    const metadata=element("details","",panel);element("summary","Source lexical metadata",metadata);element("p",text(e.l.record),metadata);
-   GothicEnglish.render(panel,e.english,false);
-   element("h4","Streitberg — German dictionary",panel);
+   if(e.english.length)GothicEnglish.render(panel,e.english,false);
+   if(e.l.dictionary.length)element("h4","Streitberg — German dictionary",panel);
    for(const d of e.l.dictionary)element("p",text(d),panel);
    const related=ranking.related(id).slice(0,8);
    if(related.length){
