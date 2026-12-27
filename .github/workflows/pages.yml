@@ -7,6 +7,7 @@ on:
       - site/**
       - export_web.py
       - export_alignment_web.py
+      - tests/test_edition_alignment.cjs
       - align_proiel.py
       - align_sblgnt.py
       - .github/workflows/pages.yml
@@ -31,6 +32,8 @@ jobs:
       - run: python export_web.py
       - run: python export_alignment_web.py
       - run: node --check site/browser.js
+      - run: node --check site/edition-alignment.js
+      - run: node tests/test_edition_alignment.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
