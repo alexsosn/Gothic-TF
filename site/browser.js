@@ -307,6 +307,8 @@ function search() {
   if(!$("gothic").checked)p.set("script","latin");
   if(selectedLexeme)p.set("lexeme",selectedLexeme);
   if(mode!=='reader')p.set('mode',mode);
+  const slot=new URLSearchParams(location.search).get("slot");
+  if(mode==="parallel"&&slot&&matches.some(s=>s.tokens.some(t=>String(t.id)===slot&&predicate(t))))p.set("slot",slot);
   history.replaceState(null,"",location.pathname+(p.size?"?"+p:""));
   render();
 }
