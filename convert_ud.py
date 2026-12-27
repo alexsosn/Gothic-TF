@@ -3,7 +3,11 @@ import argparse
 from collections import defaultdict
 from pathlib import Path
 import re
-from urllib.request import urlretrieve
+from urllib.request import urlopen, Request
+from urllib.error import URLError, HTTPError
+import time
+import shutil
+import http.client
 from tf.fabric import Fabric
 
 REV = "c51bc78b73ecea95bd4569a904544ce660636446"
@@ -104,6 +108,26 @@ def build(paths, output):
     assert len(tuple(api.F.otype.s("word"))) == sum(len(r) for _,r,_ in records)
     print(f"Validated {len(records)} sentences and {len(tuple(api.F.otype.s('word')))} words")
 
+def download(url, path):
+    temporary = path.with_suffix(path.suffix + ".part")
+    for attempt in range(6):
+        try:
+            request = Request(url, headers={"User-Agent": "Gothic-TF"})
+            with urlopen(request, timeout=60) as response, temporary.open("wb") as stream:
+                shutil.copyfileobj(response, stream)
+                expected = response.headers.get("Content-Length")
+                if expected is not None and stream.tell() != int(expected):
+                    raise OSError("Incomplete download")
+            temporary.replace(path)
+            return
+        except (URLError, OSError, http.client.HTTPException) as exc:
+            temporary.unlink(missing_ok=True)
+            if attempt == 5 or (isinstance(exc, HTTPError) and exc.code not in (408, 429, 500, 502, 503, 504)):
+                raise
+            delay = 2 ** (attempt + 1)
+            print(f"Download failed: {exc}; retrying {url} in {delay}s", flush=True)
+            time.sleep(delay)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source",type=Path,default=Path("sources/ud"))
@@ -115,7 +139,7 @@ def main():
         name = f"got_proiel-ud-{split}.conllu"
         path = args.source / name
         if not path.exists():
-            urlretrieve(BASE + name,path)
+            download(BASE + name, path)
         paths.append((split,path))
     build(paths,args.output)
 
