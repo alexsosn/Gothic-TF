@@ -14,21 +14,23 @@ const ParallelReader=(()=>{
   document.querySelectorAll(".parallel-selected,.parallel-linked").forEach(n=>{n.classList.remove("parallel-selected","parallel-linked");n.setAttribute("aria-pressed","false");});
  }
  function mark(n,kind){n.classList.add(kind);n.setAttribute("aria-pressed","true");}
- function render(parent,group){
+ function render(parent,group,{greek=true,hits=null}={}){
   const card=element("article","",parent);card.className="verse-pair";
   const first=group.items[0].t,[b,c,v]=ref(first),key=canonical(first);
   element("h3",(greekBooks[b]||b).replaceAll("_"," ")+" "+c+":"+v,card);
   const columns=element("div","",card);columns.className="verse-columns";
   const got=element("section","",columns),gr=element("section","",columns);
   element("h4","Gothic · UD / PROIEL",got);element("h4","Greek · MorphGNT SBLGNT",gr);
+  if(!greek){gr.hidden=true;columns.style.gridTemplateColumns="minmax(0,1fr)";}
   const gt=element("div","",got),rt=element("div","Loading Greek…",gr);
   gt.className=rt.className="verse-text";rt.lang="grc";
   const notice=element("p","Select a word in either language.",card);notice.className="pair-notice";notice.setAttribute("role","status");
   const gb=new Map(),rb=new Map();let pairs=[],words=[],ready=false;
   for(const item of group.items){
    const {t,s}=item,btn=element("button",script(t),gt);btn.type="button";btn.className="token gothic-token";btn.dataset.slot=t.id;btn.setAttribute("aria-pressed","false");btn.title=t.lemma||"";
+   if(hits?.has(t.id))btn.classList.add("hit");
    gb.set(t.id,btn);
-   btn.onclick=()=>{const seq=++selection;clear();mark(btn,"parallel-selected");inspect(t,s);if(ready)highlightGot(t.id);else notice.textContent="Loading word alignment…";active={seq,slot:t.id};};
+   btn.onclick=()=>{const seq=++selection;clear();mark(btn,"parallel-selected");inspect(t,s);if(!greek)notice.textContent="Selected word: "+t.word;else if(ready)highlightGot(t.id);else notice.textContent="Loading word alignment…";active={seq,slot:t.id};};
   }
   let active=null;
   function highlightGot(id){
@@ -36,6 +38,7 @@ const ParallelReader=(()=>{
    for(const p of hits)mark(rb.get(p.j),"parallel-linked");
    notice.textContent=hits.length?hits.map(p=>words[p.j].word+" · "+p.status.replaceAll("_"," ")).join(" | "):"No aligned Greek candidate in this verse.";
   }
+  if(!greek){notice.textContent=hits?hits.size+" matching token(s)":"Select a word.";return;}
   if(!key){rt.textContent="No canonical Greek verse.";ready=true;return;}
   Promise.all([alignmentData(),morphData()]).then(([a,m])=>{
    if(!card.isConnected)return;
