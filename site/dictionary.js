@@ -1,6 +1,6 @@
 "use strict";
 const WulfilaDictionary=(()=>{
- let data=null,entries=[],matches=[],offset=0,occurrences=new Map(),ranking=null;
+ let data=null,entries=[],matches=[],offset=0,occurrences=new Map(),forms=new Map(),ranking=null;
  const normalize=s=>String(s??"").normalize("NFC").toLocaleLowerCase();
  const text=n=>(n.text||"")+n.children.map(c=>text(c)+(c.tail||"")).join("");
  const head=n=>n.children.find(c=>["form","headword","orth","lemma"].includes(c.tag));
@@ -14,6 +14,8 @@ const WulfilaDictionary=(()=>{
    for(const key of new Set(a.groups.flatMap(g=>g.options.map(l=>l.lexeme)).filter(Boolean))){
     if(!occurrences.has(key))occurrences.set(key,[]);
     occurrences.get(key).push(id);
+    if(!forms.has(key))forms.set(key,new Set());
+    forms.get(key).add(normalize(a.form));
    }
   }
   for(const pos of [...new Set(entries.flatMap(e=>e.l.pos))].sort())$("dict-pos").add(new Option(pos,pos));
@@ -69,16 +71,18 @@ const WulfilaDictionary=(()=>{
    const q=normalize($("dict-query").value.trim()),where=$("dict-field").value,pos=$("dict-pos").value,letter=$("dict-letter").value;
    const method=$("dict-method").value,raw=$("dict-query").value.trim();
    const base=entries.filter(e=>(!pos||e.l.pos.includes(pos))&&(!letter||normalize(e.head).startsWith(letter)));
-   const field=e=>where==="gloss"?e.gloss:where==="id"?e.id:e.head;
+   const field=e=>where==="gloss"?[e.gloss]:where==="id"?[e.id]:where==="word"?[...(forms.get(e.id)||[])]:[e.head];
    if(method==="ranked"&&raw){
     const lookup=new Map(base.map(e=>[e.id,e]));
     matches=ranking.search(raw).filter(x=>lookup.has(x.id)).map(x=>({...lookup.get(x.id),score:x.score}));
    }else if(method==="regex"&&raw){
-    const pattern=new RegExp(raw,"iu");matches=base.filter(e=>pattern.test(field(e)));
-   }else matches=base.filter(e=>!q||normalize(field(e)).includes(q));
+    const pattern=new RegExp(raw,"iu");matches=base.filter(e=>field(e).some(v=>pattern.test(v)));
+   }else matches=base.filter(e=>!q||field(e).some(v=>method==="exact"?normalize(v)===q:normalize(v).includes(q)));
    $("dict-status").textContent=matches.length+" lexemes";$("dict-results").replaceChildren();offset=0;render();
   }catch(e){$("dict-status").textContent=e.message;}
  }
+ function syncMethod(){const ranked=$("dict-method").querySelector('option[value="ranked"]');ranked.disabled=$("dict-field").value!=="gloss";if(ranked.disabled&&$("dict-method").value==="ranked")$("dict-method").value="exact";}
+ $("dict-field").addEventListener("change",syncMethod);syncMethod();
  $("dict-form").addEventListener("submit",e=>{e.preventDefault();search();});
  $("dict-more").onclick=render;
  $("dict-random").onclick=async()=>{try{await load();if(entries.length)open(entries[Math.floor(Math.random()*entries.length)].id);}catch(e){$("dict-status").textContent=e.message;}};
