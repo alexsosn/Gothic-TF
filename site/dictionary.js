@@ -6,9 +6,8 @@ const WulfilaDictionary=(()=>{
  const head=n=>n.children.find(c=>["form","headword","orth","lemma"].includes(c.tag));
  async function load(){
   if(data)return;
-  const r=await fetch("wulfila-lexical-local.json");
-  if(!r.ok)throw Error("Local dictionary is not installed. Run export_manuscript_local.py.");
-  data=await r.json();
+  $("dict-status").textContent="Loading Project Wulfila dictionary and corpus…";
+  data=await WulfilaSource.load();
   entries=Object.entries(data.lexemes).map(([id,l])=>({id,l,head: l.headword|| (head(l.record)?text(head(l.record)).trim():id),gloss:l.dictionary.map(text).join(" ")})).sort((a,b)=>a.head.localeCompare(b.head,"de"));
   ranking=DictionaryRanking.build(entries.map(e=>({id:e.id,text:e.gloss})));
   for(const [id,a] of Object.entries(data.analyses)){
@@ -49,6 +48,8 @@ const WulfilaDictionary=(()=>{
    element("h4",ids.length+" candidate token occurrences",panel);
    const details=element("details","",panel);element("summary","Source token IDs",details);
    element("p",ids.join(", "),details);
+   for(const id of ids.slice(0,100)){const a=data.analyses[id];element("p",[a.book,a.segment,a.witness,a.form].filter(Boolean).join(" · "),panel);}
+   if(ids.length>100)element("small","First 100 source occurrences shown.",panel);
    const m=await fetch("manuscript-local.json").then(r=>r.ok?r.json():null).catch(()=>null);
    if(m){
     const wanted=new Set(ids),slots=new Set(Object.entries(m.links).filter(([k,v])=>wanted.has(v.word)).map(([k])=>Number(k)));
