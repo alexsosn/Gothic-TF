@@ -1,10 +1,16 @@
 "use strict";
 const ReverseSearch=(()=>{
  const fields=["pos","case","gender","number","person","tense","voice","mood","degree"];
- let index=null,rows=[],shown=0,request=0;
+ let index=null,rows=[],shown=0,request=0,preparing=null;
+ const keys=['lemma',...fields,'confidence'];
  const norm=EditionAlignment.normalize;
  async function prepare(){
   if(index)return index;
+  if(!preparing)preparing=buildIndex().catch(e=>{preparing=null;throw e;});
+  return preparing;
+ }
+ async function buildIndex(){
+  if(!corpus.length)throw Error('Gothic corpus is still loading; retry after loading completes.');
   const [a,m]=await Promise.all([alignmentData(),morphData()]);
   const reverse=new Map();
   for(const [id,l] of Object.entries(a.links)){
@@ -22,10 +28,10 @@ const ReverseSearch=(()=>{
     for(const id of reverse.get(ref+":"+context[p.i].id)||[]){
      if(!slots.has(id))continue;
      if(!byWord.has(p.j))byWord.set(p.j,[]);
-     byWord.get(p.j).push({...slots.get(id),status:p.status});
+     byWord.get(p.j).push({...slots.get(id),status:p.status,greek_id:context[p.i].id,gothic_id:a.links[String(id)].gothic_id});
     }
    }
-   words.forEach((w,j)=>records.push({ref,w,links:byWord.get(j)||[]}));
+   words.forEach((w,j)=>records.push({ref,ordinal:j+1,w,links:byWord.get(j)||[]}));
   }
   for(const f of fields){
    const sel=$("gr-"+f);
@@ -49,11 +55,15 @@ const ReverseSearch=(()=>{
  }
  async function search(){
   const serial=++request;
+  $('reverse-export').disabled=true;
   $("reverse-status").textContent="Preparing verse-local alignment…";
   try{
    const records=await prepare();if(serial!==request)return;
    const lemma=norm($("gr-lemma").value.trim()),filters=fields.map(f=>[f,$("gr-"+f).value]).filter(x=>x[1]);
    const allowed=$("gr-confidence").value;
+   const url=new URL(location.href);url.searchParams.set('mode','reverse');
+   for(const k of keys){const v=$('gr-'+k).value.trim();if(v)url.searchParams.set('gr-'+k,v);else url.searchParams.delete('gr-'+k);}
+   history.replaceState(null,'',url);
    if(!lemma&&!filters.length){$("reverse-status").textContent="Specify a Greek lemma or grammatical category.";rows=[];$("reverse-results").replaceChildren();$("reverse-summary").replaceChildren();$("reverse-more").hidden=true;return;}
    rows=records.filter(r=>(!lemma||norm(r.w.lemma)===lemma)&&filters.every(([f,v])=>r.w["morph_"+f]===v)).map(r=>({...r,links:r.links.filter(l=>allowed==="all"||l.status===allowed)}));
    const counts=new Map(),statuses=new Map();
@@ -72,11 +82,29 @@ const ReverseSearch=(()=>{
    const list=element("ul","",summary);
    for(const [k,v] of [...counts].sort((a,b)=>b[1]-a[1]))element("li",k+": "+v,list);
    element("p",[...statuses].map(([k,v])=>k+": "+v).join(" · "),summary);
-   shown=0;$("reverse-results").replaceChildren();render();
+   shown=0;$("reverse-results").replaceChildren();render();$('reverse-export').disabled=!rows.length;
   }catch(e){if(serial===request)$("reverse-status").textContent="Reverse search unavailable: "+e.message;}
  }
  $("reverse-form").addEventListener("submit",e=>{e.preventDefault();search();});
  $("reverse-load").onclick=()=>prepare().then(()=>{$("reverse-load").hidden=true;$("reverse-status").textContent="Greek filters ready.";}).catch(e=>{$("reverse-status").textContent=e.message;});
+ function exportRows(){
+ const columns=["reference","greek_ordinal","greek_form","greek_lemma",...fields.map(f=>"greek_"+f),"gothic_ud_slot","gothic_proiel_id","tischendorf_proiel_id","gothic_sentence","gothic_form","gothic_lemma","gothic_pos","gothic_tense","gothic_mood","gothic_verbform","candidate_status"];
+ const cell=x=>String(x??"").replace(/[\t\r\n]/g," ");
+ const lines=[columns.join("\t")];
+ for(const r of rows)for(const l of r.links.length?r.links:[null]){
+ const t=l?.t;
+ lines.push([r.ref,r.ordinal,r.w.word,r.w.lemma,...fields.map(f=>r.w["morph_"+f]),t?.id,l?.gothic_id,l?.greek_id,l?.s.id,t?.word,t?.lemma,t?.upos,t?.morph_Tense,t?.morph_Mood,t?.morph_VerbForm,l?.status??"no_eligible_candidate"].map(cell).join("\t"));
+ }
+ const blob=new Blob([lines.join("\n")+"\n"],{type:"text/tab-separated-values;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="greek-gothic-concordance.tsv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ $("reverse-export").onclick=exportRows;
  $("reverse-more").onclick=render;
- return {search};
+ async function restore(){
+ const p=new URLSearchParams(location.search);
+ if(p.get("mode")!=="reverse"||!keys.some(k=>k!=="confidence"&&p.has("gr-"+k)))return;
+ try{await prepare();for(const k of keys)if(p.has("gr-"+k))$("gr-"+k).value=p.get("gr-"+k);$("reverse-load").hidden=true;await search();}
+ catch(e){$("reverse-status").textContent=e.message;}
+ }
+ return {search,restore};
 })();
