@@ -7,5 +7,5 @@
 @sectionTypes=book,chapter,verse
 @source=https://raw.githubusercontent.com/UniversalDependencies/UD_Gothic-PROIEL/c51bc78b73ecea95bd4569a904544ce660636446/
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-27T11:58:57+00:00Z
+@dateWritten=2026-12-27T12:08:58+00:00Z
 
