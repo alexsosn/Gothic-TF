@@ -87,5 +87,10 @@ const WulfilaSource=(()=>{
   }};
  }
  function edition(){if(!editionPromise)editionPromise=buildEdition().catch(e=>{editionPromise=null;throw e;});return editionPromise;}
- return {load,lexical,edition};
+ const evidenceCache=new Map();
+ function evidence(book){
+  if(!evidenceCache.has(book))evidenceCache.set(book,fetchJSON(base+"evidence-books/"+encodeURIComponent(book)+".json").catch(e=>{evidenceCache.delete(book);throw e;}));
+  return evidenceCache.get(book);
+ }
+ return {load,lexical,edition,evidence};
 })();
