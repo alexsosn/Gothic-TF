@@ -53,7 +53,7 @@ const WulfilaDictionary=(()=>{
    const details=element("details","",panel);element("summary","Source token IDs",details);
    element("p",ids.join(", "),details);
 
-   const a=await alignmentData();
+   const [a]=await Promise.all([alignmentData(),ensureFullCorpus()]);
    if(generation!==entryGeneration)return;
    const m={links:Object.fromEntries(Object.entries(a.wulfila||{}).filter(([slot,l])=>{const t=data.analyses[l.word];return t&&t.segment===l.segment&&t.witness===l.witness;}))};
    if(m){
