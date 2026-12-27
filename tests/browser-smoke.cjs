@@ -4,7 +4,10 @@ const fs=require("node:fs/promises");
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
- const page=await browser.newPage({acceptDownloads:true});
+ const page=await browser.newPage({acceptDownloads:true,viewport:{width:1440,height:1000}});
+ await fs.mkdir("ux-screenshots",{recursive:true});
+ async function capture(name){await page.screenshot({path:"ux-screenshots/"+name+".png",animations:"disabled"});}
+ async function noOverflow(){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"page horizontal overflow");}
  const errors=[];
  page.on("pageerror",e=>errors.push(e.message));
  // Use the independently generated, pinned Greek fixture, not a mutable live deployment.
@@ -60,15 +63,19 @@ const fs=require("node:fs/promises");
   if(found)break;
  }
  assert.ok(found,"expected at least one bidirectional word alignment in Mark 1");
+ await noOverflow();await capture("desktop-parallel-selected");
  await page.setViewportSize({width:390,height:844});
  await page.locator(".verse-pair .gothic-token").first().click();
  assert.ok(await page.locator("#inspector").isVisible());
  assert.ok(await page.locator("#word-overview strong").count());
+ await noOverflow();await capture("mobile-inspector");
  await page.locator("#inspector-close").click();
  assert.equal(await page.locator("#inspector").isVisible(),false);
+ await noOverflow();await capture("mobile-parallel");
  await page.locator('[data-workspace="search"]').click();
  assert.ok(await page.locator('[data-mode="lab"]').isVisible());
  assert.equal(await page.locator('[data-mode="parallel"]').isVisible(),false);
+ await noOverflow();await capture("mobile-search");
  await page.locator('[data-workspace="research"]').click();
  assert.ok(await page.locator("#reverse-panel").isVisible());
  assert.deepEqual(errors,[]);
