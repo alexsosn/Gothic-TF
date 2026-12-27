@@ -42,7 +42,7 @@ const GothicEnglish=(()=>{
  }
  function glosses(rows){return [...new Set(rows.flatMap(e=>e.senses.flatMap(s=>s.glosses||[])))];}
  function render(parent,rows,matched){
-  if(!rows.length){element("p","English: no dictionary candidate",parent);return;}
+  if(!rows.length){parent.hidden=true;return;}
   element("h4","English — Wiktionary / Braune–Balg (lexical candidates)",parent);
   for(const entry of rows){
    const historical=entry.source==="braune-balg";
@@ -50,7 +50,6 @@ const GothicEnglish=(()=>{
    const a=element("a"," Source",line);a.href=historical?entry.sourceUrl:"https://en.wiktionary.org/wiki/"+encodeURIComponent(entry.word)+"#Gothic";a.target="_blank";a.rel="noopener noreferrer";
    if(historical){if(entry.glossKind)element("small",entry.glossKind,line);const detail=element("details","",parent);element("summary","Original historical entry",detail);element("p",entry.sourceEntry,detail);}
   }
-  element("small","Wiktionary: CC BY-SA 4.0, Wiktextract / Kaikki.org. Braune–Balg (1895): historical public-domain text, Project Gutenberg. Candidate lexical meanings, not a contextual translation.",parent);
  }
  return {load,candidates,glosses,render};
 })();
