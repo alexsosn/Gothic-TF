@@ -1,6 +1,6 @@
 "use strict";
 const WulfilaDictionary=(()=>{
- let data=null,entries=[],matches=[],offset=0,occurrences=new Map(),forms=new Map(),ranking=null;
+ let data=null,entries=[],matches=[],offset=0,occurrences=new Map(),forms=new Map(),ranking=null,entryGeneration=0;
  const normalize=s=>String(s??"").normalize("NFC").toLocaleLowerCase();
  const text=n=>(n.text||"")+n.children.map(c=>text(c)+(c.tail||"")).join("");
  const head=n=>n.children.find(c=>["form","headword","orth","lemma"].includes(c.tag));
@@ -33,13 +33,15 @@ const WulfilaDictionary=(()=>{
   offset+=30;$("dict-more").hidden=offset>=matches.length;
  }
  async function open(id){
+  const generation=++entryGeneration;
   try{
    await load();
    const e=entries.find(x=>x.id===id);if(!e)return;
+   if(generation!==entryGeneration)return;
    const panel=$("dict-entry");panel.replaceChildren();
    element("h3",e.head+" · "+e.id,panel);
    element("p",e.l.pos.join(", "),panel);
-   element("p",text(e.l.record),panel);
+   const metadata=element("details","",panel);element("summary","Source lexical metadata",metadata);element("p",text(e.l.record),metadata);
    for(const d of e.l.dictionary)element("p",text(d),panel);
    const related=ranking.related(id).slice(0,8);
    if(related.length){
@@ -50,18 +52,36 @@ const WulfilaDictionary=(()=>{
    element("h4",ids.length+" candidate token occurrences",panel);
    const details=element("details","",panel);element("summary","Source token IDs",details);
    element("p",ids.join(", "),details);
-   for(const id of ids.slice(0,100)){const a=data.analyses[id];element("p",[a.book,a.segment,a.witness,a.form].filter(Boolean).join(" · "),panel);}
-   if(ids.length>100)element("small","First 100 source occurrences shown.",panel);
+
    const a=await alignmentData();
+   if(generation!==entryGeneration)return;
    const m={links:Object.fromEntries(Object.entries(a.wulfila||{}).filter(([slot,l])=>{const t=data.analyses[l.word];return t&&t.segment===l.segment&&t.witness===l.witness;}))};
    if(m){
     const wanted=new Set(ids),slots=new Set(Object.entries(m.links).filter(([k,v])=>wanted.has(v.word)).map(([k])=>Number(k)));
     const hits=corpus.flatMap(s=>s.tokens.filter(t=>slots.has(t.id)).map(t=>({t,s})));
-    element("h4",hits.length+" corresponding UD slots",panel);
-    for(const {t,s} of hits.slice(0,100)){
-     const b=element("button",t.ref+" · "+script(t),panel);b.type="button";b.onclick=()=>{setMode("parallel",false);const [book,ch,v]=ref(t);$("book").value=book;chapters();$("chapter").value=ch;$("verse").value=v;search();inspect(t,s);};
+    const byWord=new Map();
+    for(const {t,s} of hits){const key=m.links[String(t.id)].word;if(!byWord.has(key))byWord.set(key,[]);byWord.get(key).push({t,s});}
+    element("p",byWord.size+" of "+ids.length+" source occurrences linked to UD; "+hits.length+" UD slots.",panel);
+    const list=element("div","",panel);list.className="dict-concordance";
+    let cursor=0;
+    const more=element("button","More occurrences",panel);more.type="button";
+    function batch(){
+     for(const key of ids.slice(cursor,cursor+20)){
+      const row=element("article","",list),source=data.analyses[key],linked=byWord.get(key)||[];
+      const first=linked[0];
+      if(first){
+       const {t,s}=first,[book,ch,v]=ref(t);
+       const link=element("a",t.ref,row);link.href="?"+new URLSearchParams({mode:"parallel",book,chapter:ch,verse:v,slot:t.id});
+       const line=element("p","",row);line.className="concordance-context";
+       const i=s.tokens.indexOf(t),selected=new Set(linked.map(x=>x.t.id));
+       for(const token of s.tokens.slice(Math.max(0,i-5),i+6)){element(selected.has(token.id)?"mark":"span",script(token),line);line.append(document.createTextNode(" "));}
+      }else{element("strong",source.form,row);element("p",[source.book,source.segment,source.witness].filter(Boolean).join(" · ")+" — no UD correspondence",row);}
+      const candidates=new Set(source.groups.flatMap(g=>g.options.map(l=>l.lexeme)).filter(Boolean));
+      element("small",source.witness+" · "+(candidates.size>1?"ambiguous lemma candidates":"source lemma candidate"),row);
+     }
+     cursor+=20;more.hidden=cursor>=ids.length;
     }
-    if(hits.length>100)element("p","First 100 corresponding slots displayed; source IDs above are complete.",panel);
+    more.onclick=batch;batch();
    }
   }catch(e){$("dict-status").textContent=e.message;}
  }
