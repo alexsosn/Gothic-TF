@@ -95,7 +95,7 @@ function setMode(next, refresh=true) {
   $("modes").hidden=group==="dictionary"||group==="research";
   document.querySelectorAll('[data-lab]').forEach(e=>e.hidden=mode!=='lab');
   document.querySelectorAll('[data-search]').forEach(e=>e.hidden=mode==='reader'||mode==='parallel');
-  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.',parallel:'Read verse-aligned Gothic and MorphGNT Greek. Select a word in either language to highlight its candidates.',reverse:'Search Greek morphology and examine Gothic candidate correspondences.',dictionary:'Browse local Wulfila lexemes and Streitberg dictionary entries.'}[mode];
+  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.',parallel:'Read verse-aligned Gothic and MorphGNT Greek. Select a word in either language to highlight its candidates.',reverse:'Search Greek morphology and examine Gothic candidate correspondences.',dictionary:'Browse Project Wulfila lexemes and Streitberg dictionary entries.'}[mode];
   if(mode==='reader'||mode==='parallel') { $('query').value=''; selectedLexeme=null; }
   if(mode!=='lab') for(const id of ['pos','feature','value']) $(id).value='';
   $('reverse-panel').hidden=mode!=='reverse';
@@ -331,5 +331,5 @@ fetch("corpus.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).
   $("query-field").value=p.get("query-field")==="word"?"word":"lemma";
   $("query-match").value=p.get("query-match")==="contains"?"contains":"exact";
   $("gothic").checked=p.get("script")!=="latin";
-  if(mode==="dictionary")WulfilaDictionary.search();else if(mode!=="reverse")search();else ReverseSearch.restore();
+  if(mode==="dictionary")WulfilaDictionary.search();else if(mode!=="reverse"){search();const slot=p.get("slot");if(slot&&mode==="parallel"){const b=document.querySelector(`.gothic-token[data-slot="${CSS.escape(slot)}"]`);if(b){b.scrollIntoView({block:"center"});b.click();}}}else ReverseSearch.restore();
 }).catch(e=>{$("status").textContent="Unable to load corpus: "+e.message;});
