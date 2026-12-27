@@ -6,7 +6,7 @@ Gothic linguistic corpora in [Text-Fabric](https://github.com/annotation/text-fa
 
 ## Status
 
-The UD conversion and token-level validation have passed CI, including the BHSA-inspired profile. Native PROIEL XML and Project Wulfila TEI are planned separate sources, not yet integrated.
+The UD conversion and token-level validation have passed CI, including the BHSA-inspired profile. Native PROIEL XML and Project Wulfila TEI converters are implemented; the combined research graph remains local. The standalone UD corpus release is independent of the web interface. See [releases](https://github.com/alexsosn/Gothic-TF/releases).
 
 ## Build locally
 
@@ -32,7 +32,7 @@ See the [feature reference](docs/features.md) for BHSA-compatible aliases, origi
 
 ## Static web browser
 
-The initial client-side browser is in `site/`. Enable GitHub Actions as the Pages source under Settings → Pages, then run the **Deploy corpus browser** workflow manually. Intended URL: https://alexsosn.github.io/Gothic-TF/. Deployment and browser tests are pending.
+The [public corpus browser](https://alexsosn.github.io/Gothic-TF/) is deployed by GitHub Actions after data and Chromium checks. The parallel reader groups words by canonical verse, with interactive alignment in both directions. Local Wulfila data are not included in public Pages.
 
 For local development, run `python export_web.py` followed by `python -m http.server 8000 --directory site`, then open http://localhost:8000/.
 
