@@ -45,6 +45,10 @@ def parse(raw):
         head,body=m.groups()
         # Explicit grammatical label and paradigm reference. Reject unparsed entries.
         g=re.match(r"^((?:m|f|n|adj|adv|prn|prep|conj|num|interj|stv|wv|anv|v|prsp|prt|pp|part|pron|indef|dem|rel|interr|pers|refl)\.\s*(?:\([^)]*\))?)\s*,\s*(.+)$",body,re.I)
+        ref=re.fullmatch(r"(.+?);\s*s\.\s*([^.;]+)\.",body)
+        if ref:
+            out[key(head)].append(dict(headword=head,pos=ref[1],reference=ref[2],entry=line))
+            continue
         if not g:continue
         pos,definition=g.groups()
         gloss=re.split(r";|\s+\[|\.—Cpd\.",definition,maxsplit=1)[0].strip()
@@ -60,7 +64,8 @@ def main():
     raw=args.source.read_bytes()
     entries=parse(raw)
     assert len(entries)>500, f"Unexpected glossary inventory: {len(entries)}"
-    assert any("word" in r["gloss"].lower() for r in entries.get("waurd",[]))
+    assert any("word" in r.get("gloss","").lower() for r in entries.get("waurd",[]))
+    assert any(key(r.get("reference",""))=="seina" for r in entries.get("sik",[])), "Missing sik cross-reference"
     args.output.write_text(json.dumps(dict(source=URL,edition="Wilhelm Braune, translated and edited by G. H. Balg (1895), Project Gutenberg 50336",sha256=hashlib.sha256(raw).hexdigest(),method="Normalized headword candidates; explicit grammar labels; no sense disambiguation",entries=entries),ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print("English glossary:",len(entries),"headwords",sum(map(len,entries.values())),"entries")
 
