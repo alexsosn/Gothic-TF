@@ -66,7 +66,6 @@ async function showEdition(panel,link,context,t){
  const labels={mandatory_lcs:"Mandatory exact-form LCS",ambiguous_lcs:"Ambiguous exact-form LCS",unique_lemma_gap:"Unique lemma in gap"};
  for(const p of pairs)element("p",words[p.j].word+" — "+labels[p.status],section);
  if(!pairs.length)element("p","No conservative candidate in this edition.",section);
- element("small","Computed locally within this verse. Algorithmic candidates, not verified philological equivalence.",section);
  }catch(e){if(selectedToken===t.id)element("p","MorphGNT unavailable: "+e.message,section);}
 }
 function showAlignment(t){
