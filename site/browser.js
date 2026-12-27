@@ -173,7 +173,7 @@ function showManuscript(t){
  if(!item.pages.length)element("p","No resolved manuscript page.",panel);
  for(const app of item.apparatus){
  element("h3","Apparatus "+(app.id||""),panel);
- for(const r of app.readings)element("p",r.witnesses.join(", ")+" · "+r.words.join(", "),panel);
+ for(const r of app.readings){const p=element("p",r.witnesses.join(", ")+" · "+(r.words.map(w=>w.form||w.id).join(" ")||"[no word tokens]"),panel);p.title=r.words.map(w=>w.id).join(", ");}
  }
  });
 }
