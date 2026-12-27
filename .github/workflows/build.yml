@@ -4,7 +4,10 @@ on:
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: gothic-build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,3 +24,14 @@ jobs:
           name: gothic-tf-ud
           path: tf/ud-1.0/
           if-no-files-found: error
+      - name: Publish validated TF features
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp docs/data-license.md tf/ud-1.0/LICENSE.md
+          git add tf/ud-1.0/*.tf tf/ud-1.0/LICENSE.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated Gothic TF dataset"
+            git push origin HEAD:main
+          fi
