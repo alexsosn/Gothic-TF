@@ -1,6 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
-let corpus = [], matches = [], offset = 0;
+let corpus = [], matches = [], offset = 0, selectedLexeme = null;
+const lexemes = new Map();
 const pageSize = 50;
 function options(id, values) {
   const el = $(id);
@@ -18,6 +19,42 @@ function chapters() {
   const selected = $("book").value;
   options("chapter", unique(corpus.flatMap(s=>s.tokens.filter(t=>!selected||ref(t)[0]===selected).map(t=>ref(t)[1]))));
 }
+function element(tag, value, parent) {
+  const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;
+}
+function script(t) { return $("gothic").checked ? t.g_word_utf8 : t.word; }
+function lexKey(t) { return JSON.stringify([t.lemma,t.upos]); }
+function showLexeme(t) {
+  selectedLexeme=lexKey(t);
+  $("book").value="";chapters();
+  $("chapter").value="";$("verse").value="";$("query").value="";
+  $("pos").value="";$("feature").value="";$("value").value="";
+  search();
+}
+function tree(s,t) {
+  const panel=$("tree");panel.replaceChildren();
+  const byHead=new Map();
+  for(const word of s.tokens) {
+    const key=word.heads[0]??0;
+    if(!byHead.has(key))byHead.set(key,[]);
+    byHead.get(key).push(word);
+  }
+  function branch(word, parent, ancestors) {
+    const li=document.createElement("li");parent.append(li);
+    const button=element("button",script(word)+" · "+word.deprel,li);
+    button.type="button";button.className="treeword";
+    if(word.id===t.id)button.classList.add("hit");
+    button.addEventListener("click",()=>inspect(word,s));
+    if(ancestors.has(word.id))return;
+    const children=byHead.get(word.id)||[];
+    if(children.length) {
+      const ul=document.createElement("ul");li.append(ul);
+      for(const child of children)branch(child,ul,new Set([...ancestors,word.id]));
+    }
+  }
+  const ul=document.createElement("ul");panel.append(ul);
+  for(const root of byHead.get(0)||[])branch(root,ul,new Set());
+}
 function inspect(t,s) {
   const head = s.tokens.find(x=>t.heads.includes(x.id));
   const dependents = s.tokens.filter(x=>x.heads.includes(t.id));
@@ -25,12 +62,16 @@ function inspect(t,s) {
   fields.push("Head: "+(head?head.word+" ("+t.deprel+")":"ROOT"));
   fields.push("Dependents: "+dependents.map(x=>x.word+" ("+x.deprel+")").join(", "));
   $("detail").textContent=fields.join("\n");
+  $("lexemeLink").hidden=!t.lemma;
+  $("lexemeLink").onclick=()=>showLexeme(t);
+  $("lexemeLink").textContent="Lexeme: "+(t.lemma||"")+" · "+(t.upos||"")+" ("+(t.freq_lex||0)+" occurrences)";
+  tree(s,t);
 }
 function predicate(t) {
   const [book,chapter,verse]=ref(t);
   const q=$("query").value.trim().toLowerCase();
   const field=$("feature").value;
-  return (!$("book").value||book===$("book").value)
+  return (!selectedLexeme||lexKey(t)===selectedLexeme) && (!$("book").value||book===$("book").value)
     &&(!$("chapter").value||chapter===$("chapter").value)
     &&(!$("verse").value.trim()||verse===$("verse").value.trim())
     &&(!q||[t.word,t.lemma,t.g_word_utf8,t.lex_utf8].some(v=>String(v||"").toLowerCase().includes(q)))
@@ -46,7 +87,7 @@ function render() {
     for (const t of s.tokens) {
       const button=document.createElement("button");
       button.type="button";button.className="token";
-      if (predicate(t)&&($("query").value||$("pos").value||$("feature").value)) button.classList.add("hit");
+      if (predicate(t)&&(selectedLexeme||$("query").value||$("pos").value||$("feature").value)) button.classList.add("hit");
       button.textContent=$("gothic").checked?t.g_word_utf8:t.word;
       button.title=t.lemma||"";
       button.addEventListener("click",()=>inspect(t,s));
@@ -60,24 +101,40 @@ function render() {
 function search() {
   matches=corpus.filter(s=>s.tokens.some(predicate));
   offset=0;$("results").replaceChildren();
-  $("status").textContent=matches.length+" matching sentences";
+  const count=matches.reduce((n,s)=>n+s.tokens.filter(predicate).length,0);
+  $("status").textContent=count+" matching tokens in "+matches.length+" sentences";
+  const summary=$("lexemeSummary");summary.replaceChildren();
+  if(selectedLexeme) {
+    const [lemma,pos]=JSON.parse(selectedLexeme);
+    element("h2",lemma+" · "+pos,summary);
+    const entries=lexemes.get(selectedLexeme)||[];
+    element("p",entries.length+" corpus occurrences",summary);
+    const forms=new Map();
+    for(const t of entries)forms.set(t.word,(forms.get(t.word)||0)+1);
+    element("p","Forms: "+[...forms.entries()].sort((a,b)=>b[1]-a[1]).map(([f,n])=>f+" ("+n+")").join(", "),summary);
+    const clear=element("button","Clear lexeme filter",summary);
+    clear.type="button";clear.onclick=()=>{selectedLexeme=null;search();};
+  }
   const p=new URLSearchParams();
   for(const id of ["book","chapter","verse","query","pos","feature","value"])if($(id).value)p.set(id,$(id).value);
   if(!$("gothic").checked)p.set("script","latin");
+  if(selectedLexeme)p.set("lexeme",selectedLexeme);
   history.replaceState(null,"",location.pathname+(p.size?"?"+p:""));
   render();
 }
-$("filters").addEventListener("submit",e=>{e.preventDefault();search();});
+$("filters").addEventListener("submit",e=>{e.preventDefault();selectedLexeme=null;search();});
 $("book").addEventListener("change",chapters);
 $("more").addEventListener("click",render);
 $("gothic").addEventListener("change",search);
 fetch("corpus.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
   corpus=data;
   const tokens=corpus.flatMap(s=>s.tokens);
+  for(const t of tokens)if(t.lemma){const key=lexKey(t);if(!lexemes.has(key))lexemes.set(key,[]);lexemes.get(key).push(t);}
   options("book",unique(tokens.map(t=>ref(t)[0])));
   options("pos",unique(tokens.map(t=>t.upos).filter(Boolean)).sort());
   options("feature",unique(tokens.flatMap(t=>Object.keys(t).filter(k=>k.startsWith("morph_")||["sp","gn","nu","ps","vt"].includes(k)))).sort());
   const p=new URLSearchParams(location.search);
+  if(lexemes.has(p.get("lexeme")))selectedLexeme=p.get("lexeme");
   $("book").value=p.get("book")||"";chapters();
   for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
   $("gothic").checked=p.get("script")!=="latin";
