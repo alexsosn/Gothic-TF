@@ -13,10 +13,16 @@ def lexical_export(api):
     def label(n):
         return " ".join(f("xml_text",c) or "" for c in children(n,"grammar_name"))
     lexemes={}
+    def plain(n):
+        return (f("xml_text",n) or "")+"".join(plain(c)+(f("xml_tail",c) or "") for c in children(n))
     for n in F.otype.s("lex"):
         key=f("attr_id",n)
         assert key and key not in lexemes
-        lexemes[key]=dict(record=tree(n),pos=[label(t) for c in children(n,"lemmas_pos") for t in E.pos_reference.f(c)],
+        forms=children(n,"lemmas_form")
+        assert len(forms)==1, key
+        headword=plain(forms[0]).strip()
+        assert headword, key
+        lexemes[key]=dict(headword=headword,record=tree(n),pos=[label(t) for c in children(n,"lemmas_pos") for t in E.pos_reference.f(c)],
                           dictionary=[tree(d) for d in E.dictionary_lemma.t(n)])
     analyses={}
     for n in F.otype.s("word"):
