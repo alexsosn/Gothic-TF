@@ -1,6 +1,6 @@
 "use strict";
 const WulfilaDictionary=(()=>{
- let data=null,entries=[],matches=[],offset=0,occurrences=new Map();
+ let data=null,entries=[],matches=[],offset=0,occurrences=new Map(),ranking=null;
  const normalize=s=>String(s??"").normalize("NFC").toLocaleLowerCase();
  const text=n=>(n.text||"")+n.children.map(c=>text(c)+(c.tail||"")).join("");
  const head=n=>n.children.find(c=>["form","headword","orth","lemma"].includes(c.tag));
@@ -10,6 +10,7 @@ const WulfilaDictionary=(()=>{
   if(!r.ok)throw Error("Local dictionary is not installed. Run export_manuscript_local.py.");
   data=await r.json();
   entries=Object.entries(data.lexemes).map(([id,l])=>({id,l,head: l.headword|| (head(l.record)?text(head(l.record)).trim():id),gloss:l.dictionary.map(text).join(" ")})).sort((a,b)=>a.head.localeCompare(b.head,"de"));
+  ranking=DictionaryRanking.build(entries.map(e=>({id:e.id,text:e.gloss})));
   for(const [id,a] of Object.entries(data.analyses)){
    for(const key of new Set(a.groups.flatMap(g=>g.options.map(l=>l.lexeme)).filter(Boolean))){
     if(!occurrences.has(key))occurrences.set(key,[]);
@@ -25,6 +26,7 @@ const WulfilaDictionary=(()=>{
    const a=element("article","",target);
    const b=element("button",e.head+" · "+e.id,a);b.type="button";b.onclick=()=>open(e.id);
    element("p",e.l.pos.join(", ")+" · "+(occurrences.get(e.id)?.length||0)+" candidate token occurrences",a);
+   if(e.score!==undefined)element("small","Text similarity: "+e.score.toFixed(3),a);
    element("p",e.gloss.trim().slice(0,200),a);
   }
   offset+=30;$("dict-more").hidden=offset>=matches.length;
@@ -38,6 +40,11 @@ const WulfilaDictionary=(()=>{
    element("p",e.l.pos.join(", "),panel);
    element("p",text(e.l.record),panel);
    for(const d of e.l.dictionary)element("p",text(d),panel);
+   const related=ranking.related(id).slice(0,8);
+   if(related.length){
+    element("h4","Related dictionary text (TF-IDF)",panel);
+    for(const hit of related){const e=entries.find(x=>x.id===hit.id);const b=element("button",e.head+" · "+hit.score.toFixed(3),panel);b.type="button";b.onclick=()=>open(hit.id);}
+   }
    const ids=occurrences.get(id)||[];
    element("h4",ids.length+" candidate token occurrences",panel);
    const details=element("details","",panel);element("summary","Source token IDs",details);
@@ -58,11 +65,20 @@ const WulfilaDictionary=(()=>{
   try{
    await load();
    const q=normalize($("dict-query").value.trim()),where=$("dict-field").value,pos=$("dict-pos").value,letter=$("dict-letter").value;
-   matches=entries.filter(e=>(!pos||e.l.pos.includes(pos))&&(!letter||normalize(e.head).startsWith(letter))&&(!q||normalize(where==="gloss"?e.gloss:where==="id"?e.id:e.head).includes(q)));
+   const method=$("dict-method").value,raw=$("dict-query").value.trim();
+   const base=entries.filter(e=>(!pos||e.l.pos.includes(pos))&&(!letter||normalize(e.head).startsWith(letter)));
+   const field=e=>where==="gloss"?e.gloss:where==="id"?e.id:e.head;
+   if(method==="ranked"&&raw){
+    const lookup=new Map(base.map(e=>[e.id,e]));
+    matches=ranking.search(raw).filter(x=>lookup.has(x.id)).map(x=>({...lookup.get(x.id),score:x.score}));
+   }else if(method==="regex"&&raw){
+    const pattern=new RegExp(raw,"iu");matches=base.filter(e=>pattern.test(field(e)));
+   }else matches=base.filter(e=>!q||normalize(field(e)).includes(q));
    $("dict-status").textContent=matches.length+" lexemes";$("dict-results").replaceChildren();offset=0;render();
   }catch(e){$("dict-status").textContent=e.message;}
  }
  $("dict-form").addEventListener("submit",e=>{e.preventDefault();search();});
  $("dict-more").onclick=render;
+ $("dict-random").onclick=async()=>{try{await load();if(entries.length)open(entries[Math.floor(Math.random()*entries.length)].id);}catch(e){$("dict-status").textContent=e.message;}};
  return {search,open};
 })();
