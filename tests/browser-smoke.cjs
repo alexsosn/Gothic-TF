@@ -88,6 +88,16 @@ const fs=require("node:fs/promises");
  assert.ok((await page.locator("#dict-entry").textContent()).includes("candidate token occurrences"));
  assert.ok(await page.locator("#dict-entry details").count());
  await capture("mobile-dictionary");
+ const evidence=await page.evaluate(async()=>{
+  const e=await WulfilaSource.edition(),a=await alignmentData();
+  const linked=Object.entries(a.wulfila).find(([slot,l])=>e.lookup(l.word)?.pages.some(p=>p.facsimiles.length));
+  return {words:e.words.size,apps:e.apps.size,slot:linked?.[0]};
+ });
+ assert.equal(evidence.words,67404);assert.equal(evidence.apps,3801);assert.ok(evidence.slot);
+ await page.evaluate(slot=>{for(const s of corpus){const t=s.tokens.find(t=>String(t.id)===slot);if(t){inspect(t,s);break;}}},evidence.slot);
+ await page.waitForFunction(()=>document.querySelector("#manuscript-detail a"));
+ assert.ok((await page.locator("#manuscript-detail a").first().getAttribute("href")).startsWith("https://"));
+
  assert.deepEqual(errors,[]);
  console.log("Chromium end-to-end passed:",status,"TSV rows",lines.length);
  }finally{await browser.close();}
