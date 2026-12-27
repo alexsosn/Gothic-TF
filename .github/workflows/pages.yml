@@ -8,6 +8,8 @@ on:
       - export_web.py
       - export_alignment_web.py
       - tests/test_edition_alignment.cjs
+      - tests/audit_web_alignment.py
+      - align_greek.py
       - align_proiel.py
       - align_sblgnt.py
       - .github/workflows/pages.yml
@@ -35,6 +37,11 @@ jobs:
       - run: node --check site/reverse-search.js
       - run: node --check site/edition-alignment.js
       - run: node tests/test_edition_alignment.cjs
+      - name: Verify full corpus parity with Python
+        run: |
+          git clone --depth 1 --branch v1.0.0 https://github.com/alexsosn/sblgnt.git sources/sblgnt
+          (cd sources/sblgnt && sha256sum -c data-notices/SHA256SUMS)
+          PYTHONPATH=. python tests/audit_web_alignment.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
