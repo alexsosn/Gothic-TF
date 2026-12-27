@@ -73,16 +73,23 @@ def align(gothic, greek, directory, output=None):
             greek_verses[ref].append(t)
     greek_map = defaultdict(list)
     counts = Counter()
+    covered_refs = set()
     for verse in api.F.otype.s("verse"):
         ref = api.T.sectionFromNode(verse)
         tokens = greek_verses.get(ref,[])
         words = api.L.d(verse,otype="morph_word")
         if not tokens or not words:
             continue
+        covered_refs.add(ref)
+        counts["shared_verses"] += 1
+        counts["tischendorf_tokens_in_shared_verses"] += len(tokens)
+        counts["sblgnt_tokens_in_shared_verses"] += len(words)
         for (i,j),status in candidates([t.get("form") for t in tokens],
                                       [api.F.morph_word_form.v(w) for w in words]).items():
             greek_map[tokens[i].get("id")].append((words[j],status))
             counts[status] += 1
+    counts["greek_verses_without_morphgnt"] = len(set(greek_verses) - covered_refs)
+    counts["tischendorf_tokens_with_candidates"] = len(greek_map)
     rows = []
     for g,t in source_links(gothic,greek):
         matches = greek_map.get(t.get("id"),[])
@@ -90,6 +97,10 @@ def align(gothic, greek, directory, output=None):
             rows.append((g.get("id"), t.get("id"), node, status))
         counts["gothic_tokens_with_candidate"] += bool(matches)
         counts["gothic_tokens_without_candidate"] += not matches
+        counts["gothic_tokens_with_mandatory_candidate"] += any(status == "mandatory_lcs" for _, status in matches)
+        counts["gothic_tokens_with_only_ambiguous_candidates"] += bool(matches) and all(status == "ambiguous_lcs" for _, status in matches)
+    assert counts["shared_verses"] > 7000, "Unexpectedly low verse correspondence"
+    assert counts["gothic_tokens_with_candidate"] > 40000, "Unexpectedly low Gothic coverage"
     print("Cross-edition candidate audit:",dict(counts))
     if output:
         output.mkdir(parents=True, exist_ok=True)
