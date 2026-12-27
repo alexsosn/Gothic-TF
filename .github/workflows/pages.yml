@@ -9,6 +9,7 @@ on:
       - export_wiktionary.py
       - export_english_glossary.py
       - export_wulfila_index.py
+      - export_manuscript_web.py
       - export_alignment_web.py
       - tests/test_edition_alignment.cjs
       - tests/audit_web_alignment.py
@@ -80,6 +81,7 @@ jobs:
           assert len(pages)>300
           Path("site/wulfila-source/facsimile-links.json").write_text(json.dumps(pages),encoding="utf-8")
           PY
+      - run: python export_manuscript_web.py
       - run: node --check site/wulfila-source.js
       - run: node --check site/browser.js
       - run: node --check site/parallel-reader.js
