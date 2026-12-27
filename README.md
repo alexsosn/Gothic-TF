@@ -6,7 +6,7 @@ Gothic linguistic corpora in [Text-Fabric](https://github.com/annotation/text-fa
 
 ## Status
 
-The UD conversion and token-level validation have passed CI, including the BHSA-inspired profile. Native PROIEL XML and Project Wulfila TEI converters are implemented; the combined research graph remains local. The standalone UD corpus release is independent of the web interface. See [releases](https://github.com/alexsosn/Gothic-TF/releases).
+The UD conversion and token-level validation have passed CI, including the BHSA-inspired profile. Native PROIEL XML and Project Wulfila TEI converters pass independent conversion and reload CI; the combined research graph remains local. The standalone UD corpus release is independent of the web interface. See [releases](https://github.com/alexsosn/Gothic-TF/releases).
 
 ## Build locally
 
@@ -24,6 +24,15 @@ api = TF.load("word lemma upos dependency")
 F, E = api.F, api.E
 ```
 
+## Additional source-native graphs (local)
+
+```sh
+python convert_proiel.py --output local/proiel-1.0
+python convert_wulfila.py --output local/wulfila --proiel sources/proiel/gothic-nt.xml --facsimile
+```
+
+PROIEL preserves 57,211 source tokens, including empty tokens, and 55,336 UD correspondence nodes. Wulfila preserves 67,404 word nodes, 3,655 lexemes and 3,801 apparatus entries. Both are validated by [native source graph CI](https://github.com/alexsosn/Gothic-TF/actions/workflows/native-source-graphs.yml). See [data rights](docs/data-license.md) before redistribution.
+
 ## Text-Fabric browser
 
 Clone the repository (the validated TF dataset is included), then run `text-fabric alexsosn/Gothic-TF:clone` from a conventional Text-Fabric clone location (`~/github/alexsosn/Gothic-TF`). The app configuration is in `app/config.yaml`. The native dataset is published in [`tf/ud-1.0`](tf/ud-1.0).
@@ -32,7 +41,7 @@ See the [feature reference](docs/features.md) for BHSA-compatible aliases, origi
 
 ## Static web browser
 
-The [public corpus browser](https://alexsosn.github.io/Gothic-TF/) is deployed by GitHub Actions after data and Chromium checks. The parallel reader groups words by canonical verse, with interactive alignment in both directions. Local Wulfila data are not included in public Pages.
+The [public corpus browser](https://alexsosn.github.io/Gothic-TF/) is deployed by GitHub Actions after data and Chromium checks. The parallel reader groups words by canonical verse, with interactive alignment in both directions. The browser includes separately attributed Wulfila source snapshots, lexical candidates, manuscript evidence, and independently licensed Greek data. See [sources, methods and licenses](https://alexsosn.github.io/Gothic-TF/sources.html). Chromium and Firefox tests verify the book-local reader, dictionary concordances and manuscript indices.
 
 For local development, run `python export_web.py` followed by `python -m http.server 8000 --directory site`, then open http://localhost:8000/.
 
