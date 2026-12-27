@@ -1,0 +1,68 @@
+"use strict";
+const WulfilaDictionary=(()=>{
+ let data=null,entries=[],matches=[],offset=0,occurrences=new Map();
+ const normalize=s=>String(s??"").normalize("NFC").toLocaleLowerCase();
+ const text=n=>(n.text||"")+n.children.map(c=>text(c)+(c.tail||"")).join("");
+ const head=n=>n.children.find(c=>["form","headword","orth","lemma"].includes(c.tag));
+ async function load(){
+  if(data)return;
+  const r=await fetch("wulfila-lexical-local.json");
+  if(!r.ok)throw Error("Local dictionary is not installed. Run export_manuscript_local.py.");
+  data=await r.json();
+  entries=Object.entries(data.lexemes).map(([id,l])=>({id,l,head: l.headword|| (head(l.record)?text(head(l.record)).trim():id),gloss:l.dictionary.map(text).join(" ")})).sort((a,b)=>a.head.localeCompare(b.head,"de"));
+  for(const [id,a] of Object.entries(data.analyses)){
+   for(const key of new Set(a.groups.flatMap(g=>g.options.map(l=>l.lexeme)).filter(Boolean))){
+    if(!occurrences.has(key))occurrences.set(key,[]);
+    occurrences.get(key).push(id);
+   }
+  }
+  for(const pos of [...new Set(entries.flatMap(e=>e.l.pos))].sort())$("dict-pos").add(new Option(pos,pos));
+  for(const letter of [...new Set(entries.map(e=>normalize(e.head).slice(0,1)))].filter(Boolean).sort())$("dict-letter").add(new Option(letter,letter));
+ }
+ function render(){
+  const target=$("dict-results");
+  for(const e of matches.slice(offset,offset+30)){
+   const a=element("article","",target);
+   const b=element("button",e.head+" · "+e.id,a);b.type="button";b.onclick=()=>open(e.id);
+   element("p",e.l.pos.join(", ")+" · "+(occurrences.get(e.id)?.length||0)+" candidate token occurrences",a);
+   element("p",e.gloss.trim().slice(0,200),a);
+  }
+  offset+=30;$("dict-more").hidden=offset>=matches.length;
+ }
+ async function open(id){
+  try{
+   await load();
+   const e=entries.find(x=>x.id===id);if(!e)return;
+   const panel=$("dict-entry");panel.replaceChildren();
+   element("h3",e.head+" · "+e.id,panel);
+   element("p",e.l.pos.join(", "),panel);
+   element("p",text(e.l.record),panel);
+   for(const d of e.l.dictionary)element("p",text(d),panel);
+   const ids=occurrences.get(id)||[];
+   element("h4",ids.length+" candidate token occurrences",panel);
+   const details=element("details","",panel);element("summary","Source token IDs",details);
+   element("p",ids.join(", "),details);
+   const m=await fetch("manuscript-local.json").then(r=>r.ok?r.json():null).catch(()=>null);
+   if(m){
+    const wanted=new Set(ids),slots=new Set(Object.entries(m.links).filter(([k,v])=>wanted.has(v.word)).map(([k])=>Number(k)));
+    const hits=corpus.flatMap(s=>s.tokens.filter(t=>slots.has(t.id)).map(t=>({t,s})));
+    element("h4",hits.length+" corresponding UD slots",panel);
+    for(const {t,s} of hits.slice(0,100)){
+     const b=element("button",t.ref+" · "+script(t),panel);b.type="button";b.onclick=()=>inspect(t,s);
+    }
+    if(hits.length>100)element("p","First 100 corresponding slots displayed; source IDs above are complete.",panel);
+   }
+  }catch(e){$("dict-status").textContent=e.message;}
+ }
+ async function search(){
+  try{
+   await load();
+   const q=normalize($("dict-query").value.trim()),where=$("dict-field").value,pos=$("dict-pos").value,letter=$("dict-letter").value;
+   matches=entries.filter(e=>(!pos||e.l.pos.includes(pos))&&(!letter||normalize(e.head).startsWith(letter))&&(!q||normalize(where==="gloss"?e.gloss:where==="id"?e.id:e.head).includes(q)));
+   $("dict-status").textContent=matches.length+" lexemes";$("dict-results").replaceChildren();offset=0;render();
+  }catch(e){$("dict-status").textContent=e.message;}
+ }
+ $("dict-form").addEventListener("submit",e=>{e.preventDefault();search();});
+ $("dict-more").onclick=render;
+ return {search,open};
+})();
