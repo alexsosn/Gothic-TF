@@ -1,6 +1,6 @@
 "use strict";
 const WulfilaDictionary=(()=>{
- let data=null,entries=[],matches=[],offset=0,index=null,ranking=null,entryGeneration=0,loading=null;
+ let data=null,entries=[],matches=[],offset=0,index=null,ranking=null,entryGeneration=0,loading=null,englishRanking=null;
  const occurrenceCache=new Map();
  const normalize=s=>String(s??"").normalize("NFC").toLocaleLowerCase();
  const text=n=>(n.text||"")+n.children.map(c=>text(c)+(c.tail||"")).join("");
@@ -12,7 +12,10 @@ const WulfilaDictionary=(()=>{
    [data,index]=await Promise.all([WulfilaSource.lexical(),fetchJSON("wulfila-source/dictionary-index.json")]);
    if(Object.keys(index).length!==3655||Object.keys(data.lexemes).some(id=>!index[id]))throw Error("Invalid dictionary index");
    entries=Object.entries(data.lexemes).map(([id,l])=>({id,l,head:l.headword||(head(l.record)?text(head(l.record)).trim():id),gloss:l.dictionary.map(text).join(" ")})).sort((a,b)=>a.head.localeCompare(b.head,"de"));
+   const english=await GothicEnglish.load();
+   for(const e of entries)e.english=GothicEnglish.candidates(english,e.head).rows;
    ranking=DictionaryRanking.build(entries.map(e=>({id:e.id,text:e.gloss})));
+   englishRanking=DictionaryRanking.build(entries.map(e=>({id:e.id,text:GothicEnglish.glosses(e.english).join(" ")})));
    for(const pos of [...new Set(entries.flatMap(e=>e.l.pos))].sort())$("dict-pos").add(new Option(pos,pos));
    for(const letter of [...new Set(entries.map(e=>normalize(e.head).slice(0,1)))].filter(Boolean).sort())$("dict-letter").add(new Option(letter,letter));
   })().catch(e=>{loading=null;throw e;});
@@ -30,6 +33,7 @@ const WulfilaDictionary=(()=>{
    const b=element("button",bothScripts(e.head)+" · "+e.id,a);b.type="button";b.onclick=()=>open(e.id);
    element("p",e.l.pos.join(", ")+" · "+index[e.id].count+" candidate token occurrences",a);
    if(e.score!==undefined)element("small","Text similarity: "+e.score.toFixed(3),a);
+   element("p","English: "+(GothicEnglish.glosses(e.english).slice(0,4).join("; ")||"No Wiktionary spelling match"),a);
    element("p",e.gloss.trim()?"Streitberg (German): "+e.gloss.trim().slice(0,200):"No linked Streitberg definition",a);
   }
   offset+=30;$("dict-more").hidden=offset>=matches.length;
@@ -44,6 +48,7 @@ const WulfilaDictionary=(()=>{
    element("h3",bothScripts(e.head)+" · "+e.id,panel);
    element("p",e.l.pos.join(", "),panel);
    const metadata=element("details","",panel);element("summary","Source lexical metadata",metadata);element("p",text(e.l.record),metadata);
+   GothicEnglish.render(panel,e.english,false);
    element("h4","Streitberg — German dictionary",panel);
    for(const d of e.l.dictionary)element("p",text(d),panel);
    const related=ranking.related(id).slice(0,8);
@@ -95,17 +100,17 @@ const WulfilaDictionary=(()=>{
    const q=normalize($("dict-query").value.trim()),where=$("dict-field").value,pos=$("dict-pos").value,letter=$("dict-letter").value;
    const method=$("dict-method").value,raw=$("dict-query").value.trim();
    const base=entries.filter(e=>(!pos||e.l.pos.includes(pos))&&(!letter||normalize(e.head).startsWith(letter)));
-   const field=e=>where==="gloss"?[e.gloss]:where==="id"?[e.id]:where==="word"?index[e.id].forms.flatMap(f=>[f,gothicForm(f)]):[e.head,gothicForm(e.head)];
+   const field=e=>where==="english"?GothicEnglish.glosses(e.english):where==="gloss"?[e.gloss]:where==="id"?[e.id]:where==="word"?index[e.id].forms.flatMap(f=>[f,gothicForm(f)]):[e.head,gothicForm(e.head)];
    if(method==="ranked"&&raw){
     const lookup=new Map(base.map(e=>[e.id,e]));
-    matches=ranking.search(raw).filter(x=>lookup.has(x.id)).map(x=>({...lookup.get(x.id),score:x.score}));
+    matches=(where==="english"?englishRanking:ranking).search(raw).filter(x=>lookup.has(x.id)).map(x=>({...lookup.get(x.id),score:x.score}));
    }else if(method==="regex"&&raw){
     const pattern=new RegExp(raw,"iu");matches=base.filter(e=>field(e).some(v=>pattern.test(v)));
    }else matches=base.filter(e=>!q||field(e).some(v=>method==="exact"?normalize(v)===q:normalize(v).includes(q)));
    $("dict-status").textContent=matches.length+" lexemes";$("dict-results").replaceChildren();offset=0;render();
   }catch(e){$("dict-status").textContent=e.message;}
  }
- function syncMethod(){const ranked=$("dict-method").querySelector('option[value="ranked"]');ranked.disabled=$("dict-field").value!=="gloss";if(ranked.disabled&&$("dict-method").value==="ranked")$("dict-method").value="exact";}
+ function syncMethod(){const ranked=$("dict-method").querySelector('option[value="ranked"]');ranked.disabled=!["gloss","english"].includes($("dict-field").value);if(ranked.disabled&&$("dict-method").value==="ranked")$("dict-method").value="exact";}
  $("dict-field").addEventListener("change",syncMethod);syncMethod();
  $("dict-form").addEventListener("submit",e=>{e.preventDefault();search();});
  $("dict-more").onclick=render;
