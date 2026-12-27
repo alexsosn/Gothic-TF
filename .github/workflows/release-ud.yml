@@ -32,7 +32,7 @@ jobs:
           import pathlib, subprocess, re
           root=pathlib.Path("tf/ud-1.0")
           tracked=set(subprocess.check_output(["git","ls-files",str(root)],text=True).splitlines())
-          actual={p.as_posix() for p in root.glob("*.tf")}
+          actual={p.as_posix() for p in root.glob("*.tf") if p.is_file() and not p.name.startswith(".")}
           print("Tracked only:", sorted(tracked-actual))
           print("Generated only:", sorted(actual-tracked))
           # git ls-files may include cached TF internals; restrict to direct features.
