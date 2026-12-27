@@ -52,7 +52,8 @@ const fs=require("node:fs/promises");
     await card.locator(".greek-token.parallel-linked").first().click();
     assert.ok(await card.locator(".gothic-token.parallel-linked").count());
     assert.equal(await card.locator(".greek-token.parallel-selected").count(),1);
-    assert.ok((await page.locator("#detail").innerText()).includes("pos:"));
+    assert.ok((await page.locator("#word-overview").innerText()).includes("pos:"));
+    assert.ok((await page.locator("#detail").textContent()).includes("pos:"));
     found=true;break;
    }
   }
