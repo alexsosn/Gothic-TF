@@ -88,18 +88,20 @@ function parallel(article,s){
 }
 
 function setMode(next, refresh=true) {
-  mode = ['reader','lexicon','lab','parallel','reverse'].includes(next) ? next : 'reader';
+  mode = ['reader','lexicon','lab','parallel','reverse','dictionary'].includes(next) ? next : 'reader';
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   document.querySelectorAll('[data-lab]').forEach(e=>e.hidden=mode!=='lab');
   document.querySelectorAll('[data-search]').forEach(e=>e.hidden=mode==='reader'||mode==='parallel');
-  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.',parallel:'Compare Gothic UD sentences with official SBLGNT by canonical verse; not word alignment.',reverse:'Search Greek morphology and examine Gothic candidate correspondences.'}[mode];
+  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.',parallel:'Compare Gothic UD sentences with official SBLGNT by canonical verse; not word alignment.',reverse:'Search Greek morphology and examine Gothic candidate correspondences.',dictionary:'Browse local Wulfila lexemes and Streitberg dictionary entries.'}[mode];
   if(mode==='reader'||mode==='parallel') { $('query').value=''; selectedLexeme=null; }
   if(mode!=='lab') for(const id of ['pos','feature','value']) $(id).value='';
   $('reverse-panel').hidden=mode!=='reverse';
-  $('filters').hidden=mode==='reverse';
-  $('results').hidden=mode==='reverse';
-  $('lexemeSummary').hidden=mode==='reverse';
-  if(mode==='reverse'){$('more').hidden=true;$('status').textContent='Greek to Gothic research workspace';const p=new URLSearchParams(location.search);p.set('mode','reverse');history.replaceState(null,'',location.pathname+'?'+p);}
+  $('dict-panel').hidden=mode!=='dictionary';
+  $('filters').hidden=mode==='reverse'||mode==='dictionary';
+  $('results').hidden=mode==='reverse'||mode==='dictionary';
+  $('lexemeSummary').hidden=mode==='reverse'||mode==='dictionary';
+  if(mode==='dictionary'){$('more').hidden=true;$('status').textContent='Local dictionary workspace';history.replaceState(null,'',location.pathname+'?mode=dictionary');if(refresh)WulfilaDictionary.search();}
+  else if(mode==='reverse'){$('more').hidden=true;$('status').textContent='Greek to Gothic research workspace';const p=new URLSearchParams(location.search);p.set('mode','reverse');history.replaceState(null,'',location.pathname+'?'+p);}
   else if(refresh) search();
 }
 
@@ -297,5 +299,5 @@ fetch("corpus.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).
   $("book").value=p.get("book")||"";chapters();
   for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
   $("gothic").checked=p.get("script")!=="latin";
-  if(mode!=="reverse")search();else ReverseSearch.restore();
+  if(mode==="dictionary")WulfilaDictionary.search();else if(mode!=="reverse")search();else ReverseSearch.restore();
 }).catch(e=>{$("status").textContent="Unable to load corpus: "+e.message;});
