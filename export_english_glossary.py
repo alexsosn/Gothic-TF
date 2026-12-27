@@ -49,6 +49,12 @@ def parse(raw):
         if ref:
             out[key(head)].append(dict(headword=head,pos=ref[1],reference=ref[2],entry=line))
             continue
+        # The reflexive paradigm is a grammatical article, not a short gloss.
+        # Preserve its original discussion; the English equivalents below are
+        # explicitly editorial summaries of the paradigm, not verbatim quotes.
+        if key(head)=="seina" and body.startswith("refl. prn. gen.; dat. sis, acc. sik,"):
+            out[key(head)].append(dict(headword=head,pos="refl. prn.",gloss="reflexive pronoun (himself, herself, itself, themselves)",entry=line,gloss_kind="editorial grammatical summary",source_section="150"))
+            continue
         if not g:continue
         pos,definition=g.groups()
         gloss=re.split(r";|\s+\[|\.—Cpd\.",definition,maxsplit=1)[0].strip()
