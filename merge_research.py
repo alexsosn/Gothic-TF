@@ -94,6 +94,18 @@ def merge(wulfila, parallel, output, ud=None, proiel=None):
                 value = nf.get(source,{}).get(n)
                 if value in values:
                     nf[alias][n] = values[value]
+    greek_pos = {"adjective":"adjv","conjunction":"conj","adverb":"advb",
+                 "interjection":"intj","noun":"subs","preposition":"prep","verb":"verb"}
+    for old in p.F.otype.s("sblgnt_word"):
+        n = maps["parallel"][old]
+        nf["languageISO"][n] = "grc"
+        for category,(alias,values) in aliases.items():
+            value = nf.get("parallel_morph_"+category,{}).get(n)
+            if value in values:
+                nf[alias][n] = values[value]
+        pos = nf.get("parallel_morph_pos",{}).get(n)
+        if pos in greek_pos:
+            nf["sp"][n] = greek_pos[pos]
     if ud is not None:
         for old in sources["ud"].F.otype.s("word"):
             n = maps["ud"][old]
