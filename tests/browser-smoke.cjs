@@ -102,7 +102,7 @@ const fs=require("node:fs/promises");
  await page.locator("#dict-query").fill("waurd");
  await page.locator("#dict-field").selectOption("head");
  await page.locator("#dict-method").selectOption("exact");
- assert.ok(await page.locator('#dict-method option[value="ranked"]').isDisabled());
+ assert.equal(await page.locator('#dict-method option[value="ranked"]').evaluate(el=>el.disabled),true);
  await page.locator("#dict-form button").click();
  await page.waitForFunction(()=>document.querySelector("#dict-results article"));
  await page.locator("#dict-results article button").first().click();
