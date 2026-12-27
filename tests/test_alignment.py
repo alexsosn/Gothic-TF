@@ -19,7 +19,7 @@ class GreekAlignmentTests(unittest.TestCase):
         self.assertEqual(candidates(["λόγος"],[]), {})
 
     def test_reference(self):
-        self.assertEqual(reference("1COR 1.2"),("1 Corinthians",1,2))
+        self.assertEqual(reference("1COR 1.2"),("1_Corinthians",1,2))
         self.assertIsNone(reference("MARK Incipit.0"))
 
 if __name__ == "__main__":
