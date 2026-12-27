@@ -7,6 +7,7 @@ on:
       - site/**
       - export_web.py
       - export_wiktionary.py
+      - export_english_glossary.py
       - export_wulfila_index.py
       - export_alignment_web.py
       - tests/test_edition_alignment.cjs
@@ -58,6 +59,11 @@ jobs:
           curl --fail --location --retry 4 https://kaikki.org/dictionary/Gothic/kaikki.org-dictionary-Gothic.jsonl -o /tmp/gothic-wiktionary.jsonl
           python export_wiktionary.py /tmp/gothic-wiktionary.jsonl
           node --check site/gothic-english.js
+      - name: Export pinned historical English glossary and incremental coverage
+        run: |
+          curl --fail --location --retry 4 https://www.gutenberg.org/files/50336/50336-h/50336-h.htm -o /tmp/braune.html
+          echo '6b9b9c1df5bf1d35cc5ce301a02d7c4a381fa598cb692f1c33991e18821a744c  /tmp/braune.html' | sha256sum -c
+          python export_english_glossary.py /tmp/braune.html
       - name: Resolve external manuscript facsimile links
         run: |
           python - <<'PY'
