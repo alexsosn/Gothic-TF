@@ -10,3 +10,6 @@ assert.ok(align(left,right).some(p=>p.i===1&&p.j===1&&p.status==="unique_lemma_g
 assert.ok(!align([{form:"α",lemma:"λ"},{form:"β",lemma:"λ"}],[{word:"γ",lemma:"λ"}]).length);
 assert.ok(!align([{form:"α",lemma:"λ"},{form:"β",lemma:"μ"}],[{word:"γ",lemma:"μ"},{word:"δ",lemma:"λ"}]).length);
 console.log("Edition alignment regression tests passed");
+
+assert.equal(normalize("ᾧ"),"ωι");
+assert.notEqual(normalize("ᾧ"),normalize("ὧ"));
