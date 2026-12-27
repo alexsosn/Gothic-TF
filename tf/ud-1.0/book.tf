@@ -4,7 +4,7 @@
 @source=https://raw.githubusercontent.com/UniversalDependencies/UD_Gothic-PROIEL/c51bc78b73ecea95bd4569a904544ce660636446/
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-27T10:24:31+00:00Z
+@dateWritten=2026-12-27T10:36:42+00:00Z
 
 59041	MATT
 MARK
