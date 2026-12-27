@@ -275,6 +275,8 @@ function inspect(t,s) {
   $("lexemeLink").textContent="Lexeme: "+bothScripts(t.lemma,t.lex_utf8)+" · "+(t.upos||"")+" ("+(t.freq_lex||0)+" occurrences)";
   tree(s,t);
   showAlignment(t);
+  const english=element("section","",$("word-overview"));
+  GothicEnglish.load().then(entries=>{if(selectedToken===t.id){const c=GothicEnglish.candidates(entries,t.lemma,t.upos);GothicEnglish.render(english,c.rows,c.matched);}}).catch(e=>{if(selectedToken===t.id)english.textContent="English glossary unavailable: "+e.message;});
   const manuscript=$("manuscript-detail"), lexical=$("wulfila-lexical");
   manuscript.textContent="Open this section to load manuscript evidence.";lexical.textContent="Open this section to load Wulfila analyses.";
   manuscript.closest("details").ontoggle=()=>{if(manuscript.closest("details").open&&selectedToken===t.id)showManuscript(t);};
@@ -342,6 +344,8 @@ async function search() {
   if(selectedLexeme) {
     const [lemma,pos]=JSON.parse(selectedLexeme);
     element("h2",bothScripts(lemma)+" · "+pos,summary);
+    const english=element("section","",summary);
+    GothicEnglish.load().then(entries=>{if(english.isConnected){const c=GothicEnglish.candidates(entries,lemma,pos);GothicEnglish.render(english,c.rows,c.matched);}}).catch(e=>{english.textContent="English glossary unavailable: "+e.message;});
     const entries=lexemes.get(selectedLexeme)||[];
     element("p",entries.length+" corpus occurrences",summary);
     const forms=new Map();
