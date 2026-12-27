@@ -1,6 +1,16 @@
 "use strict";
 const GothicEnglish=(()=>{
  let pending;
+ const bridgeCache=new Map();
+ function bridge(book){if(!bridgeCache.has(book))bridgeCache.set(book,fetchJSON("wulfila-source/lexical-books/"+encodeURIComponent(book)+".json").catch(e=>{bridgeCache.delete(book);throw e;}));return bridgeCache.get(book);}
+ async function tokenCandidates(data,t){
+  const base=candidates(data,t.lemma,t.upos,t.word);
+  const record=(await bridge(ref(t)[0]))[String(t.id)];
+  if(!record)return base;
+  const rows=[...base.rows],seen=new Set(rows.map(e=>JSON.stringify([e.source,e.word,e.pos,e.etymology_number,e.senses])));
+  for(const lemma of record.lemmas){for(const e of candidates(data,lemma.head,t.upos).rows){const key=JSON.stringify([e.source,e.word,e.pos,e.etymology_number,e.senses]);if(seen.has(key))continue;seen.add(key);rows.push({...e,wulfila:lemma});}}
+  return {rows,matched:base.matched};
+ }
  const posMap={NOUN:["noun"],PROPN:["name","proper-noun"],VERB:["verb"],AUX:["verb"],ADJ:["adj"],ADV:["adv"],PRON:["pron"],DET:["det","pron"],ADP:["prep"],CCONJ:["conj"],SCONJ:["conj"],NUM:["num"],PART:["particle"],INTJ:["intj"]};
  function load(){if(!pending)pending=Promise.all([fetchJSON("wiktionary-glosses.json"),fetchJSON("wiktionary-forms.json"),fetchJSON("english-glossary.json")]).then(([d,f,h])=>({entries:d.entries,relations:f.relations,historical:h})).catch(e=>{pending=null;throw e;});return pending;}
  function candidates(data,lemma,upos,form){
@@ -43,13 +53,14 @@ const GothicEnglish=(()=>{
  function glosses(rows){return [...new Set(rows.flatMap(e=>e.senses.flatMap(s=>s.glosses||[])))];}
  function render(parent,rows,matched){
   if(!rows.length){parent.hidden=true;return;}
+  parent.hidden=false;
   element("h4","English — Wiktionary / Braune–Balg (lexical candidates)",parent);
   for(const entry of rows){
    const historical=entry.source==="braune-balg";
-   const line=element("p",(historical?"Braune–Balg · ":"Wiktionary · ")+entry.pos+" · "+glosses([entry]).join("; ")+(entry.path?.length?" — via "+entry.path.map(e=>e.kind+": "+e.target).join(" → "):entry.origin==="surface form"?" — surface-form candidate":""),parent);
+   const line=element("p",(historical?"Braune–Balg · ":"Wiktionary · ")+entry.pos+" · "+glosses([entry]).join("; ")+(entry.wulfila?" · Wulfila: "+bothScripts(entry.wulfila.head):"")+(entry.path?.length?" — via "+entry.path.map(e=>e.kind+": "+e.target).join(" → "):entry.origin==="surface form"?" — surface-form candidate":""),parent);
    const a=element("a"," Source",line);a.href=historical?entry.sourceUrl:"https://en.wiktionary.org/wiki/"+encodeURIComponent(entry.word)+"#Gothic";a.target="_blank";a.rel="noopener noreferrer";
    if(historical){if(entry.glossKind)element("small",entry.glossKind,line);const detail=element("details","",parent);element("summary","Original historical entry",detail);element("p",entry.sourceEntry,detail);}
   }
  }
- return {load,candidates,glosses,render};
+ return {load,candidates,tokenCandidates,glosses,render};
 })();
