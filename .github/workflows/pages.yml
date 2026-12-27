@@ -32,6 +32,7 @@ jobs:
       - run: python export_web.py
       - run: python export_alignment_web.py
       - run: node --check site/browser.js
+      - run: node --check site/reverse-search.js
       - run: node --check site/edition-alignment.js
       - run: node tests/test_edition_alignment.cjs
       - uses: actions/configure-pages@v5
