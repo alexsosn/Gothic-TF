@@ -98,6 +98,12 @@ def merge(wulfila, parallel, output, ud=None, proiel=None):
         query = loaded.S.search("parallel_gothic_token\n-proiel_ud_bridge> unit source_graph=ud",limit=10)
         assert query
         print("UD bridge query:",len(query),"bounded matches")
+    if "parallel_got_dependency" in ef and "parallel_grc_dependency" in ef:
+        syntax = loaded.S.search("parallel_gothic_token\n-parallel_got_dependency> parallel_gothic_token",limit=10)
+        assert syntax
+        comparison = loaded.S.search("parallel_gothic_token\n-parallel_proiel_alignment> parallel_tischendorf_token\n-parallel_grc_dependency> parallel_tischendorf_token",limit=10)
+        assert comparison
+        print("Cross-language syntax query:",len(comparison),"bounded matches")
     print("Validated merged research graph:",next_node,"nodes; cross-graph query:",len(result),"bounded matches")
 
 if __name__=="__main__":
