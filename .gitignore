@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local-only restricted source and browser data
+/local/
+/sources/
+/site/manuscript-local.json
