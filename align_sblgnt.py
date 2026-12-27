@@ -106,7 +106,7 @@ def align(gothic, greek, directory, output=None):
     if output:
         output.mkdir(parents=True, exist_ok=True)
         hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                  for p in sorted(directory.glob("*.tf"))}
+                  for p in sorted(directory.glob("*.tf")) if p.is_file()}
         with (output / "target-sha256.txt").open("w", encoding="utf-8") as stream:
             for name, digest in hashes.items():
                 stream.write(f"{digest}  {name}\n")
