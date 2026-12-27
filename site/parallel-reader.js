@@ -55,6 +55,7 @@ const ParallelReader=(()=>{
      const hits=pairs.filter(p=>p.j===j);
      for(const p of hits)mark(gb.get(p.slot),"parallel-linked");
      selectedToken=null;
+     openInspector(w.word,w.lemma,Object.entries(w).filter(([k])=>k.startsWith("morph_")).map(([k,v])=>k.slice(6)+": "+v));
      $("detail").textContent=[w.word+" · "+w.lemma,...Object.entries(w).filter(([k])=>k.startsWith("morph_")).map(([k,v])=>k.slice(6)+": "+v)].join("\n");
      $("lexemeLink").hidden=true;$("tree").textContent="Select a Gothic word to inspect its dependency tree.";
      $("manuscript-detail").replaceChildren();$("wulfila-lexical").replaceChildren();
