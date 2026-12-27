@@ -43,6 +43,16 @@ def audit(directory, proiel_path):
         if e.tag in ("tag","pos","class") and e.get("id"):
             print("Grammar definition",e.tag,e.get("id"),e.get("paradigm"),
                   [(x.tag,dict(x.attrib),"".join(x.itertext()).strip()) for x in e.findall("name")])
+    # Inspect page-break scopes and facsimile pointers before deriving ranges.
+    root = roots["edition.xml"]
+    parents = {child:parent for parent in root.iter() for child in parent}
+    local = lambda e: e.tag.rsplit("}",1)[-1]
+    pages = [e for e in root.iter() if local(e)=="pb"]
+    print("Page break attribute signatures",dict(Counter(tuple(sorted(e.attrib)) for e in pages)))
+    print("Page break parent signatures",dict(Counter(local(parents[e]) for e in pages)))
+    for e in pages[:12]:
+        print("Page break sample",dict(e.attrib),[(local(p),dict(p.attrib)) for p in (parents[e],parents.get(parents[e],root))])
+    print("Facsimile attribute count",sum("facs" in e.attrib for e in root.iter()))
     tokens = {}
     segments = {}
     counts = Counter()
