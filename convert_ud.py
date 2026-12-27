@@ -95,6 +95,7 @@ def build(paths, output):
             nf[typ][n] = k[-1]
     md = {"": {"source":BASE,"license":"CC BY-NC-SA 3.0","language":"got"},
           "otext":{"sectionTypes":"book,chapter,verse","sectionFeatures":"book,chapter,verse","fmt:text-orig-full":"{word}{after}"},
+          "oslots":{"valueType":"int","edgeValues":False},
           "dependency":{"edgeValues":True,"valueType":"str","description":"dependent to head, labeled by UD relation"}}
     for f in nf:
         md[f] = {"valueType":"int" if f in ("chapter","verse") else "str"}
@@ -102,6 +103,7 @@ def build(paths, output):
     tf = Fabric(locations=str(output))
     if not tf.save(nodeFeatures=dict(nf),edgeFeatures=dict(ef),metaData=md):
         raise RuntimeError("TF save failed")
+    tf = Fabric(locations=str(output))
     api = tf.load("word lemma upos dependency")
     if not api:
         raise RuntimeError("TF load failed")
