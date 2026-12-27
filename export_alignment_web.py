@@ -8,7 +8,7 @@ from inspect_proiel import REV
 
 def main():
     gothic, greek = sources(Path("sources/proiel"))
-    api = Fabric(locations="tf/ud-1.0").load("sent_id word")
+    api = Fabric(locations="tf/ud-1.0").load("sent_id word ref")
     if not api:
         raise RuntimeError("UD corpus unavailable")
     slots = correspondence(gothic, api)
@@ -45,7 +45,23 @@ def main():
               license="CC-BY-NC-SA-4.0",method="Original PROIEL alignment IDs; exact UD sentence/token correspondence; split tokens share source identity",
               links=links, verses=contexts, wulfila=wulfila)
     Path("site/proiel-alignment.json").write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
-    print("Validated source alignment:",len(links),"UD slots")
+    # Partition by the Gothic token's original book, including cross-verse
+    # Greek contexts and Wulfila identities. The global data remain unchanged.
+    directory=Path("site/alignment-books")
+    directory.mkdir(exist_ok=True)
+    by_book=defaultdict(set)
+    for w in api.F.otype.s("word"):
+        by_book[api.F.ref.v(w).split("_",1)[0]].add(str(w))
+    greek_books=dict(zip("MATT MARK LUKE JOHN ROM 1COR 2COR GAL EPH PHIL COL 1THESS 2THESS 1TIM 2TIM TIT PHLM".split(),
+                         "Matthew Mark Luke John Romans 1_Corinthians 2_Corinthians Galatians Ephesians Philippians Colossians 1_Thessalonians 2_Thessalonians 1_Timothy 2_Timothy Titus Philemon".split()))
+    for book,ids in by_book.items():
+        local_links={k:links[k] for k in ids if k in links}
+        keys={":".join(map(str,l["ref"])) for l in local_links.values()}
+        keys.update(k for k in contexts if k.split(":")[0]==greek_books.get(book))
+        shard=dict(data,links=local_links,verses={k:contexts[k] for k in sorted(keys) if k in contexts},
+                   wulfila={k:wulfila[k] for k in ids if k in wulfila})
+        (directory/(book+".json")).write_text(json.dumps(shard,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    print("Validated source alignment:",len(links),"UD slots;",len(by_book),"book shards")
 
 if __name__=="__main__":
     main()
