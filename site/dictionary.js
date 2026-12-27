@@ -50,13 +50,14 @@ const WulfilaDictionary=(()=>{
    element("p",ids.join(", "),details);
    for(const id of ids.slice(0,100)){const a=data.analyses[id];element("p",[a.book,a.segment,a.witness,a.form].filter(Boolean).join(" · "),panel);}
    if(ids.length>100)element("small","First 100 source occurrences shown.",panel);
-   const m=await fetch("manuscript-local.json").then(r=>r.ok?r.json():null).catch(()=>null);
+   const a=await alignmentData();
+   const m={links:Object.fromEntries(Object.entries(a.wulfila||{}).filter(([slot,l])=>{const t=data.analyses[l.word];return t&&t.segment===l.segment&&t.witness===l.witness;}))};
    if(m){
     const wanted=new Set(ids),slots=new Set(Object.entries(m.links).filter(([k,v])=>wanted.has(v.word)).map(([k])=>Number(k)));
     const hits=corpus.flatMap(s=>s.tokens.filter(t=>slots.has(t.id)).map(t=>({t,s})));
     element("h4",hits.length+" corresponding UD slots",panel);
     for(const {t,s} of hits.slice(0,100)){
-     const b=element("button",t.ref+" · "+script(t),panel);b.type="button";b.onclick=()=>inspect(t,s);
+     const b=element("button",t.ref+" · "+script(t),panel);b.type="button";b.onclick=()=>{setMode("parallel",false);const [book,ch,v]=ref(t);$("book").value=book;chapters();$("chapter").value=ch;$("verse").value=v;search();inspect(t,s);};
     }
     if(hits.length>100)element("p","First 100 corresponding slots displayed; source IDs above are complete.",panel);
    }
