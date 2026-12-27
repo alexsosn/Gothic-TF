@@ -5,6 +5,9 @@ on:
     paths:
       - build_parallel.py
       - merge_research.py
+      - align_proiel.py
+      - convert_ud.py
+      - bhsa_profile.py
       - convert_wulfila.py
       - align_greek.py
       - align_sblgnt.py
@@ -46,5 +49,5 @@ jobs:
       - name: Build Wulfila with PROIEL identity links
         run: python convert_wulfila.py --proiel sources/proiel/gothic-nt.xml --output "$RUNNER_TEMP/wulfila"
       - name: Merge and query local research graph
-        run: python merge_research.py --wulfila "$RUNNER_TEMP/wulfila" --parallel "$RUNNER_TEMP/parallel" --output "$RUNNER_TEMP/research"
+        run: python merge_research.py --wulfila "$RUNNER_TEMP/wulfila" --parallel "$RUNNER_TEMP/parallel" --output "$RUNNER_TEMP/research" --ud tf/ud-1.0 --proiel sources/proiel/gothic-nt.xml
       # No source text, Greek TF data or alignment reports are uploaded.
