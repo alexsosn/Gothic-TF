@@ -161,6 +161,10 @@ function chapters() {
 function element(tag, value, parent) {
   const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;
 }
+const gothicAlphabet="abgdeqzþiklmnj uprst wfxƕo".replaceAll(" ","");
+const gothicLetters=Array.from("𐌰𐌱𐌲𐌳𐌴𐌵𐌶𐌸𐌹𐌺𐌻𐌼𐌽𐌾𐌿𐍀𐍂𐍃𐍄𐍅𐍆𐍇𐍈𐍉");
+function gothicForm(value){return Array.from(String(value??"")).map(c=>gothicLetters[gothicAlphabet.indexOf(c.toLowerCase())]||c).join("");}
+function bothScripts(latin,unicode){const a=String(latin??""),b=unicode||gothicForm(a);return a===b?a:b+" · "+a;}
 function script(t) { return $("gothic").checked ? t.g_word_utf8 : t.word; }
 function lexKey(t) { return JSON.stringify([t.lemma,t.upos]); }
 function showLexeme(t) {
@@ -259,7 +263,7 @@ function openInspector(form,lemma,features){
 $("inspector-close").onclick=()=>{$("inspector").classList.remove("is-open");document.body.classList.remove("inspector-open");if(inspectorTrigger?.isConnected)inspectorTrigger.focus({preventScroll:true});};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("inspector").classList.contains("is-open"))$("inspector-close").click();});
 function inspect(t,s) {
-  openInspector(script(t),t.lemma,[t.upos,...Object.entries(t).filter(([k])=>k.startsWith("morph_")).map(([k,v])=>k.slice(6)+": "+v)]);
+  openInspector(bothScripts(t.word,t.g_word_utf8),bothScripts(t.lemma,t.lex_utf8),[t.upos,...Object.entries(t).filter(([k])=>k.startsWith("morph_")).map(([k,v])=>k.slice(6)+": "+v)]);
   const head = s.tokens.find(x=>t.heads.includes(x.id));
   const dependents = s.tokens.filter(x=>x.heads.includes(t.id));
   const fields = Object.entries(t).filter(([k])=>k!=="heads").map(([k,v])=>k+": "+v);
@@ -268,7 +272,7 @@ function inspect(t,s) {
   $("detail").textContent=fields.join("\n");
   $("lexemeLink").hidden=!t.lemma;
   $("lexemeLink").onclick=()=>showLexeme(t);
-  $("lexemeLink").textContent="Lexeme: "+(t.lemma||"")+" · "+(t.upos||"")+" ("+(t.freq_lex||0)+" occurrences)";
+  $("lexemeLink").textContent="Lexeme: "+bothScripts(t.lemma,t.lex_utf8)+" · "+(t.upos||"")+" ("+(t.freq_lex||0)+" occurrences)";
   tree(s,t);
   showAlignment(t);
   const manuscript=$("manuscript-detail"), lexical=$("wulfila-lexical");
@@ -337,12 +341,12 @@ async function search() {
   const summary=$("lexemeSummary");summary.replaceChildren();
   if(selectedLexeme) {
     const [lemma,pos]=JSON.parse(selectedLexeme);
-    element("h2",lemma+" · "+pos,summary);
+    element("h2",bothScripts(lemma)+" · "+pos,summary);
     const entries=lexemes.get(selectedLexeme)||[];
     element("p",entries.length+" corpus occurrences",summary);
     const forms=new Map();
     for(const t of entries)forms.set(t.word,(forms.get(t.word)||0)+1);
-    element("p","Forms: "+[...forms.entries()].sort((a,b)=>b[1]-a[1]).map(([f,n])=>f+" ("+n+")").join(", "),summary);
+    element("p","Forms: "+[...forms.entries()].sort((a,b)=>b[1]-a[1]).map(([f,n])=>bothScripts(f)+" ("+n+")").join(", "),summary);
     const clear=element("button","Clear lexeme filter",summary);
     clear.type="button";clear.onclick=()=>{selectedLexeme=null;search();};
   }
