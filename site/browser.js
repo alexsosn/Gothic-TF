@@ -245,18 +245,18 @@ function inspect(t,s) {
   if(manuscript.closest("details").open)showManuscript(t);
   else if(lexical.closest("details").open)alignmentData().then(a=>{const l=a.wulfila?.[String(t.id)];if(selectedToken===t.id&&l)showWulfilaLexical(t,l.word);});
 }
-function predicate(t) {
-  const [book,chapter,verse]=ref(t);
-  const q=$("query").value.trim().normalize("NFC").toLowerCase();
-  const fields=$("query-field").value==="word"?[t.word,t.g_word_utf8]:[t.lemma,t.lex_utf8];
-  const textMatch=!q||fields.some(v=>{const x=String(v??"").normalize("NFC").toLowerCase();return $("query-match").value==="contains"?x.includes(q):x===q;});
-  const field=$("feature").value;
-  return (!selectedLexeme||lexKey(t)===selectedLexeme) && (!$("book").value||book===$("book").value)
-    &&(!$("chapter").value||chapter===$("chapter").value)
-    &&(!$("verse").value.trim()||verse===$("verse").value.trim())
-    &&textMatch
-    &&(!$("pos").value||t.upos===$("pos").value)
-    &&(!field||String(t[field]??"") === $("value").value.trim());
+let matchingSlots=new Set(),allVerseGroups=null;
+function predicate(t){return matchingSlots.has(t.id);}
+function compileQuery(){
+ const norm=x=>String(x??"").normalize("NFC").toLowerCase();
+ const book=$("book").value,chapter=$("chapter").value,verse=$("verse").value.trim();
+ const q=norm($("query").value.trim()),word=$("query-field").value==="word",contains=$("query-match").value==="contains";
+ const pos=$("pos").value,field=$("feature").value,value=$("value").value.trim(),lex=selectedLexeme;
+ return t=>{
+  const [b,c,v]=ref(t);
+  if((book&&b!==book)||(chapter&&c!==chapter)||(verse&&v!==verse)||(pos&&t.upos!==pos)||(field&&String(t[field]??"")!==value)||(lex&&lexKey(t)!==lex))return false;
+  return !q||(word?[t.word,t.g_word_utf8]:[t.lemma,t.lex_utf8]).some(x=>contains?norm(x).includes(q):norm(x)===q);
+ };
 }
 let resultGroups=[];
 function verseResults(){return mode==="parallel"||(["lexicon","lab"].includes(mode)&&$("search-context").value!=="sentence");}
@@ -288,10 +288,12 @@ function render() {
 }
 function search() {
   ParallelReader.clear();
-  matches=corpus.filter(s=>s.tokens.some(predicate));
-  resultGroups=verseResults()?ParallelReader.groups(corpus).filter(g=>g.items.some(({t})=>predicate(t))):[];
+  const test=compileQuery();matchingSlots=new Set();matches=[];
+  for(const s of corpus){let found=false;for(const t of s.tokens)if(test(t)){matchingSlots.add(t.id);found=true;}if(found)matches.push(s);}
+  if(verseResults()&&!allVerseGroups)allVerseGroups=ParallelReader.groups(corpus);
+  resultGroups=verseResults()?allVerseGroups.filter(g=>g.items.some(({t})=>predicate(t))):[];
   offset=0;$("results").replaceChildren();
-  const count=matches.reduce((n,s)=>n+s.tokens.filter(predicate).length,0);
+  const count=matchingSlots.size;
   $("status").textContent=mode==="parallel"?resultGroups.length+" verse pairs":count+" matching tokens in "+(verseResults()?resultGroups.length+" verses":matches.length+" sentences");
   const summary=$("lexemeSummary");summary.replaceChildren();
   if(selectedLexeme) {
