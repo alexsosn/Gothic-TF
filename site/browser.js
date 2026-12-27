@@ -2,6 +2,31 @@
 const $ = id => document.getElementById(id);
 let corpus = [], matches = [], offset = 0, selectedLexeme = null;
 const lexemes = new Map();
+let bookManifest=null, loadedScope=null, fullCorpusPromise=null, searchGeneration=0;
+const bookPromises=new Map();
+async function fetchJSON(url){
+ const r=await fetch(url);if(!r.ok)throw Error(url+" HTTP "+r.status);return r.json();
+}
+function installCorpus(rows,scope){
+ if(loadedScope===scope)return;
+ corpus=rows;loadedScope=scope;allVerseGroups=null;lexemes.clear();
+ for(const sentence of rows)for(const t of sentence.tokens)if(t.lemma){
+  const key=lexKey(t);if(!lexemes.has(key))lexemes.set(key,[]);lexemes.get(key).push(t);
+ }
+}
+async function ensureFullCorpus(){
+ if(loadedScope==="all")return corpus;
+ if(!fullCorpusPromise)fullCorpusPromise=fetchJSON("corpus.json").catch(e=>{fullCorpusPromise=null;throw e;});
+ const rows=await fullCorpusPromise;installCorpus(rows,"all");return corpus;
+}
+async function ensureCorpus(book){
+ if(loadedScope==="all"||loadedScope===book&&book)return corpus;
+ if(!book||!bookManifest?.[book])return ensureFullCorpus();
+ if(!bookPromises.has(book))bookPromises.set(book,fetchJSON("corpus-books/"+encodeURIComponent(book)+".json").catch(e=>{bookPromises.delete(book);throw e;}));
+ const rows=await bookPromises.get(book);
+ if(loadedScope==="all")return corpus;
+ return rows;
+}
 const pageSize = 50;
 let mode = 'reader';
 const greekBooks={MATT:"Matthew",MARK:"Mark",LUKE:"Luke",JOHN:"John",ROM:"Romans","1COR":"1_Corinthians","2COR":"2_Corinthians",GAL:"Galatians",EPH:"Ephesians",PHIL:"Philippians",COL:"Colossians","1THESS":"1_Thessalonians","2THESS":"2_Thessalonians","1TIM":"1_Timothy","2TIM":"2_Timothy",TIT:"Titus",PHLM:"Philemon"};
@@ -88,6 +113,7 @@ function parallel(article,s){
 }
 
 function setMode(next, refresh=true) {
+  ++searchGeneration;
   mode = ['reader','lexicon','lab','parallel','reverse','dictionary'].includes(next) ? next : 'reader';
   const group={reader:"read",parallel:"read",lexicon:"search",lab:"search",dictionary:"dictionary",reverse:"research"}[mode];
   document.querySelectorAll('[data-workspace]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.workspace===group)));
@@ -121,8 +147,9 @@ function ref(t) {
   return m ? m.slice(1) : ["","",""];
 }
 function chapters() {
-  const selected = $("book").value;
-  options("chapter", unique(corpus.flatMap(s=>s.tokens.filter(t=>!selected||ref(t)[0]===selected).map(t=>ref(t)[1]))));
+ const selected=$("book").value;
+ const values=selected?bookManifest?.[selected]?.chapters||[]:unique(Object.values(bookManifest||{}).flatMap(x=>x.chapters));
+ options("chapter",values);
 }
 function element(tag, value, parent) {
   const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;
@@ -286,7 +313,13 @@ function render() {
   offset+=pageSize;
   $("more").hidden=offset>=matches.length;
 }
-function search() {
+async function search() {
+ const generation=++searchGeneration,book=$("book").value;
+ try{
+  if(loadedScope!=="all"&&loadedScope!==book){$("status").textContent="Loading "+(book||"full corpus")+"…";$("more").hidden=true;}
+  const rows=await ensureCorpus(book);
+  if(generation!==searchGeneration)return;
+  if(loadedScope!=="all"&&rows!==corpus)installCorpus(rows,book);
   ParallelReader.clear();
   const test=compileQuery();matchingSlots=new Set();matches=[];
   for(const s of corpus){let found=false;for(const t of s.tokens)if(test(t)){matchingSlots.add(t.id);found=true;}if(found)matches.push(s);}
@@ -316,6 +349,7 @@ function search() {
   if(mode==="parallel"&&slot&&matches.some(s=>s.tokens.some(t=>String(t.id)===slot&&predicate(t))))p.set("slot",slot);
   history.replaceState(null,"",location.pathname+(p.size?"?"+p:""));
   render();
+ }catch(e){if(generation===searchGeneration)$("status").textContent="Unable to load corpus: "+e.message;}
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 document.querySelectorAll("[data-workspace]").forEach(b=>b.addEventListener("click",()=>setMode({read:"reader",search:"lexicon",dictionary:"dictionary",research:"reverse"}[b.dataset.workspace])));
@@ -323,21 +357,29 @@ $("filters").addEventListener("submit",e=>{e.preventDefault();selectedLexeme=nul
 $("book").addEventListener("change",chapters);
 $("more").addEventListener("click",render);
 $("gothic").addEventListener("change",search);
-fetch("corpus.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
-  corpus=data;
-  const tokens=corpus.flatMap(s=>s.tokens);
-  for(const t of tokens)if(t.lemma){const key=lexKey(t);if(!lexemes.has(key))lexemes.set(key,[]);lexemes.get(key).push(t);}
-  options("book",unique(tokens.map(t=>ref(t)[0])));
-  options("pos",unique(tokens.map(t=>t.upos).filter(Boolean)).sort());
-  options("feature",unique(tokens.flatMap(t=>Object.keys(t).filter(k=>k.startsWith("morph_")||["sp","gn","nu","ps","vt"].includes(k)))).sort());
-  const p=new URLSearchParams(location.search);
-  setMode(p.get("mode") || (p.has("lexeme") ? "lexicon" : p.has("feature")||p.has("pos") ? "lab" : p.has("query") ? "lexicon" : "reader"),false);
-  if(lexemes.has(p.get("lexeme")))selectedLexeme=p.get("lexeme");
-  $("book").value=p.get("book")||"";chapters();
-  for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
-  $("search-context").value=["verse","parallel","sentence"].includes(p.get("search-context"))?p.get("search-context"):"verse";
-  $("query-field").value=p.get("query-field")==="word"?"word":"lemma";
-  $("query-match").value=p.get("query-match")==="contains"?"contains":"exact";
-  $("gothic").checked=p.get("script")!=="latin";
-  if(mode==="dictionary")WulfilaDictionary.search();else if(mode!=="reverse"){search();const slot=p.get("slot");if(slot&&mode==="parallel"){const b=document.querySelector(`.gothic-token[data-slot="${CSS.escape(slot)}"]`);if(b){b.scrollIntoView({block:"center"});b.click();}}}else ReverseSearch.restore();
+fetchJSON("corpus-books.json").then(async manifest=>{
+ bookManifest=manifest;
+ options("book",Object.keys(manifest));
+ const p=new URLSearchParams(location.search);
+ const initial=p.get("mode")||(p.has("feature")||p.has("pos")?"lab":p.has("lexeme")||p.has("query")?"lexicon":"reader");
+ setMode(initial,false);
+ $("book").value=p.get("book")||((mode==="reader"||mode==="parallel")?Object.keys(manifest)[0]:"");chapters();
+ options("pos",unique(Object.values(manifest).flatMap(x=>x.pos||[])).sort());
+ options("feature",unique(Object.values(manifest).flatMap(x=>x.features||[])).sort());
+ for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
+ if(p.has("lexeme")){try{const key=JSON.parse(p.get("lexeme"));if(Array.isArray(key)&&key.length===2)selectedLexeme=p.get("lexeme");}catch{}}
+ $("search-context").value=["verse","parallel","sentence"].includes(p.get("search-context"))?p.get("search-context"):"verse";
+ $("query-field").value=p.get("query-field")==="word"?"word":"lemma";
+ $("query-match").value=p.get("query-match")==="contains"?"contains":"exact";
+ $("gothic").checked=p.get("script")!=="latin";
+ if(mode==="dictionary")WulfilaDictionary.search();
+ else if(mode==="reverse")ReverseSearch.restore();
+ else{
+  await search();
+  const slot=p.get("slot");
+  if(slot&&mode==="parallel"){
+   const b=document.querySelector(`.gothic-token[data-slot="${CSS.escape(slot)}"]`);
+   if(b){b.scrollIntoView({block:"center"});b.click();}
+  }
+ }
 }).catch(e=>{$("status").textContent="Unable to load corpus: "+e.message;});
