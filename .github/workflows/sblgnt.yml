@@ -12,6 +12,7 @@ on:
       - bhsa_profile.py
       - convert_wulfila.py
       - export_manuscript_local.py
+      - wulfila_lexical_export.py
       - align_greek.py
       - align_sblgnt.py
       - tests/test_alignment.py
@@ -55,6 +56,8 @@ jobs:
         run: |
           python export_manuscript_local.py --wulfila "$RUNNER_TEMP/wulfila"
           test -s local/manuscript-browser/manuscript-local.json
+          test -s local/manuscript-browser/wulfila-lexical-local.json
+          test ! -e site/wulfila-lexical-local.json
           test ! -e site/manuscript-local.json
       - name: Merge and query local research graph
         run: python merge_research.py --wulfila "$RUNNER_TEMP/wulfila" --parallel "$RUNNER_TEMP/parallel" --output "$RUNNER_TEMP/research" --ud tf/ud-1.0 --proiel sources/proiel/gothic-nt.xml
