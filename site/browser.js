@@ -258,10 +258,12 @@ function predicate(t) {
     &&(!$("pos").value||t.upos===$("pos").value)
     &&(!field||String(t[field]??"") === $("value").value.trim());
 }
+let resultGroups=[];
+function verseResults(){return mode==="parallel"||(["lexicon","lab"].includes(mode)&&$("search-context").value!=="sentence");}
 function render() {
-  if(mode==="parallel"){
-    const groups=ParallelReader.groups(corpus).filter(g=>g.items.some(({t})=>predicate(t)));
-    for(const g of groups.slice(offset,offset+20))ParallelReader.render($("results"),g);
+  if(verseResults()){
+    const groups=resultGroups;
+    for(const g of groups.slice(offset,offset+20))ParallelReader.render($("results"),g,{greek:mode==="parallel"||$("search-context").value==="parallel",hits:mode!=="parallel"?new Set(g.items.filter(({t})=>predicate(t)).map(({t})=>t.id)):null});
     offset+=20;$("more").hidden=offset>=groups.length;return;
   }
   for (const s of matches.slice(offset,offset+pageSize)) {
@@ -287,9 +289,10 @@ function render() {
 function search() {
   ParallelReader.clear();
   matches=corpus.filter(s=>s.tokens.some(predicate));
+  resultGroups=verseResults()?ParallelReader.groups(corpus).filter(g=>g.items.some(({t})=>predicate(t))):[];
   offset=0;$("results").replaceChildren();
   const count=matches.reduce((n,s)=>n+s.tokens.filter(predicate).length,0);
-  $("status").textContent=mode==="parallel"?ParallelReader.groups(corpus).filter(g=>g.items.some(({t})=>predicate(t))).length+" verse pairs":count+" matching tokens in "+matches.length+" sentences";
+  $("status").textContent=mode==="parallel"?resultGroups.length+" verse pairs":count+" matching tokens in "+(verseResults()?resultGroups.length+" verses":matches.length+" sentences");
   const summary=$("lexemeSummary");summary.replaceChildren();
   if(selectedLexeme) {
     const [lemma,pos]=JSON.parse(selectedLexeme);
@@ -303,7 +306,7 @@ function search() {
     clear.type="button";clear.onclick=()=>{selectedLexeme=null;search();};
   }
   const p=new URLSearchParams();
-  for(const id of ["book","chapter","verse","query","query-field","query-match","pos","feature","value"])if($(id).value)p.set(id,$(id).value);
+  for(const id of ["book","chapter","verse","query","query-field","query-match","search-context","pos","feature","value"])if($(id).value)p.set(id,$(id).value);
   if(!$("gothic").checked)p.set("script","latin");
   if(selectedLexeme)p.set("lexeme",selectedLexeme);
   if(mode!=='reader')p.set('mode',mode);
@@ -330,6 +333,7 @@ fetch("corpus.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).
   if(lexemes.has(p.get("lexeme")))selectedLexeme=p.get("lexeme");
   $("book").value=p.get("book")||"";chapters();
   for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
+  $("search-context").value=["verse","parallel","sentence"].includes(p.get("search-context"))?p.get("search-context"):"verse";
   $("query-field").value=p.get("query-field")==="word"?"word":"lemma";
   $("query-match").value=p.get("query-match")==="contains"?"contains":"exact";
   $("gothic").checked=p.get("script")!=="latin";
