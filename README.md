@@ -6,7 +6,7 @@ Gothic linguistic corpora in [Text-Fabric](https://github.com/annotation/text-fa
 
 ## Status
 
-Initial UD conversion implementation; full corpus build and validation pending. Native PROIEL XML and Project Wulfila TEI are planned separate sources, not yet integrated.
+The UD conversion and token-level validation have passed CI, including the BHSA-inspired profile. Native PROIEL XML and Project Wulfila TEI are planned separate sources, not yet integrated.
 
 ## Build locally
 
@@ -23,6 +23,12 @@ TF = Fabric(locations="tf/ud-1.0")
 api = TF.load("word lemma upos dependency")
 F, E = api.F, api.E
 ```
+
+## Text-Fabric browser
+
+After building locally, run `text-fabric alexsosn/Gothic-TF:clone` from a conventional Text-Fabric clone location (`~/github/alexsosn/Gothic-TF`). The app configuration is in `app/config.yaml`. The dataset is currently available as a CI artifact; a persistent repository copy is pending.
+
+See the [feature reference](docs/features.md) for BHSA-compatible aliases, original annotations and limitations.
 
 ## Model
 
