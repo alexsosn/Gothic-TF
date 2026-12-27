@@ -92,7 +92,7 @@ function setMode(next, refresh=true) {
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   document.querySelectorAll('[data-lab]').forEach(e=>e.hidden=mode!=='lab');
   document.querySelectorAll('[data-search]').forEach(e=>e.hidden=mode==='reader'||mode==='parallel');
-  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.',parallel:'Compare Gothic UD sentences with official SBLGNT by canonical verse; not word alignment.',reverse:'Search Greek morphology and examine Gothic candidate correspondences.',dictionary:'Browse local Wulfila lexemes and Streitberg dictionary entries.'}[mode];
+  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.',parallel:'Read verse-aligned Gothic and MorphGNT Greek. Select a word in either language to highlight its candidates.',reverse:'Search Greek morphology and examine Gothic candidate correspondences.',dictionary:'Browse local Wulfila lexemes and Streitberg dictionary entries.'}[mode];
   if(mode==='reader'||mode==='parallel') { $('query').value=''; selectedLexeme=null; }
   if(mode!=='lab') for(const id of ['pos','feature','value']) $(id).value='';
   $('reverse-panel').hidden=mode!=='reverse';
@@ -236,6 +236,11 @@ function predicate(t) {
     &&(!field||String(t[field]??"") === $("value").value.trim());
 }
 function render() {
+  if(mode==="parallel"){
+    const groups=ParallelReader.groups(corpus).filter(g=>g.items.some(({t})=>predicate(t)));
+    for(const g of groups.slice(offset,offset+20))ParallelReader.render($("results"),g);
+    offset+=20;$("more").hidden=offset>=groups.length;return;
+  }
   for (const s of matches.slice(offset,offset+pageSize)) {
     const article=document.createElement("article");
     const label=document.createElement("small");
@@ -250,17 +255,18 @@ function render() {
       button.addEventListener("click",()=>inspect(t,s));
       article.append(button);
     }
-    if(mode==="parallel")parallel(article,s);
+
     $("results").append(article);
   }
   offset+=pageSize;
   $("more").hidden=offset>=matches.length;
 }
 function search() {
+  ParallelReader.clear();
   matches=corpus.filter(s=>s.tokens.some(predicate));
   offset=0;$("results").replaceChildren();
   const count=matches.reduce((n,s)=>n+s.tokens.filter(predicate).length,0);
-  $("status").textContent=count+" matching tokens in "+matches.length+" sentences";
+  $("status").textContent=mode==="parallel"?ParallelReader.groups(corpus).filter(g=>g.items.some(({t})=>predicate(t))).length+" verse pairs":count+" matching tokens in "+matches.length+" sentences";
   const summary=$("lexemeSummary");summary.replaceChildren();
   if(selectedLexeme) {
     const [lemma,pos]=JSON.parse(selectedLexeme);
