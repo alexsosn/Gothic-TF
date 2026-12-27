@@ -78,6 +78,16 @@ const fs=require("node:fs/promises");
  await noOverflow();await capture("mobile-search");
  await page.locator('[data-workspace="research"]').click();
  assert.ok(await page.locator("#reverse-panel").isVisible());
+ await page.locator('[data-workspace="dictionary"]').click();
+ await page.waitForFunction(()=>document.querySelector("#dict-status").textContent==="3655 lexemes",null,{timeout:120000});
+ await page.locator("#dict-query").fill("waurd");
+ await page.locator("#dict-form button").click();
+ await page.waitForFunction(()=>document.querySelector("#dict-results article"));
+ await page.locator("#dict-results article button").first().click();
+ await page.waitForFunction(()=>document.querySelector("#dict-entry h4")?.textContent.includes("candidate")||document.querySelector("#dict-entry details"));
+ assert.ok((await page.locator("#dict-entry").textContent()).includes("candidate token occurrences"));
+ assert.ok(await page.locator("#dict-entry details").count());
+ await capture("mobile-dictionary");
  assert.deepEqual(errors,[]);
  console.log("Chromium end-to-end passed:",status,"TSV rows",lines.length);
  }finally{await browser.close();}
