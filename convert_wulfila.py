@@ -35,7 +35,7 @@ def load_sources(directory):
         roots[name] = ET.parse(path).getroot()
     return roots
 
-def build(directory, output, proiel_path=None):
+def build(directory, output, proiel_path=None, facsimile=False):
     roots = load_sources(directory)
     nf, ef = defaultdict(dict), defaultdict(dict)
     records, by_id = [], {}
@@ -201,6 +201,18 @@ def build(directory, output, proiel_path=None):
     assert all(nf["otype"][n]=="word" and all(nf["otype"][p]=="edition_pb" for p in pages)
                for n,pages in ef["word_page"].items())
     assert len(ef["word_page"]) > 0
+    if facsimile:
+        from facsimile import links, page_key, INDEX
+        index = links(directory)
+        for n in nf["otype"]:
+            if nf["otype"][n]=="edition_pb" and nf["attr_ed"].get(n)=="CA":
+                urls = sorted(index.get(page_key(nf["attr_n"].get(n,"")),()))
+                # Separate scalar features for the two photographic variants.
+                if 0 < len(urls) <= 2:
+                    for j,url in enumerate(urls,1):
+                        nf["facsimile_url_"+str(j)][n] = url
+        print("Facsimile linked pages:",len(nf.get("facsimile_url_1",{})))
+        assert nf.get("facsimile_url_1")
     # External PROIEL IDs live on typed occurrence-link nodes, not edges
     # to nonexistent nodes in another TF graph.
     if proiel_path is not None:
@@ -291,5 +303,6 @@ if __name__ == "__main__":
     p.add_argument("--source",type=Path,default=Path("sources/wulfila"))
     p.add_argument("--output",type=Path,default=Path("local/wulfila"))
     p.add_argument("--proiel",type=Path)
+    p.add_argument("--facsimile",action="store_true")
     a=p.parse_args()
-    build(a.source,a.output,a.proiel)
+    build(a.source,a.output,a.proiel,a.facsimile)
