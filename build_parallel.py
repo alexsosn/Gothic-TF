@@ -9,9 +9,9 @@ from tf.fabric import Fabric
 from align_sblgnt import sources, source_links, align, reference
 import hashlib
 
-def build(source, target, output):
+def build(source, target, output, lemma_recovery=False):
     gothic, greek = sources(source)
-    mapping = align(gothic, greek, target)
+    mapping = align(gothic, greek, target, lemma_recovery=lemma_recovery)
     links = source_links(gothic, greek)
     api = Fabric(locations=str(target)).load("book chapter verse morph_word_form morph_lemma morph_pos morph_tense morph_mood")
     if not api:
@@ -32,10 +32,26 @@ def build(source, target, output):
         if ref:
             for i,typ in enumerate(("book","chapter","verse"),1):
                 groups[typ,ref[:i]].add(n)
+    def proiel_features(t, root, prefix):
+        attrs = {prefix+k.replace("-","_"):v for k,v in t.attrib.items()}
+        code = t.get("morphology")
+        if code:
+            fields = root.findall("annotation/morphology/field")
+            if len(code) != len(fields):
+                raise ValueError(f"Unexpected morphology length for {t.get('id')}")
+            for char, field in zip(code, fields):
+                if char == "-":
+                    continue
+                tag = field.get("tag")
+                values = {v.get("tag"):v.get("summary") for v in field.findall("value")}
+                if char not in values:
+                    raise ValueError(f"Unknown morphology {tag}={char} on {t.get('id')}")
+                attrs[prefix+"morph_"+tag] = values[char]
+        return attrs
     for t in gothic.iter("token"):
-        add("gothic_token",t.get("id"),{"got_"+k.replace("-","_"):v for k,v in t.attrib.items()},reference(t.get("citation-part")))
+        add("gothic_token",t.get("id"),proiel_features(t,gothic,"got_"),reference(t.get("citation-part")))
     for t in greek.iter("token"):
-        add("tischendorf_token",t.get("id"),{"grc_"+k.replace("-","_"):v for k,v in t.attrib.items()},reference(t.get("citation-part")))
+        add("tischendorf_token",t.get("id"),proiel_features(t,greek,"grc_"),reference(t.get("citation-part")))
     for w in api.F.otype.s("morph_word"):
         attrs = {f:api.Fs(f).v(w) for f in ("morph_word_form","morph_lemma","morph_pos","morph_tense","morph_mood")}
         attrs["sblgnt_node"] = w
@@ -62,7 +78,7 @@ def build(source, target, output):
     for p in sorted(target.glob("*.tf")):
         if p.is_file():
             digest.update(p.name.encode()+b"\0"+hashlib.sha256(p.read_bytes()).digest())
-    md = {"":{"scope":"local bilingual research projection","sblgntGraphSHA256":digest.hexdigest()},
+    md = {"":{"scope":"local bilingual research projection","sblgntGraphSHA256":digest.hexdigest(),"lemmaRecovery":str(lemma_recovery)},
           "otext":{"sectionTypes":"book,chapter,verse","sectionFeatures":"book,chapter,verse","fmt:text-orig-full":"{display}"},
           "oslots":{"valueType":"int","edgeValues":False}}
     for f in nf:
@@ -87,5 +103,6 @@ if __name__ == "__main__":
     p.add_argument("--source",type=Path,default=Path("sources/proiel"))
     p.add_argument("--sblgnt",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--lemma-recovery",action="store_true")
     a=p.parse_args()
-    build(a.source,a.sblgnt,a.output)
+    build(a.source,a.sblgnt,a.output,a.lemma_recovery)
