@@ -4,7 +4,7 @@
 @source=https://raw.githubusercontent.com/UniversalDependencies/UD_Gothic-PROIEL/c51bc78b73ecea95bd4569a904544ce660636446/
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-27T14:47:15+00:00Z
+@dateWritten=2026-12-27T16:49:28+00:00Z
 
 3	sg
 5	sg
