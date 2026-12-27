@@ -32,11 +32,11 @@ def sentences(path):
 def reference(row):
     misc = dict(x.split("=", 1) for x in row[9].split("|") if "=" in x)
     ref = misc.get("Ref", "")
-    match = re.fullmatch(r"(.+?)_(\d+)\.(\d+)", ref)
+    match = re.fullmatch(r"(.+?)_(\d+|Incipit|Explicit)\.(\d+)", ref)
     if not match:
         raise ValueError(f"Unrecognized reference: {ref}")
     b, c, v = match.groups()
-    return b, int(c), int(v)
+    return b, {"Incipit": 0, "Explicit": 999}.get(c, int(c) if c.isdigit() else 0), int(v)
 
 def build(paths, output):
     nf, ef = defaultdict(dict), defaultdict(dict)
@@ -66,6 +66,7 @@ def build(paths, output):
             for name, value in zip(("token_id","word","lemma","upos","xpos","feats","head_id","deprel","enhanced_deps","misc"), row):
                 if value != "_":
                     nf[name][n] = value
+            nf["ref"][n] = dict(x.split("=", 1) for x in misc.split("|") if "=" in x)["Ref"]
             nf["after"][n] = "" if "SpaceAfter=No" in misc.split("|") else " "
             for feature in feats.split("|"):
                 if "=" in feature:
