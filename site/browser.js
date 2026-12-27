@@ -31,12 +31,18 @@ const pageSize = 50;
 let mode = 'reader';
 const greekBooks={MATT:"Matthew",MARK:"Mark",LUKE:"Luke",JOHN:"John",ROM:"Romans","1COR":"1_Corinthians","2COR":"2_Corinthians",GAL:"Galatians",EPH:"Ephesians",PHIL:"Philippians",COL:"Colossians","1THESS":"1_Thessalonians","2THESS":"2_Thessalonians","1TIM":"1_Timothy","2TIM":"2_Timothy",TIT:"Titus",PHLM:"Philemon"};
 let greekPromise=null,alignmentPromise=null,selectedToken=null;
-function alignmentData(){
+const alignmentBooks=new Map(),morphBooks=new Map();
+function cachedBook(cache,book,url,transform=x=>x){
+ if(!cache.has(book))cache.set(book,fetchJSON(url).then(transform).catch(e=>{cache.delete(book);throw e;}));return cache.get(book);
+}
+function alignmentData(book){
+ if(book&&bookManifest?.[book]&&!alignmentPromise)return cachedBook(alignmentBooks,book,"alignment-books/"+encodeURIComponent(book)+".json");
  if(!alignmentPromise)alignmentPromise=fetch("proiel-alignment.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).catch(e=>{alignmentPromise=null;throw e;});
  return alignmentPromise;
 }
 let morphPromise=null;
-function morphData(){
+function morphData(book){
+ if(book&&!morphPromise)return cachedBook(morphBooks,book,"greek-books/"+encodeURIComponent(book)+".json",rows=>new Map(rows.map(v=>[[v.book,v.chapter,v.verse].join(":"),v.words])));
  if(!morphPromise)morphPromise=fetch("https://alexsosn.github.io/sblgnt/data/morphgnt.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(rows=>new Map(rows.map(v=>[ [v.book,v.chapter,v.verse].join(":"),v.words]))).catch(e=>{morphPromise=null;throw e;});
  return morphPromise;
 }
@@ -44,7 +50,7 @@ async function showEdition(panel,link,context,t){
  const section=element("section","",panel);
  element("h3","MorphGNT SBLGNT candidates",section);
  try{
- const words=(await morphData()).get(link.ref.join(":"));
+ const words=(await morphData(link.ref[0])).get(link.ref.join(":"));
  if(selectedToken!==t.id)return;
  if(!words){element("p","No corresponding MorphGNT verse.",section);return;}
  const index=context.findIndex(x=>x.id===link.greek_id);
@@ -68,7 +74,7 @@ function showAlignment(t){
  const panel=$("alignment-detail");
  panel.replaceChildren();
  element("p","Loading PROIEL word correspondence…",panel);
- alignmentData().then(data=>{
+ alignmentData(ref(t)[0]).then(data=>{
  if(selectedToken!==t.id)return;
  panel.replaceChildren();
  const link=data.links[String(t.id)];
@@ -221,8 +227,7 @@ function showWulfilaLexical(t,id){
 function showManuscript(t){
  $("wulfila-lexical").replaceChildren();
  const panel=$("manuscript-detail");panel.replaceChildren();
- if(!manuscriptPromise)manuscriptPromise=Promise.all([alignmentData(),WulfilaSource.load(),WulfilaSource.edition()]).catch(()=>{manuscriptPromise=null;return null;});
- manuscriptPromise.then(data=>{
+ Promise.all([alignmentData(ref(t)[0]),WulfilaSource.load(),WulfilaSource.edition()]).catch(()=>null).then(data=>{
  if(selectedToken!==t.id)return;
  if(!data){element("p","Wulfila source evidence unavailable.",panel);return;}
  const [a,w,edition]=data;
@@ -268,9 +273,9 @@ function inspect(t,s) {
   const manuscript=$("manuscript-detail"), lexical=$("wulfila-lexical");
   manuscript.textContent="Open this section to load manuscript evidence.";lexical.textContent="Open this section to load Wulfila analyses.";
   manuscript.closest("details").ontoggle=()=>{if(manuscript.closest("details").open&&selectedToken===t.id)showManuscript(t);};
-  lexical.closest("details").ontoggle=()=>{if(lexical.closest("details").open&&selectedToken===t.id)alignmentData().then(a=>{const l=a.wulfila?.[String(t.id)];if(selectedToken===t.id&&l)showWulfilaLexical(t,l.word);});};
+  lexical.closest("details").ontoggle=()=>{if(lexical.closest("details").open&&selectedToken===t.id)alignmentData(ref(t)[0]).then(a=>{const l=a.wulfila?.[String(t.id)];if(selectedToken===t.id&&l)showWulfilaLexical(t,l.word);});};
   if(manuscript.closest("details").open)showManuscript(t);
-  else if(lexical.closest("details").open)alignmentData().then(a=>{const l=a.wulfila?.[String(t.id)];if(selectedToken===t.id&&l)showWulfilaLexical(t,l.word);});
+  else if(lexical.closest("details").open)alignmentData(ref(t)[0]).then(a=>{const l=a.wulfila?.[String(t.id)];if(selectedToken===t.id&&l)showWulfilaLexical(t,l.word);});
 }
 let matchingSlots=new Set(),allVerseGroups=null;
 function predicate(t){return matchingSlots.has(t.id);}
