@@ -193,11 +193,38 @@ const fs=require("node:fs/promises");
  await page.waitForFunction(()=>document.querySelector(".gothic-token.parallel-selected"));
  assert.equal(await page.locator(".gothic-token.parallel-selected").getAttribute("data-slot"),new URL(page.url()).searchParams.get("slot"));
  const evidence=await page.evaluate(async()=>{
-  const e=await WulfilaSource.edition(),a=await alignmentData();
+  const e=await WulfilaSource.edition(),a=await alignmentData(),w=await WulfilaSource.load();
+  const manifest=await fetchJSON("corpus-books.json");
+  let count=0,fixture=null;
+  for(const book of Object.keys(manifest)){
+   const rows=await WulfilaSource.evidence(book);
+   for(const [id,row] of Object.entries(rows)){
+    const old=e.lookup(id),analysis=w.analyses[id];
+    const readings=old.apparatus.map(app=>({...app,readings:app.readings.map(({source,...rest})=>rest)}));
+    const groups=analysis.groups.map(g=>({verified:g.verified,options:g.options.map(l=>({ref:l.ref,subtoken:l.subtoken,tags:l.tags.map(t=>t.ref)}))}));
+    if(JSON.stringify(row.pages)!==JSON.stringify(old.pages)||JSON.stringify(row.apparatus)!==JSON.stringify(readings)||JSON.stringify(row.analysis.groups)!==JSON.stringify(groups)||row.analysis.form!==analysis.form||row.analysis.segment!==analysis.segment||row.analysis.witness!==analysis.witness)throw Error("Evidence parity mismatch: "+id);
+    count++;
+   }
+  }
   const linked=Object.entries(a.wulfila).find(([slot,l])=>e.lookup(l.word)?.pages.some(p=>p.facsimiles.length));
-  return {words:e.words.size,apps:e.apps.size,slot:linked?.[0]};
+  const slot=linked?.[0];
+  for(const s of corpus){const t=s.tokens.find(t=>String(t.id)===slot);if(t){fixture={slot,ref:t.ref};break;}}
+  return {words:e.words.size,apps:e.apps.size,slot,count,fixture};
  });
- assert.equal(evidence.words,67404);assert.equal(evidence.apps,3801);assert.ok(evidence.slot);
+ assert.equal(evidence.words,67404);assert.equal(evidence.apps,3801);assert.ok(evidence.slot);assert.ok(evidence.count>50000);assert.ok(evidence.fixture);
+ const fresh=await browser.newPage({viewport:{width:390,height:844}});
+ const evidenceRequests=[];fresh.on("request",r=>evidenceRequests.push(new URL(r.url()).pathname));
+ const [,book,chapter,verse]=/^(.*?)_(.*?)\.(.*)$/.exec(evidence.fixture.ref);
+ await fresh.goto("http://127.0.0.1:8765/?"+new URLSearchParams({mode:"parallel",book,chapter,verse,slot:evidence.slot}));
+ await fresh.waitForFunction(()=>document.querySelector(".gothic-token.parallel-selected"));
+ await fresh.locator("#manuscript-detail").evaluate(el=>{el.closest("details").open=true;});
+ await fresh.waitForFunction(()=>document.querySelector("#manuscript-detail a"));
+ await fresh.locator("#wulfila-lexical").evaluate(el=>{el.closest("details").open=true;});
+ await fresh.waitForFunction(()=>document.querySelector("#wulfila-lexical section"));
+ assert.ok(evidenceRequests.includes("/wulfila-source/evidence-books/"+book+".json"));
+ for(const path of ["/wulfila-source/tokens.xml","/wulfila-source/edition.xml","/corpus.json","/proiel-alignment.json"])assert.ok(!evidenceRequests.includes(path),path+" unexpectedly fetched");
+ console.log("Manuscript evidence parity:",evidence.count,"records");
+ await fresh.close();
  await page.evaluate(slot=>{for(const s of corpus){const t=s.tokens.find(t=>String(t.id)===slot);if(t){inspect(t,s);break;}}},evidence.slot);
  await page.locator("#manuscript-detail").evaluate(el=>{el.closest("details").open=true;});
  await page.waitForFunction(()=>document.querySelector("#manuscript-detail a"));
