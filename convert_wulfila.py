@@ -7,6 +7,8 @@ elements become typed nodes with scalar attributes, text/tail and parent edges.
 import argparse
 from collections import defaultdict, Counter
 import hashlib
+import re
+from inspect_proiel import URL, REV
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from tf.fabric import Fabric
@@ -33,7 +35,7 @@ def load_sources(directory):
         roots[name] = ET.parse(path).getroot()
     return roots
 
-def build(directory, output):
+def build(directory, output, proiel_path=None):
     roots = load_sources(directory)
     nf, ef = defaultdict(dict), defaultdict(dict)
     records, by_id = [], {}
@@ -149,8 +151,46 @@ def build(directory, output):
                 ef["lemma_reference"][n] = {node_ids[targets[0]]}
             else:
                 nf["unresolved_lemma_ref"][n] = attrs["attr_ref"]
+    # External PROIEL IDs live on typed occurrence-link nodes, not edges
+    # to nonexistent nodes in another TF graph.
+    if proiel_path is not None:
+        if not proiel_path.exists():
+            proiel_path.parent.mkdir(parents=True,exist_ok=True)
+            download(URL,proiel_path)
+        segments = {}
+        for book in roots["tokens.xml"].findall("book"):
+            for seg in book.findall("segment"):
+                for tok in seg.findall("token"):
+                    segments[tok.get("id")] = (seg,tok)
+        bridge = []
+        for tok in ET.parse(proiel_path).getroot().iter("token"):
+            match = re.fullmatch(r"segment_id=(\d+),token_id=(\d+),witness=([^,]+)",tok.get("foreign-ids",""))
+            if not match:
+                continue
+            sid,tid,wit = match.groups()
+            key = "T"+tid
+            seg,word = segments[key]
+            assert seg.get("id")=="S"+sid and seg.get("wit")==wit
+            target, = typed_ids["word",key]
+            bridge.append((target,tok.get("id"),tok.get("form") or "",
+                           "exact_form" if word.findtext("form")==tok.get("form") else "form_differs"))
+        assert len(bridge)==53549
+        assert len({pid for _,pid,_,_ in bridge})==53549
+        assert sum(status=="exact_form" for _,_,_,status in bridge)==53419
+        for offset,(target,pid,form,status) in enumerate(bridge,1):
+            n = nslots+len(records)+offset
+            nf["otype"][n] = "proiel_link"
+            nf["proiel_id"][n] = pid
+            nf["proiel_form"][n] = form
+            nf["proiel_match_status"][n] = status
+            ef["oslots"][n] = ef["oslots"][target]
+            ef["wulfila_word"][n] = {target}
+        print("PROIEL bridge:",len(bridge),"links, 130 differing forms")
     md = {"":{"source":"Project Wulfila","scope":"local source-native conversion"},
           "otext":{"fmt:text-orig-full":"{display}"}}
+    if proiel_path is not None:
+        md[""]["proielRevision"] = REV
+        md[""]["proielSHA256"] = hashlib.sha256(proiel_path.read_bytes()).hexdigest()
     md[""].update({"sha256_"+k.replace(".","_"):v for k,v in HASHES.items()})
     for f in nf:
         md[f] = {"valueType":"int" if f=="xml_ordinal" else "str"}
@@ -181,7 +221,9 @@ def build(directory, output):
                 assert set(api.E.oslots.s(n)) == slots
         else:
             assert {n:set(v) for n,v in api.Es(f).items()} == values, f
-    print("Validated Wulfila native graph:",nslots+len(records),"nodes;",nslots,"slots")
+    if proiel_path is not None:
+        assert len(api.F.otype.s("proiel_link"))==53549
+    print("Validated Wulfila native graph:",len(nf["otype"]),"nodes;",nslots,"slots")
     print("Unresolved lemma references:",len(nf["unresolved_lemma_ref"]))
     for feature in ("tag_reference","pos_reference","inflection_reference","lex_parent"):
         print("Semantic links",feature,len(ef.get(feature,{})),
@@ -195,5 +237,6 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source",type=Path,default=Path("sources/wulfila"))
     p.add_argument("--output",type=Path,default=Path("local/wulfila"))
+    p.add_argument("--proiel",type=Path)
     a=p.parse_args()
-    build(a.source,a.output)
+    build(a.source,a.output,a.proiel)
