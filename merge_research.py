@@ -37,6 +37,7 @@ def merge(wulfila, parallel, output, ud=None, proiel=None):
         for old,new in maps[name].items():
             nf["source_graph"][new] = name
             nf["source_node"][new] = old
+            nf["source_otype"][new] = api.F.otype.v(old)
         for f in api.Fall():
             if f == "otype":
                 continue
@@ -135,11 +136,11 @@ def merge(wulfila, parallel, output, ud=None, proiel=None):
                     else:
                         nf[alias][n] = values[value]
     normalize_wulfila(w,nf,maps["wulfila"])
-    for alias in ("gn","nu","ps","vt","sp","languageISO","case","mood","voice","strength","degree"):
+    for alias in ("gn","nu","ps","vt","sp","languageISO","case","mood","voice","strength","degree","lexical_gender"):
         if alias in nf:
             md[alias] = {"valueType":"str","description":"Conservative BHSA-inspired source-local alias; original annotations remain authoritative"}
             print("Common morphology",alias,len(nf[alias]))
-    for f in ("otype","display","source_graph","source_slot"):
+    for f in ("otype","display","source_graph","source_slot","source_otype"):
         md[f] = {"valueType":"str"}
     md["source_node"] = {"valueType":"int"}
     md["oslots"] = {"valueType":"int","edgeValues":False}
