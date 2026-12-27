@@ -45,7 +45,9 @@ def main():
         path=directory/(book+".json")
         write(path,sentences)
         manifest[book]={"chapters":sorted(chapters[book],key=lambda x:(not x.isdigit(),int(x) if x.isdigit() else x)),
-                        "sentences":len(sentences),"bytes":path.stat().st_size}
+                        "sentences":len(sentences),"bytes":path.stat().st_size,
+                        "pos":sorted({t["upos"] for s in sentences for t in s["tokens"] if t.get("upos")}),
+                        "features":sorted({k for s in sentences for t in s["tokens"] for k in t if k.startswith("morph_") or k in ("sp","gn","nu","ps","vt")})}
     assert {s["id"] for rows in books.values() for s in rows}=={s["id"] for s in data}
     write(out/"corpus-books.json",manifest)
     print("Book shards:",len(books),"full bytes:",(out/"corpus.json").stat().st_size,"smallest:",min(x["bytes"] for x in manifest.values()))
