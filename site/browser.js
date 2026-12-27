@@ -3,6 +3,18 @@ const $ = id => document.getElementById(id);
 let corpus = [], matches = [], offset = 0, selectedLexeme = null;
 const lexemes = new Map();
 const pageSize = 50;
+let mode = 'reader';
+function setMode(next, refresh=true) {
+  mode = ['reader','lexicon','lab'].includes(next) ? next : 'reader';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  document.querySelectorAll('[data-lab]').forEach(e=>e.hidden=mode!=='lab');
+  document.querySelectorAll('[data-search]').forEach(e=>e.hidden=mode==='reader');
+  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.'}[mode];
+  if(mode==='reader') { $('query').value=''; selectedLexeme=null; }
+  if(mode!=='lab') for(const id of ['pos','feature','value']) $(id).value='';
+  if(refresh) search();
+}
+
 function options(id, values) {
   const el = $(id);
   const old = el.value;
@@ -25,6 +37,7 @@ function element(tag, value, parent) {
 function script(t) { return $("gothic").checked ? t.g_word_utf8 : t.word; }
 function lexKey(t) { return JSON.stringify([t.lemma,t.upos]); }
 function showLexeme(t) {
+  setMode('lexicon',false);
   selectedLexeme=lexKey(t);
   $("book").value="";chapters();
   $("chapter").value="";$("verse").value="";$("query").value="";
@@ -119,9 +132,11 @@ function search() {
   for(const id of ["book","chapter","verse","query","pos","feature","value"])if($(id).value)p.set(id,$(id).value);
   if(!$("gothic").checked)p.set("script","latin");
   if(selectedLexeme)p.set("lexeme",selectedLexeme);
+  if(mode!=='reader')p.set('mode',mode);
   history.replaceState(null,"",location.pathname+(p.size?"?"+p:""));
   render();
 }
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 $("filters").addEventListener("submit",e=>{e.preventDefault();selectedLexeme=null;search();});
 $("book").addEventListener("change",chapters);
 $("more").addEventListener("click",render);
@@ -134,6 +149,7 @@ fetch("corpus.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).
   options("pos",unique(tokens.map(t=>t.upos).filter(Boolean)).sort());
   options("feature",unique(tokens.flatMap(t=>Object.keys(t).filter(k=>k.startsWith("morph_")||["sp","gn","nu","ps","vt"].includes(k)))).sort());
   const p=new URLSearchParams(location.search);
+  setMode(p.get("mode") || (p.has("lexeme") ? "lexicon" : p.has("feature")||p.has("pos") ? "lab" : p.has("query") ? "lexicon" : "reader"),false);
   if(lexemes.has(p.get("lexeme")))selectedLexeme=p.get("lexeme");
   $("book").value=p.get("book")||"";chapters();
   for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
