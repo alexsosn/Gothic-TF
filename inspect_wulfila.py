@@ -38,6 +38,11 @@ def audit(directory, proiel_path):
         elements = [e for e in roots["dictionary.xml"].iter() if e.tag.rsplit("}",1)[-1]==tag]
         print("Dictionary signatures",tag,dict(Counter(tuple(sorted(e.attrib)) for e in elements)))
         print("Dictionary attribute samples",tag,[dict(e.attrib) for e in elements if e.attrib][:8])
+    # Audit grammar definitions rather than infer features from tag IDs.
+    for e in roots["grammar.xml"].iter():
+        if e.tag in ("tag","pos","class") and e.get("id"):
+            print("Grammar definition",e.tag,e.get("id"),e.get("paradigm"),
+                  [(x.tag,dict(x.attrib),"".join(x.itertext()).strip()) for x in e.findall("name")])
     tokens = {}
     segments = {}
     counts = Counter()
