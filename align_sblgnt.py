@@ -1,10 +1,11 @@
 """Local-only alignment of Gothic PROIEL to a user-built unified SBLGNT.
 
-External identifiers are not TF edges. Output is a native TF overlay on the
-PROIEL graph, with one correspondence node per Greek candidate in a future
-combined graph; this initial adapter reports coverage without exporting text.
+External identifiers are not TF edges. Optional local TSV is an interchange
+report with exact target feature hashes, not a canonical TF annotation layer.
 """
 import argparse
+import hashlib
+import csv
 from collections import Counter, defaultdict
 from pathlib import Path
 import re
@@ -56,10 +57,12 @@ def source_links(gothic, greek):
         counts["target_empty"] += "form" not in g.attrib
         counts["same_reference"] += t.get("citation-part") == g.get("citation-part")
         links.append((t,g))
+    assert counts['alignment_attributes'] == counts['resolved_target'] == counts['same_reference'] == 48371
+    assert not counts['target_empty']
     print("PROIEL link audit:",dict(counts))
     return links
 
-def align(gothic, greek, directory):
+def align(gothic, greek, directory, output=None):
     api = Fabric(locations=str(directory)).load("book chapter verse morph_word_form")
     if not api or api.F.otype.slotType != "unit" or "morph_word" not in api.F.otype.all:
         raise ValueError("Expected locally built unified SBLGNT")
@@ -80,21 +83,37 @@ def align(gothic, greek, directory):
                                       [api.F.morph_word_form.v(w) for w in words]).items():
             greek_map[tokens[i].get("id")].append((words[j],status))
             counts[status] += 1
+    rows = []
     for g,t in source_links(gothic,greek):
         matches = greek_map.get(t.get("id"),[])
+        for node, status in matches:
+            rows.append((g.get("id"), t.get("id"), node, status))
         counts["gothic_tokens_with_candidate"] += bool(matches)
         counts["gothic_tokens_without_candidate"] += not matches
     print("Cross-edition candidate audit:",dict(counts))
+    if output:
+        output.mkdir(parents=True, exist_ok=True)
+        hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in sorted(directory.glob("*.tf"))}
+        with (output / "target-sha256.txt").open("w", encoding="utf-8") as stream:
+            for name, digest in hashes.items():
+                stream.write(f"{digest}  {name}\n")
+        with (output / "alignment.tsv").open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream, delimiter="\t")
+            writer.writerow(("gothic_proiel_id", "greek_proiel_id", "sblgnt_node", "candidate_status"))
+            writer.writerows(sorted(rows))
+        assert rows, "No cross-edition candidates"
     return greek_map
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source",type=Path,default=Path("sources/proiel"))
     parser.add_argument("--sblgnt",type=Path)
+    parser.add_argument("--output",type=Path)
     args = parser.parse_args()
     gothic,greek = sources(args.source)
     if args.sblgnt:
-        align(gothic,greek,args.sblgnt)
+        align(gothic,greek,args.sblgnt,args.output)
     else:
         source_links(gothic,greek)
 
