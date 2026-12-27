@@ -19,8 +19,11 @@ def main():
         for w in words:
             token = {f: api.Fs(f).v(w) for f in fields if api.Fs(f).v(w) is not None}
             token["id"] = w
-            token["heads"] = list(E.dependency.f(w))
+            token["heads"] = [edge[0] if isinstance(edge, (tuple, list)) else edge for edge in E.dependency.f(w)]
             tokens.append(token)
+        ids = {t["id"] for t in tokens}
+        assert all(len(t["heads"]) <= 1 and all(h in ids for h in t["heads"]) for t in tokens)
+        assert sum(not t["heads"] for t in tokens) == 1
         data.append({"id": F.sent_id.v(s), "tokens": tokens})
     assert sum(len(s["tokens"]) for s in data) == 55336
     (out / "corpus.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
