@@ -1,12 +1,18 @@
 """Local research graph merger; never publishes source data."""
 import argparse
+import xml.etree.ElementTree as ET
+from align_proiel import correspondence
 from collections import defaultdict
 from pathlib import Path
 from tf.fabric import Fabric
 
-def merge(wulfila, parallel, output):
+def merge(wulfila, parallel, output, ud=None, proiel=None):
     sources = {"wulfila": Fabric(locations=str(wulfila)).loadAll(),
                "parallel": Fabric(locations=str(parallel)).loadAll()}
+    if ud is not None:
+        if proiel is None:
+            raise ValueError('UD integration requires original PROIEL XML')
+        sources['ud'] = Fabric(locations=str(ud)).loadAll()
     assert all(sources.values())
     nf, ef = defaultdict(dict), defaultdict(dict)
     md = {"":{"scope":"local merged research graph"},
@@ -18,7 +24,8 @@ def merge(wulfila, parallel, output):
             next_node += 1
             maps[name][old] = next_node
             nf["otype"][next_node] = "unit"
-            nf["display"][next_node] = api.F.display.v(old) or ""
+            nf["source_slot"][next_node] = "yes"
+            nf["display"][next_node] = (api.F.display.v(old) if "display" in api.Fall() else (api.F.word.v(old) or "")+(api.F.after.v(old) or "")) or ""
     for name,api in sources.items():
         types = sorted(set(api.F.otype.v(n) for n in range(api.F.otype.maxSlot+1,api.F.otype.maxNode+1)))
         for typ in types:
@@ -58,7 +65,18 @@ def merge(wulfila, parallel, output):
         ef["wulfila_proiel_bridge"].setdefault(maps["wulfila"][word],{})[maps["parallel"][target]] = w.F.proiel_match_status.v(link)
     assert sum(map(len,ef["wulfila_proiel_bridge"].values()))==53549
     md["wulfila_proiel_bridge"] = {"valueType":"str","edgeValues":True}
-    for f in ("otype","display","source_graph"):
+    if ud is not None:
+        u = sources["ud"]
+        mapped = correspondence(ET.parse(proiel).getroot(),u)
+        for pid,words in mapped.items():
+            dest = maps["parallel"][gothic[pid]]
+            for ordinal,word in enumerate(words,1):
+                ef["proiel_ud_bridge"].setdefault(dest,{})[maps["ud"][word]] = ordinal
+        assert sum(map(len,ef["proiel_ud_bridge"].values())) == 55336
+        assert len(ef["proiel_ud_bridge"]) == 55333
+        md["proiel_ud_bridge"] = {"valueType":"int","edgeValues":True}
+        print("UD bridge:",len(ef["proiel_ud_bridge"]),"PROIEL tokens, 55336 UD words")
+    for f in ("otype","display","source_graph","source_slot"):
         md[f] = {"valueType":"str"}
     md["source_node"] = {"valueType":"int"}
     md["oslots"] = {"valueType":"int","edgeValues":False}
@@ -76,6 +94,10 @@ def merge(wulfila, parallel, output):
             assert dict(loaded.Es(f).items())==values,f
     result = loaded.S.search("wulfila_word\n-wulfila_proiel_bridge> parallel_gothic_token\n-parallel_proiel_alignment> parallel_tischendorf_token\n-parallel_edition_alignment=mandatory_lcs> parallel_sblgnt_word",limit=10)
     assert result
+    if ud is not None:
+        query = loaded.S.search("parallel_gothic_token\n-proiel_ud_bridge> unit source_graph=ud",limit=10)
+        assert query
+        print("UD bridge query:",len(query),"bounded matches")
     print("Validated merged research graph:",next_node,"nodes; cross-graph query:",len(result),"bounded matches")
 
 if __name__=="__main__":
@@ -83,5 +105,7 @@ if __name__=="__main__":
     p.add_argument("--wulfila",type=Path,required=True)
     p.add_argument("--parallel",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--ud",type=Path)
+    p.add_argument("--proiel",type=Path)
     a=p.parse_args()
-    merge(a.wulfila,a.parallel,a.output)
+    merge(a.wulfila,a.parallel,a.output,a.ud,a.proiel)
