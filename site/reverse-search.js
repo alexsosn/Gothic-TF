@@ -1,7 +1,7 @@
 "use strict";
 const ReverseSearch=(()=>{
  const fields=["pos","case","gender","number","person","tense","voice","mood","degree"];
- let index=null,rows=[],shown=0,request=0,preparing=null;
+ let index=null,rows=[],shown=0,request=0,preparing=null,viewRows=null;
  const gotFields={gpos:"upos",gtense:"morph_Tense",gmood:"morph_Mood",gverbform:"morph_VerbForm",gcase:"morph_Case",gnumber:"morph_Number",gvoice:"morph_Voice"};
  const keys=['lemma',...fields,'confidence',...Object.keys(gotFields),'gaxis','graxis'];
  const norm=EditionAlignment.normalize;
@@ -46,7 +46,8 @@ const ReverseSearch=(()=>{
  }
  function render(){
   const panel=$("reverse-results");
-  for(const r of rows.slice(shown,shown+40)){
+  const active=viewRows??rows;
+  for(const r of active.slice(shown,shown+40)){
    const article=element("article","",panel);
    element("small",r.ref,article);
    const p=element("p",r.w.word+" · "+r.w.lemma,article);p.lang="grc";
@@ -56,10 +57,12 @@ const ReverseSearch=(()=>{
    }
    if(!r.links.length)element("p","No eligible Gothic candidate",article);
   }
-  shown=Math.min(shown+40,rows.length);$("reverse-more").hidden=shown>=rows.length;
+  shown=Math.min(shown+40,active.length);$("reverse-more").hidden=shown>=active.length;
  }
  async function search(){
   const serial=++request;
+  viewRows=null;
+  $('reverse-drill').textContent='';$('reverse-clear-drill').hidden=true;
   $('reverse-export').disabled=true;
   $("reverse-status").textContent="Preparing verse-local alignment…";
   try{
@@ -96,9 +99,9 @@ const ReverseSearch=(()=>{
  $("reverse-load").onclick=()=>prepare().then(()=>{$("reverse-load").hidden=true;$("reverse-status").textContent="Greek filters ready.";}).catch(e=>{$("reverse-status").textContent=e.message;});
  function matrix(panel){
   const g=$("gr-graxis").value,h=$("gr-gaxis").value;
-  const cells=new Map(),xs=new Set(),ys=new Set();
+  const cells=new Map(),xs=new Set(),ys=new Set(),denominators=new Map(),rowPairs=new Map();
   for(const r of rows){
-   const x=r.w["morph_"+g]||"Unspecified";xs.add(x);
+   const x=r.w["morph_"+g]||"Unspecified";xs.add(x);denominators.set(x,(denominators.get(x)||0)+1);rowPairs.set(x,(rowPairs.get(x)||0)+r.links.length);
    for(const l of r.links){const y=l.t[gotFields[h]]||"Unspecified";ys.add(y);const k=JSON.stringify([x,y]);cells.set(k,(cells.get(k)||0)+1);}
   }
   const cols=[...ys].sort(),wrap=element("div","",panel);wrap.style.overflowX="auto";
@@ -106,13 +109,21 @@ const ReverseSearch=(()=>{
   const head=element("tr","",element("thead","",table));element("th","Greek / Gothic",head).scope="col";
   for(const y of cols)element("th",y,head).scope="col";
   element("th","Pairs",head).scope="col";
+  element("th","Greek tokens",head).scope="col";
   const body=element("tbody","",table);
   for(const x of [...xs].sort()){
    const row=element("tr","",body);element("th",x,row).scope="row";let total=0;
-   for(const y of cols){const n=cells.get(JSON.stringify([x,y]))||0;total+=n;element("td",String(n),row);}
-   element("td",String(total),row);
+   for(const y of cols){
+    const n=cells.get(JSON.stringify([x,y]))||0;total+=n;
+    const td=element("td","",row);
+    const subset=rows.filter(r=>(r.w["morph_"+g]||"Unspecified")===x).map(r=>({...r,links:r.links.filter(l=>(l.t[gotFields[h]]||"Unspecified")===y)})).filter(r=>r.links.length);
+    const label=n+" ("+(rowPairs.get(x)?(100*n/rowPairs.get(x)).toFixed(1):"0.0")+"%)";
+    if(n){const b=element("button",label,td);b.type="button";b.title=subset.length+" distinct Greek tokens";b.onclick=()=>{viewRows=subset;shown=0;$("reverse-results").replaceChildren();$("reverse-drill").textContent=x+" × "+y+": "+subset.length+" Greek tokens, "+n+" pairs";$("reverse-clear-drill").hidden=false;render();};}
+    else td.textContent="0";
+   }
+   element("td",String(total),row);element("td",String(denominators.get(x)),row);
   }
-  element("p","Zero denotes no eligible pair under the current filters; missing annotation is kept as Unspecified.",panel);
+  element("p","Percentages are shares of eligible candidate pairs within each Greek row, not shares of Greek tokens. Greek token denominators include unmatched tokens. Select a nonzero cell to inspect its examples. TSV exports the complete query, not just the selected cell.",panel);
  }
  function exportRows(){
  const columns=["reference","greek_ordinal","greek_form","greek_lemma",...fields.map(f=>"greek_"+f),"gothic_ud_slot","gothic_proiel_id","tischendorf_proiel_id","gothic_sentence","gothic_form","gothic_lemma","gothic_pos","gothic_tense","gothic_mood","gothic_verbform","candidate_status"];
@@ -127,6 +138,7 @@ const ReverseSearch=(()=>{
  }
  $("reverse-export").onclick=exportRows;
  $("reverse-more").onclick=render;
+ $("reverse-clear-drill").onclick=()=>{viewRows=null;shown=0;$("reverse-results").replaceChildren();$("reverse-drill").textContent="";$("reverse-clear-drill").hidden=true;render();};
  async function restore(){
  const p=new URLSearchParams(location.search);
  if(p.get("mode")!=="reverse"||!keys.some(k=>!["confidence","gaxis","graxis"].includes(k)&&p.has("gr-"+k)))return;
