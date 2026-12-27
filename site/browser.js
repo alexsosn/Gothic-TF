@@ -145,7 +145,7 @@ function options(id, values) {
   const old = el.value;
   el.replaceChildren(new Option(id === "feature" ? "None" : "All", ""));
   for (const v of values) el.add(new Option(v,v));
-  el.value = old;
+  el.value = values.includes(old)?old:"";
 }
 const unique = xs => [...new Set(xs)];
 function ref(t) {
@@ -156,6 +156,7 @@ function chapters() {
  const selected=$("book").value;
  const values=selected?bookManifest?.[selected]?.chapters||[]:unique(Object.values(bookManifest||{}).flatMap(x=>x.chapters));
  options("chapter",values);
+ if(selected&&!$("chapter").value&&(mode==="reader"||mode==="parallel"))$("chapter").value=values.find(v=>/^\d+$/.test(v))||values[0]||"";
 }
 function element(tag, value, parent) {
   const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;
@@ -371,7 +372,7 @@ fetchJSON("corpus-books.json").then(async manifest=>{
  $("book").value=p.get("book")||((mode==="reader"||mode==="parallel")?Object.keys(manifest)[0]:"");chapters();
  options("pos",unique(Object.values(manifest).flatMap(x=>x.pos||[])).sort());
  options("feature",unique(Object.values(manifest).flatMap(x=>x.features||[])).sort());
- for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
+ for(const id of ["chapter","verse","query","pos","feature","value"])if(id!=="chapter"||p.has(id))$(id).value=p.get(id)||"";
  if(p.has("lexeme")){try{const key=JSON.parse(p.get("lexeme"));if(Array.isArray(key)&&key.length===2)selectedLexeme=p.get("lexeme");}catch{}}
  $("search-context").value=["verse","parallel","sentence"].includes(p.get("search-context"))?p.get("search-context"):"verse";
  $("query-field").value=p.get("query-field")==="word"?"word":"lemma";
