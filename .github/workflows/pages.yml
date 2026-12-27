@@ -6,6 +6,7 @@ on:
     paths:
       - site/**
       - export_web.py
+      - export_wulfila_index.py
       - export_alignment_web.py
       - tests/test_edition_alignment.cjs
       - tests/audit_web_alignment.py
@@ -50,6 +51,7 @@ jobs:
           ef5da62f5327d7acc88ccb78f3e8cca25fa242f18c9b5b9aa18791d032e68d86  edition.xml
           EOF
           printf '%s\n' 'Project Wulfila, University of Antwerp. Source: https://www.wulfila.be/ . Historical text and dictionary public domain; project annotations for non-commercial use with attribution: https://www.wulfila.be/project/copyright/ . Unmodified XML files.' > RIGHTS.txt
+      - run: python export_wulfila_index.py
       - name: Resolve external manuscript facsimile links
         run: |
           python - <<'PY'
