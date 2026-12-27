@@ -1,7 +1,8 @@
 "use strict";
 const WulfilaDictionary=(()=>{
  let data=null,entries=[],matches=[],offset=0,index=null,ranking=null,entryGeneration=0,loading=null,englishRanking=null;
- const occurrenceCache=new Map();
+ const occurrenceCache=new Map(),contextCache=new Map();
+ let concordanceIndex;
  const normalize=s=>String(s??"").normalize("NFC").toLocaleLowerCase();
  const text=n=>(n.text||"")+n.children.map(c=>text(c)+(c.tail||"")).join("");
  const head=n=>n.children.find(c=>["form","headword","orth","lemma"].includes(c.tag));
@@ -9,7 +10,7 @@ const WulfilaDictionary=(()=>{
   if(loading)return loading;
   loading=(async()=>{
    $("dict-status").textContent="Loading Project Wulfila lexicon…";
-   [data,index]=await Promise.all([WulfilaSource.lexical(),fetchJSON("wulfila-source/dictionary-index.json")]);
+   [data,index,concordanceIndex]=await Promise.all([WulfilaSource.lexical(),fetchJSON("wulfila-source/dictionary-index.json"),fetchJSON("wulfila-source/concordance-index.json")]);
    if(Object.keys(index).length!==3655||Object.keys(data.lexemes).some(id=>!index[id]))throw Error("Invalid dictionary index");
    entries=Object.entries(data.lexemes).map(([id,l])=>({id,l,head:l.headword||(head(l.record)?text(head(l.record)).trim():id),gloss:l.dictionary.map(text).join(" ")})).sort((a,b)=>a.head.localeCompare(b.head,"de"));
    const english=await GothicEnglish.load();
@@ -64,15 +65,15 @@ const WulfilaDictionary=(()=>{
    const details=element("details","",panel);element("summary","Source token IDs",details);
    element("p",ids.join(", "),details);
 
-   const [a]=await Promise.all([alignmentData(),ensureFullCorpus()]);
+   const expected=concordanceIndex.lemmas[id]||0;
+   if(expected&&!contextCache.has(id))contextCache.set(id,fetchJSON("ud-contexts/"+encodeURIComponent(id)+".json").catch(e=>{contextCache.delete(id);throw e;}));
+   const contexts=expected?await contextCache.get(id):{};
    if(generation!==entryGeneration)return;
-   const m={links:Object.fromEntries(Object.entries(a.wulfila||{}).filter(([slot,l])=>{const t=byId.get(l.word);return t&&t.segment===l.segment&&t.witness===l.witness;}))};
-   if(m){
-    const wanted=new Set(ids),slots=new Set(Object.entries(m.links).filter(([k,v])=>wanted.has(v.word)).map(([k])=>Number(k)));
-    const hits=corpus.flatMap(s=>s.tokens.filter(t=>slots.has(t.id)).map(t=>({t,s})));
-    const byWord=new Map();
-    for(const {t,s} of hits){const key=m.links[String(t.id)].word;if(!byWord.has(key))byWord.set(key,[]);byWord.get(key).push({t,s});}
-    element("p",byWord.size+" of "+ids.length+" source occurrences linked to UD; "+hits.length+" UD slots.",panel);
+   if(Object.keys(contexts).length!==expected||Object.keys(contexts).some(k=>!byId.has(k)))throw Error("Concordance index mismatch");
+   const byWord=new Map(Object.entries(contexts));
+   {
+    const slots=Object.values(contexts).reduce((n,rows)=>n+rows.length,0);
+    element("p",byWord.size+" of "+ids.length+" source occurrences linked to UD; "+slots+" UD slots.",panel);
     const list=element("div","",panel);list.className="dict-concordance";
     let cursor=0;
     const more=element("button","More occurrences",panel);more.type="button";
@@ -81,13 +82,13 @@ const WulfilaDictionary=(()=>{
       const row=element("article","",list),source=byId.get(key),linked=byWord.get(key)||[];
       const first=linked[0];
       if(first){
-       const {t,s}=first,[book,ch,v]=ref(t);
+       const t=first,[book,ch,v]=ref(t);
        const link=element("a",t.ref,row);link.href="?"+new URLSearchParams({mode:"parallel",book,chapter:ch,verse:v,slot:t.id});
        const line=element("p","",row);line.className="concordance-context";
-       const i=s.tokens.indexOf(t),selected=new Set(linked.map(x=>x.t.id));
-       for(const token of s.tokens.slice(Math.max(0,i-5),i+6)){element(selected.has(token.id)?"mark":"span",script(token),line);line.append(document.createTextNode(" "));}
+       const selected=new Set(linked.map(x=>x.id));
+       for(const token of t.context){element(selected.has(token.id)?"mark":"span",script(token),line);line.append(document.createTextNode(" "));}
       }else{element("strong",bothScripts(source.form),row);element("p",[source.book,source.segment,source.witness].filter(Boolean).join(" · ")+" — no UD correspondence",row);}
-      element("small",source.witness+" · "+(source.ambiguous?"ambiguous lemma candidates":"source lemma candidate"),row);
+      if(source.witness||source.ambiguous)element("small",[source.witness,source.ambiguous?"ambiguous lemma candidates":""].filter(Boolean).join(" · "),row);
      }
      cursor+=20;more.hidden=cursor>=ids.length;
     }
