@@ -6,7 +6,7 @@ on:
       - convert_proiel.py
       - .github/workflows/release-proiel.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
   package:
     runs-on: ubuntu-latest
@@ -45,3 +45,15 @@ jobs:
           name: proiel-source-release-candidate
           path: dist/
           if-no-files-found: error
+      - name: Publish standalone corpus release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+          cd ..
+          if gh release view proiel-source-v1.0.0 >/dev/null 2>&1; then
+            echo "Release already exists; immutable assets retained"
+          else
+            gh release create proiel-source-v1.0.0 dist/*.zip dist/SHA256SUMS --target "$GITHUB_SHA" --latest=false --title "PROIEL native Text-Fabric 1.0.0" --notes "Independent PROIEL XML conversion, CC BY-NC-SA 4.0. No UD-derived links. See SOURCE.json and rights notice in archive."
+          fi
