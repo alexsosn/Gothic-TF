@@ -5,12 +5,14 @@
 body{font:16px system-ui;max-width:1000px;margin:auto;padding:1.5rem;color:#20242a;background:#faf9f6}h1{font-size:2rem}label{display:inline-block;margin:.4rem}input,select,button{font:inherit;padding:.45rem;max-width:100%}button{cursor:pointer}article{border-top:1px solid #ccc;padding:1rem 0}.token{border:0;background:transparent;padding:.2rem;color:#23436a}.hit{background:#ffe5a0}#detail{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;padding:1rem}small{color:#555}a{color:#23436a}#results{line-height:1.8}
 #tree ul{list-style:none;padding-left:1.2rem;border-left:1px solid #aeb8c2}#tree li{margin:.35rem 0}.treeword{background:white;border:1px solid #ccd3da;border-radius:.25rem;text-align:left}.treeword.hit{background:#ffe5a0}#lexemeSummary{overflow-wrap:anywhere}#tree{overflow-x:auto}#detail{max-height:24rem;overflow:auto}
 nav{display:flex;flex-wrap:wrap;gap:.5rem}nav button[aria-pressed=true]{background:#23436a;color:white} .workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem;align-items:start}aside{position:sticky;top:1rem;min-width:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3475b5;outline-offset:3px}[hidden]{display:none!important}@media(max-width:720px){.workspace{display:flex;flex-direction:column}main,aside{width:100%}aside{position:static}}@media(prefers-color-scheme:dark){body{background:#17191d;color:#e5e7eb}a,.token{color:#a5c9f5}#detail,.treeword{background:#252a32;color:#e5e7eb}.hit,.treeword.hit{background:#755b20;color:white}small{color:#b7bec7}}
+.parallel-text{border-left:3px solid #8797aa;padding-left:1rem;margin-top:.7rem}.parallel-text p{font:1.15rem/1.7 Georgia,serif;margin:.3rem 0}.parallel-text a{font-size:.85rem}
 </style>
 <h1>Gothic-TF</h1>
 <nav aria-label="Research workspace" id="modes">
 <button type="button" data-mode="reader" aria-pressed="true">Reader</button>
 <button type="button" data-mode="lexicon" aria-pressed="false">Lexicon</button>
 <button type="button" data-mode="lab" aria-pressed="false">Corpus Lab</button>
+<button type="button" data-mode="parallel" aria-pressed="false">Parallel Texts</button>
 </nav>
 <p id="mode-help">Select a passage and inspect its words.</p>
 <p>UD Gothic-PROIEL · <a href="https://github.com/alexsosn/Gothic-TF">Source and citation</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Data license</a></p>
@@ -25,6 +27,7 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem}nav button[aria-pressed=true]{backgrou
 <label><input type="checkbox" id="gothic" checked> Gothic script</label>
 <button>Search / browse</button>
 </form>
+<p>Parallel Greek text: <a href="https://alexsosn.github.io/sblgnt/#sources">SBLGNT v1.2, Michael W. Holmes (ed.), © 2010 SBL and Logos, CC BY 4.0</a>. Greek text remains a separate edition.</p>
 <p id="status" role="status">Loading corpus…</p>
 <div class="workspace"><main><div id="lexemeSummary"></div><div id="results"></div><button id="more" hidden>More results</button></main><aside aria-label="Word inspector"><h2>Token annotation</h2><pre id="detail">Select a word to inspect its annotations.</pre>
 <button id="lexemeLink" hidden></button>
