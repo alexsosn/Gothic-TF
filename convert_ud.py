@@ -9,6 +9,7 @@ import time
 import shutil
 import http.client
 from tf.fabric import Fabric
+from bhsa_profile import normalize, gothic, POS
 
 REV = "c51bc78b73ecea95bd4569a904544ce660636446"
 BASE = f"https://raw.githubusercontent.com/UniversalDependencies/UD_Gothic-PROIEL/{REV}/"
@@ -84,6 +85,7 @@ def build(paths, output):
         groups["sentence",(meta["sent_id"],split,meta.get("source",""),meta.get("text",""),meta.get("parallel_id",""))].update(ids.values())
     if not n:
         raise ValueError("No words")
+    normalize(nf, groups, n)
     for (typ, k), slots in sorted(groups.items(), key=lambda item:(min(item[1]),item[0][0])):
         n += 1
         nf["otype"][n] = typ
@@ -91,14 +93,25 @@ def build(paths, output):
         if typ == "sentence":
             for name, val in zip(("sent_id","split","source","sentence_text","parallel_id"),k):
                 nf[name][n] = val
+        elif typ == "lex":
+            lemma, upos = k
+            nf["lex"][n] = lemma
+            nf["lex_utf8"][n] = gothic(lemma)
+            nf["language"][n] = "Gothic"
+            nf["languageISO"][n] = "got"
+            nf["freq_lex"][n] = len(slots)
+            if upos:
+                nf["upos"][n] = upos
+            if upos in POS:
+                nf["sp"][n] = POS[upos]
         else:
             nf[typ][n] = k[-1]
     md = {"": {"source":BASE,"license":"CC BY-NC-SA 3.0","language":"got"},
-          "otext":{"sectionTypes":"book,chapter,verse","sectionFeatures":"book,chapter,verse","fmt:text-orig-full":"{word}{after}"},
+          "otext":{"sectionTypes":"book,chapter,verse","sectionFeatures":"book,chapter,verse","fmt:text-orig-full":"{g_word_utf8}{trailer_utf8}","fmt:text-trans-full":"{g_word}{trailer}"},
           "oslots":{"valueType":"int","edgeValues":False},
           "dependency":{"edgeValues":True,"valueType":"str","description":"dependent to head, labeled by UD relation"}}
     for f in nf:
-        md[f] = {"valueType":"int" if f in ("chapter","verse") else "str"}
+        md[f] = {"valueType":"int" if f in ("chapter","verse","freq_lex") else "str"}
     output.mkdir(parents=True, exist_ok=True)
     tf = Fabric(locations=str(output))
     if not tf.save(nodeFeatures=dict(nf),edgeFeatures=dict(ef),metaData=md):
