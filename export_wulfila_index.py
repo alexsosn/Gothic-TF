@@ -55,8 +55,10 @@ def main():
             if not record or record["segment"]!=link["segment"] or record["witness"]!=link["witness"]:
                 rejected+=1
                 continue
-            book=t["ref"].split()[0]
+            book=t["ref"].split("_",1)[0]
             books[book][slot]=dict(word=link["word"],segment=record["segment"],witness=record["witness"],lemmas=[dict(id=k,head=heads[k]) for k in record["candidates"]])
+    assert sum(map(len,books.values()))>50000
+    assert set(books)<=set(json.loads((root.parent/"corpus-books.json").read_text(encoding="utf-8")))
     target=root/"lexical-books"
     target.mkdir(exist_ok=True)
     for book,rows in books.items():
