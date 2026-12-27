@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - build_parallel.py
       - align_greek.py
       - align_sblgnt.py
       - tests/test_alignment.py
@@ -36,4 +37,6 @@ jobs:
       - name: Align real corpora
         run: |
           python align_sblgnt.py --sblgnt "$RUNNER_TEMP/unified" --output "$RUNNER_TEMP/alignment"
+      - name: Build and query local bilingual TF graph
+        run: python build_parallel.py --sblgnt "$RUNNER_TEMP/unified" --output "$RUNNER_TEMP/parallel"
       # No source text, Greek TF data or alignment reports are uploaded.
