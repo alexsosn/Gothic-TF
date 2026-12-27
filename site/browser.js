@@ -89,7 +89,10 @@ function parallel(article,s){
 
 function setMode(next, refresh=true) {
   mode = ['reader','lexicon','lab','parallel','reverse','dictionary'].includes(next) ? next : 'reader';
-  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  const group={reader:"read",parallel:"read",lexicon:"search",lab:"search",dictionary:"dictionary",reverse:"research"}[mode];
+  document.querySelectorAll('[data-workspace]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.workspace===group)));
+  document.querySelectorAll('[data-mode]').forEach(b=>{b.hidden=b.dataset.group!==group;b.setAttribute('aria-pressed',String(b.dataset.mode===mode));});
+  $("modes").hidden=group==="dictionary"||group==="research";
   document.querySelectorAll('[data-lab]').forEach(e=>e.hidden=mode!=='lab');
   document.querySelectorAll('[data-search]').forEach(e=>e.hidden=mode==='reader'||mode==='parallel');
   $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.',parallel:'Read verse-aligned Gothic and MorphGNT Greek. Select a word in either language to highlight its candidates.',reverse:'Search Greek morphology and examine Gothic candidate correspondences.',dictionary:'Browse local Wulfila lexemes and Streitberg dictionary entries.'}[mode];
@@ -299,6 +302,7 @@ function search() {
   render();
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+document.querySelectorAll("[data-workspace]").forEach(b=>b.addEventListener("click",()=>setMode({read:"reader",search:"lexicon",dictionary:"dictionary",research:"reverse"}[b.dataset.workspace])));
 $("filters").addEventListener("submit",e=>{e.preventDefault();selectedLexeme=null;search();});
 $("book").addEventListener("change",chapters);
 $("more").addEventListener("click",render);
