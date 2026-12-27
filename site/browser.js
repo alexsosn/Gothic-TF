@@ -4,13 +4,35 @@ let corpus = [], matches = [], offset = 0, selectedLexeme = null;
 const lexemes = new Map();
 const pageSize = 50;
 let mode = 'reader';
+const greekBooks={MATT:"Matthew",MARK:"Mark",LUKE:"Luke",JOHN:"John",ROM:"Romans","1COR":"1_Corinthians","2COR":"2_Corinthians",GAL:"Galatians",EPH:"Ephesians",PHIL:"Philippians",COL:"Colossians","1THESS":"1_Thessalonians","2THESS":"2_Thessalonians","1TIM":"1_Timothy","2TIM":"2_Timothy",TIT:"Titus",PHLM:"Philemon"};
+let greekPromise=null;
+function greekData(){
+ if(!greekPromise)greekPromise=fetch("https://alexsosn.github.io/sblgnt/data/verses.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(rows=>new Map(rows.map(v=>[v.book+":"+v.chapter+":"+v.verse,v.text]))).catch(e=>{greekPromise=null;throw e;});
+ return greekPromise;
+}
+function parallel(article,s){
+ const panel=element("section","",article);panel.className="parallel-text";panel.lang="grc";
+ const refs=unique(s.tokens.map(t=>t.ref));
+ greekData().then(data=>{
+ for(const value of refs){
+  const [book,ch,v]=ref({ref:value});
+  const name=greekBooks[book];
+  if(!name||!/^\d+$/.test(ch)||!/^\d+$/.test(v)){element("p","No canonical verse correspondence: "+value,panel);continue;}
+  const key=name+":"+Number(ch)+":"+Number(v);
+  const a=element("a",name.replaceAll("_"," ")+" "+ch+":"+v,panel);
+  a.href="https://alexsosn.github.io/sblgnt/?"+new URLSearchParams({book:name,chapter:ch,verse:v})+"#v-"+v;
+  element("p",data.get(key)??"No corresponding verse in Faithlife SBLGNT",panel);
+ }
+ }).catch(e=>{panel.textContent="Greek layer unavailable: "+e.message;});
+}
+
 function setMode(next, refresh=true) {
-  mode = ['reader','lexicon','lab'].includes(next) ? next : 'reader';
+  mode = ['reader','lexicon','lab','parallel'].includes(next) ? next : 'reader';
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   document.querySelectorAll('[data-lab]').forEach(e=>e.hidden=mode!=='lab');
-  document.querySelectorAll('[data-search]').forEach(e=>e.hidden=mode==='reader');
-  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.'}[mode];
-  if(mode==='reader') { $('query').value=''; selectedLexeme=null; }
+  document.querySelectorAll('[data-search]').forEach(e=>e.hidden=mode==='reader'||mode==='parallel');
+  $('mode-help').textContent={reader:'Select a passage and inspect its words.',lexicon:'Find a lemma or word form and open its concordance.',lab:'Combine reference, lexical and grammatical filters.',parallel:'Compare Gothic UD sentences with official SBLGNT by canonical verse; not word alignment.'}[mode];
+  if(mode==='reader'||mode==='parallel') { $('query').value=''; selectedLexeme=null; }
   if(mode!=='lab') for(const id of ['pos','feature','value']) $(id).value='';
   if(refresh) search();
 }
@@ -106,6 +128,7 @@ function render() {
       button.addEventListener("click",()=>inspect(t,s));
       article.append(button);
     }
+    if(mode==="parallel")parallel(article,s);
     $("results").append(article);
   }
   offset+=pageSize;
