@@ -35,5 +35,50 @@ const WulfilaSource=(()=>{
   return {lexemes,analyses};
  }
  function load(){if(!promise)promise=build().catch(e=>{promise=null;throw e;});return promise;}
- return {load};
+ let editionPromise;
+ async function buildEdition(){
+  const [root,data]=await Promise.all([xml("edition.xml"),load()]);
+  const words=new Map(),pages=new Map(),current=new Map(),apps=new Map();
+  const id=n=>n.getAttributeNS("http://www.w3.org/XML/1998/namespace","id");
+  function witness(n){
+   for(let p=n.parentElement;p;p=p.parentElement)if(p.localName==="rdg"){
+    const refs=(attr(p,"wit")||"").trim().split(/\s+/).filter(Boolean);
+    return refs.length===1?refs[0].replace(/^#/,""):null;
+   }
+   return null;
+  }
+  function add(word,page){
+   if(!pages.has(word))pages.set(word,[]);
+   if(!pages.get(word).includes(page))pages.get(word).push(page);
+  }
+  let index=null;
+  try{const r=await fetch(base+"facsimile-links.json");if(r.ok)index=await r.json();}catch{}
+  const elements=Array.from(root.getElementsByTagName("*"));
+  for(const n of elements){
+   if(n.localName==="w"){
+    const key=id(n);if(!data.analyses[key]||words.has(key))throw Error("Invalid TEI word identity: "+key);
+    words.set(key,n);const wit=witness(n);
+    if(wit&&current.has(wit))add(key,current.get(wit));
+   }else if(n.localName==="pb"){
+    const ed=attr(n,"ed"),wit=witness(n);
+    if(!ed)continue;
+    if(wit&&wit!==ed){current.delete(ed);continue;}
+    const label=attr(n,"n"),page={label,witness:ed,facsimiles:ed==="CA"?(index?.[label]||[]):[]};
+    current.set(ed,page);
+    for(let p=n.parentElement;p;p=p.parentElement)if(p.localName==="w"){if(wit===ed)add(id(p),page);break;}
+   }
+  }
+  function reading(n){
+   return {id:id(n),witnesses:(attr(n,"wit")||"").split(/\s+/).filter(Boolean).map(x=>x.replace(/^#/,"")),words:Array.from(n.getElementsByTagName("*")).filter(x=>x.localName==="w").map(x=>({id:id(x),form:data.analyses[id(x)]?.form||x.textContent})),source:tree(n)};
+  }
+  for(const n of elements)if(n.localName==="app")apps.set(n,{id:id(n),readings:children(n,"rdg").map(reading)});
+  if(words.size!==67404||apps.size!==3801||pages.size<30000)throw Error("Unexpected TEI inventory: "+[words.size,apps.size,pages.size].join(", "));
+  return {words,pages,apps,lookup(key){
+   const n=words.get(key);if(!n)return null;
+   const apparatus=[];for(let p=n.parentElement;p;p=p.parentElement)if(apps.has(p))apparatus.push(apps.get(p));
+   return {pages:pages.get(key)||[],apparatus};
+  }};
+ }
+ function edition(){if(!editionPromise)editionPromise=buildEdition().catch(e=>{editionPromise=null;throw e;});return editionPromise;}
+ return {load,edition};
 })();
