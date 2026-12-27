@@ -37,6 +37,8 @@ jobs:
       - name: Align real corpora
         run: |
           python align_sblgnt.py --sblgnt "$RUNNER_TEMP/unified" --output "$RUNNER_TEMP/alignment"
+      - name: Evaluate optional lemma recovery
+        run: python align_sblgnt.py --sblgnt "$RUNNER_TEMP/unified" --lemma-recovery --output "$RUNNER_TEMP/alignment-extended"
       - name: Build and query local bilingual TF graph
         run: python build_parallel.py --sblgnt "$RUNNER_TEMP/unified" --output "$RUNNER_TEMP/parallel"
       # No source text, Greek TF data or alignment reports are uploaded.
