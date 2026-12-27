@@ -143,6 +143,8 @@ def build(directory, output, proiel_path=None):
             resolve(n,"pos_reference","grammar_pos",attrs.get("xml_text","").strip())
         if typ == "lemmas_inflection" and "attr_class" in attrs:
             resolve(n,"inflection_reference","grammar_class",attrs["attr_class"])
+        if typ == "dictionary_entry" and "attr_dbref" in attrs:
+            resolve(n,"dictionary_lemma","lex",attrs["attr_dbref"])
         if typ == "lex" and "attr_parent" in attrs:
             resolve(n,"lex_parent","lex",attrs["attr_parent"])
         if typ == "tokens_lemma" and "attr_ref" in attrs:
@@ -228,6 +230,9 @@ def build(directory, output, proiel_path=None):
     for feature in ("tag_reference","pos_reference","inflection_reference","lex_parent"):
         print("Semantic links",feature,len(ef.get(feature,{})),
               "unresolved",len(nf.get("unresolved_"+feature,{})))
+    print("Dictionary lemma links:",len(ef.get("dictionary_lemma",{})),
+          "unresolved",len(nf.get("unresolved_dictionary_lemma",{})))
+    assert len(ef.get("dictionary_lemma",{}))+len(nf.get("unresolved_dictionary_lemma",{})) == 3573
     assert len(ef.get("tag_reference",{}))+len(nf.get("unresolved_tag_reference",{})) == 101896
     assert len(ef.get("pos_reference",{}))+len(nf.get("unresolved_pos_reference",{})) == 3655
     assert len(ef.get("inflection_reference",{}))+len(nf.get("unresolved_inflection_reference",{})) == 3655
