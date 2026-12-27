@@ -1,0 +1,57 @@
+name: Native source graphs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - convert_proiel.py
+      - convert_wulfila.py
+      - align_proiel.py
+      - .github/workflows/native-source-graphs.yml
+permissions:
+  contents: read
+jobs:
+  source-graphs:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [proiel, wulfila]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Build and verify native source graph
+        run: |
+          if [ "${{ matrix.source }}" = proiel ]; then
+            python convert_proiel.py --output local/proiel-1.0
+          else
+            python convert_wulfila.py --output local/wulfila --proiel sources/proiel/gothic-nt.xml --facsimile
+          fi
+      - name: Independent TF reload and inventory
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: |
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          from tf.fabric import Fabric
+          source=os.environ["SOURCE"]
+          path=Path("local")/("proiel-1.0" if source=="proiel" else "wulfila")
+          a=Fabric(locations=str(path),silent="deep").loadAll()
+          assert a
+          expected={"token":57211,"sentence":5457,"ud_link":55336} if source=="proiel" else {"word":67404,"lex":3655,"edition_app":3801,"proiel_link":53549}
+          for kind,count in expected.items():
+              assert len(a.F.otype.s(kind))==count,(kind,count)
+          files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(path.glob("*.tf"))}
+          assert files
+          report={"source":source,"nodes":a.F.otype.maxNode,"slots":a.F.otype.maxSlot,"inventory":expected,"sha256":files}
+          Path("native-inventory.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.source }}-inventory
+          path: native-inventory.json
+          if-no-files-found: error
