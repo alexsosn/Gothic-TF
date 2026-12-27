@@ -3,6 +3,7 @@
 <title>Gothic-TF Corpus Browser</title>
 <style>
 body{font:16px system-ui;max-width:1000px;margin:auto;padding:1.5rem;color:#20242a;background:#faf9f6}h1{font-size:2rem}label{display:inline-block;margin:.4rem}input,select,button{font:inherit;padding:.45rem;max-width:100%}button{cursor:pointer}article{border-top:1px solid #ccc;padding:1rem 0}.token{border:0;background:transparent;padding:.2rem;color:#23436a}.hit{background:#ffe5a0}#detail{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;padding:1rem}small{color:#555}a{color:#23436a}#results{line-height:1.8}
+#tree ul{list-style:none;padding-left:1.2rem;border-left:1px solid #aeb8c2}#tree li{margin:.35rem 0}.treeword{background:white;border:1px solid #ccd3da;border-radius:.25rem;text-align:left}.treeword.hit{background:#ffe5a0}#lexemeSummary{overflow-wrap:anywhere}#tree{overflow-x:auto}#detail{max-height:24rem;overflow:auto}
 </style>
 <h1>Gothic-TF</h1>
 <p>UD Gothic-PROIEL · <a href="https://github.com/alexsosn/Gothic-TF">Source and citation</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Data license</a></p>
@@ -19,6 +20,9 @@ body{font:16px system-ui;max-width:1000px;margin:auto;padding:1.5rem;color:#2024
 </form>
 <p id="status" role="status">Loading corpus…</p>
 <h2>Token annotation</h2><pre id="detail">Select a word to inspect its annotations.</pre>
+<button id="lexemeLink" hidden></button>
+<h2>Dependency tree</h2><div id="tree">Select a word to inspect its sentence tree.</div>
+<div id="lexemeSummary"></div>
 <div id="results"></div>
 <button id="more" hidden>More results</button>
 <script src="browser.js"></script>
