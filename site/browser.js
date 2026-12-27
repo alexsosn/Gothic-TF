@@ -194,11 +194,11 @@ function showWulfilaLexical(t,id){
 function showManuscript(t){
  $("wulfila-lexical").replaceChildren();
  const panel=$("manuscript-detail");panel.replaceChildren();
- if(!manuscriptPromise)manuscriptPromise=Promise.all([alignmentData(),WulfilaSource.load()]).then(([a,w])=>{
+ if(!manuscriptPromise)manuscriptPromise=Promise.all([alignmentData(),WulfilaSource.load(),WulfilaSource.edition()]).then(([a,w,edition])=>{
  const links={};
  for(const [slot,l] of Object.entries(a.wulfila||{})){
   const token=w.analyses[l.word];
-  if(token&&token.segment===l.segment&&token.witness===l.witness)links[slot]={...l,form:token.form,match:token.form===l.form?"exact form":"different source form",pages:[],apparatus:[]};
+  if(token&&token.segment===l.segment&&token.witness===l.witness)links[slot]={...l,form:token.form,match:token.form===l.form?"exact form":"different source form",...(edition.lookup(l.word)||{pages:[],apparatus:[]})};
  }
  return {links};
  }).catch(()=>{manuscriptPromise=null;return null;});
@@ -213,7 +213,7 @@ function showManuscript(t){
  const row=element("p",p.witness+" · "+p.label+" (derived page membership)",panel);
  for(const url of p.facsimiles){const a=element("a"," View facsimile",row);a.href=url;a.target="_blank";a.rel="noopener noreferrer";}
  }
- if(!item.pages.length)element("p","Manuscript page data are not yet loaded in this browser.",panel);
+ if(!item.pages.length)element("p","No resolved manuscript page for this token.",panel);
  for(const app of item.apparatus){
  element("h3","Apparatus "+(app.id||""),panel);
  for(const r of app.readings){const p=element("p",r.witnesses.join(", ")+" · "+(r.words.map(w=>w.form||w.id).join(" ")||"[no word tokens]"),panel);p.title=r.words.map(w=>w.id).join(", ");}
