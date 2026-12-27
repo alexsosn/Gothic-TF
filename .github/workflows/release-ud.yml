@@ -1,0 +1,47 @@
+name: Release Gothic UD corpus
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-ud.yml]
+permissions:
+  contents: write
+concurrency:
+  group: release-ud-v1
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python convert_ud.py
+      - run: python validate_ud.py
+      - name: Package exact tracked corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Release already exists"
+            exit 0
+          fi
+          git diff --exit-code -- tf/ud-1.0
+          mkdir -p /tmp/gothic-release
+          git archive --format=zip --output=/tmp/gothic-release/Gothic-TF-ud-1.0.zip HEAD tf/ud-1.0 app docs/features.md docs/data-license.md CITATION.cff
+          python - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('/tmp/gothic-release/Gothic-TF-ud-1.0.zip') as z:
+              names=z.namelist()
+              assert any(n.endswith('/otype.tf') for n in names)
+              assert not any(n.startswith(('local/','sources/','site/')) for n in names)
+              assert 'docs/data-license.md' in names
+          PY
+          cd /tmp/gothic-release
+          sha256sum Gothic-TF-ud-1.0.zip > SHA256SUMS
+          cd "$GITHUB_WORKSPACE"
+          git tag v1.0.0
+          git push origin refs/tags/v1.0.0
+          gh release create v1.0.0 /tmp/gothic-release/Gothic-TF-ud-1.0.zip /tmp/gothic-release/SHA256SUMS --verify-tag --title "Gothic-TF v1.0.0 — UD Gothic-PROIEL" --notes "Validated standalone Text-Fabric corpus: 55,336 words, 5,401 sentences. Derived from UD Gothic-PROIEL under declared CC BY-NC-SA 3.0; conversion code MIT. Original CoNLL-U features, dependency edges and BHSA-inspired aliases. Local Wulfila, merged research graphs and browser data are excluded. See docs/data-license.md and CITATION.cff."
