@@ -11,7 +11,7 @@ const ReverseSearch=(()=>{
   return preparing;
  }
  async function buildIndex(){
-  if(!corpus.length)throw Error('Gothic corpus is still loading; retry after loading completes.');
+  await ensureFullCorpus();
   const [a,m]=await Promise.all([alignmentData(),morphData()]);
   const reverse=new Map();
   for(const [id,l] of Object.entries(a.links)){
