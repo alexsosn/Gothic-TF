@@ -35,6 +35,7 @@ jobs:
       - run: python export_web.py
       - run: python export_alignment_web.py
       - run: node --check site/browser.js
+      - run: node --check site/parallel-reader.js
       - run: node --check site/dictionary.js
       - run: test ! -e site/manuscript-local.json && test ! -e site/wulfila-lexical-local.json
       - run: node --check site/reverse-search.js
