@@ -86,7 +86,7 @@ def build(paths, output):
     if not n:
         raise ValueError("No words")
     normalize(nf, groups, n)
-    for (typ, k), slots in sorted(groups.items(), key=lambda item:(min(item[1]),item[0][0])):
+    for (typ, k), slots in sorted(groups.items(), key=lambda item:(("verse", "chapter", "book", "sentence", "lex").index(item[0][0]), min(item[1]), item[0][1])):
         n += 1
         nf["otype"][n] = typ
         ef["oslots"][n] = slots
@@ -121,6 +121,9 @@ def build(paths, output):
     if not api:
         raise RuntimeError("TF load failed")
     assert len(tuple(api.F.otype.s("word"))) == sum(len(r) for _,r,_ in records)
+    for typ in ("book", "chapter", "verse", "sentence", "lex"):
+        expected = {node for node, value in nf["otype"].items() if value == typ}
+        assert set(api.F.otype.s(typ)) == expected, f"Non-contiguous or invalid {typ} nodes"
     print(f"Validated {len(records)} sentences and {len(tuple(api.F.otype.s('word')))} words")
 
 def download(url, path):
