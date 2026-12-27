@@ -1,0 +1,44 @@
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+const fs=require("node:fs/promises");
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+ const page=await browser.newPage({acceptDownloads:true});
+ const errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ // Use the independently generated, pinned Greek fixture, not a mutable live deployment.
+ await page.route("https://alexsosn.github.io/sblgnt/data/morphgnt.json",r=>r.fulfill({path:"/tmp/morphgnt-browser.json",contentType:"application/json"}));
+ await page.goto("http://127.0.0.1:8765/?mode=reverse&gr-pos=verb&gr-tense=aorist&gr-mood=participle&gr-confidence=mandatory_lcs");
+ await page.waitForFunction(()=>document.querySelector("#reverse-status").textContent.includes("candidate pairs."),{},{timeout:120000});
+ const status=await page.locator("#reverse-status").innerText();
+ const counts=status.match(/^(\d+) Greek tokens.*; (\d+) with eligible Gothic candidates; (\d+) candidate pairs/);
+ assert.ok(counts&&Number(counts[2])>0,status);
+ assert.equal(await page.locator("#gr-tense").inputValue(),"aorist");
+ await page.locator("#reverse-summary table button").first().click();
+ assert.ok((await page.locator("#reverse-drill").innerText()).includes("Greek tokens"));
+ await page.locator("#reverse-results article button").first().click();
+ await page.waitForFunction(()=>document.querySelector("#alignment-detail").textContent.includes("Tischendorf 1869"));
+ await page.waitForFunction(()=>document.querySelector("#alignment-detail").textContent.includes("Mandatory exact-form LCS"));
+ await page.locator("#reverse-clear-drill").click();
+ assert.equal(await page.locator("#reverse-drill").innerText(),"");
+ const pending=page.waitForEvent("download");
+ await page.locator("#reverse-export").click();
+ const download=await pending;
+ const lines=(await fs.readFile(await download.path(),"utf8")).trimEnd().split("\n");
+ const header=lines.shift().split("\t");
+ assert.equal(header.length,24);
+ assert.ok(lines.every(l=>l.split("\t").length===header.length));
+ assert.equal(lines.length,Number(counts[1])-Number(counts[2])+Number(counts[3]));
+ assert.ok(lines.every(l=>l.endsWith("mandatory_lcs")||l.endsWith("no_eligible_candidate")));
+ await page.locator('[data-mode="reader"]').click();
+ await page.locator("#book").selectOption("MARK");
+ await page.locator("#chapter").selectOption("1");
+ await page.locator("#filters button").click();
+ assert.ok(await page.locator("#results .token").count());
+ await page.locator("#results .token").first().click();
+ assert.ok(await page.locator("#tree .treeword").count());
+ assert.deepEqual(errors,[]);
+ console.log("Chromium end-to-end passed:",status,"TSV rows",lines.length);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
