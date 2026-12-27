@@ -247,12 +247,14 @@ function inspect(t,s) {
 }
 function predicate(t) {
   const [book,chapter,verse]=ref(t);
-  const q=$("query").value.trim().toLowerCase();
+  const q=$("query").value.trim().normalize("NFC").toLowerCase();
+  const fields=$("query-field").value==="word"?[t.word,t.g_word_utf8]:[t.lemma,t.lex_utf8];
+  const textMatch=!q||fields.some(v=>{const x=String(v??"").normalize("NFC").toLowerCase();return $("query-match").value==="contains"?x.includes(q):x===q;});
   const field=$("feature").value;
   return (!selectedLexeme||lexKey(t)===selectedLexeme) && (!$("book").value||book===$("book").value)
     &&(!$("chapter").value||chapter===$("chapter").value)
     &&(!$("verse").value.trim()||verse===$("verse").value.trim())
-    &&(!q||[t.word,t.lemma,t.g_word_utf8,t.lex_utf8].some(v=>String(v||"").toLowerCase().includes(q)))
+    &&textMatch
     &&(!$("pos").value||t.upos===$("pos").value)
     &&(!field||String(t[field]??"") === $("value").value.trim());
 }
@@ -301,7 +303,7 @@ function search() {
     clear.type="button";clear.onclick=()=>{selectedLexeme=null;search();};
   }
   const p=new URLSearchParams();
-  for(const id of ["book","chapter","verse","query","pos","feature","value"])if($(id).value)p.set(id,$(id).value);
+  for(const id of ["book","chapter","verse","query","query-field","query-match","pos","feature","value"])if($(id).value)p.set(id,$(id).value);
   if(!$("gothic").checked)p.set("script","latin");
   if(selectedLexeme)p.set("lexeme",selectedLexeme);
   if(mode!=='reader')p.set('mode',mode);
@@ -326,6 +328,8 @@ fetch("corpus.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).
   if(lexemes.has(p.get("lexeme")))selectedLexeme=p.get("lexeme");
   $("book").value=p.get("book")||"";chapters();
   for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
+  $("query-field").value=p.get("query-field")==="word"?"word":"lemma";
+  $("query-match").value=p.get("query-match")==="contains"?"contains":"exact";
   $("gothic").checked=p.get("script")!=="latin";
   if(mode==="dictionary")WulfilaDictionary.search();else if(mode!=="reverse")search();else ReverseSearch.restore();
 }).catch(e=>{$("status").textContent="Unable to load corpus: "+e.message;});
