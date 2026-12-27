@@ -27,3 +27,11 @@ This supersedes the earlier blanket hold on standalone Greek publication.
 - The 1927 facsimile, Alvin record 173610, is reported as Public Domain Mark 1.0 by Project Wulfila's 2026 source note: https://wulfila.be/gothic/manuscripts/Codex_Argenteus_table.pdf . Prefer the library's own images and retain bibliographic attribution. This does not independently establish rights in Landau's 1998 digitization.
 - Alvin record 60279 (original manuscript): direct record access blocked during review. At least one image is labeled CC0 on https://commons.wikimedia.org/wiki/File:Codex_Argenteus_page.jpg ; verify record-level rights before bulk redistribution. Alvin metadata are CC0 and its IIIF service supports reuse: https://www.alvin-portal.org/info/en/copyright.html and https://cora.alvin-portal.org/alvin/en/api/iiif .
 - Publication recommendation: independent Greek and Gothic data packages with per-source notices; IIIF or external facsimile delivery after rights verification. No change to Wulfila modern annotation publication hold or monolithic merged-graph hold.
+
+## Source-native release review
+
+Both source-native graphs passed independent conversion, reload and inventory CI: https://github.com/alexsosn/Gothic-TF/actions/runs/52170121250 .
+
+- PROIEL: https://github.com/proiel/proiel-treebank/releases and https://github.com/proiel/dev.syntacticus.org/blob/master/docs/proiel.md document CC BY-NC-SA 4.0. Prepare an independently attributed PROIEL release. Preserve pinned XML attribution and document TF conversion changes; review the derived UD correspondence features separately.
+- Wulfila: https://wulfila.be/gothic/text/header/ explicitly permits noncommercial distribution of copies with source description and project reference. https://wulfila.be/project/copyright/ permits noncommercial use of modern annotations with attribution. This supports original source snapshots; redistribution of transformed modern annotations deserves explicit clarification. Do not assign a CC license to those annotations ourselves.
+- Pages currently serves independently attributed source XML and derived browser indices; earlier statements describing Pages as UD-only are historical and no longer describe the deployed site. The monolithic research graph remains local.
