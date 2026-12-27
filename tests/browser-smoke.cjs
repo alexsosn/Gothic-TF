@@ -109,7 +109,14 @@ const fs=require("node:fs/promises");
  await page.waitForFunction(()=>document.querySelector("#dict-entry h4")?.textContent.includes("candidate")||document.querySelector("#dict-entry details"));
  assert.ok((await page.locator("#dict-entry").textContent()).includes("candidate token occurrences"));
  assert.ok(await page.locator("#dict-entry details").count());
+ await page.waitForFunction(()=>document.querySelector(".dict-concordance a"));
+ assert.ok(await page.locator(".dict-concordance mark").count());
+ assert.ok(await page.locator(".dict-concordance article").count()<=20);
  await capture("mobile-dictionary");
+ const passage=await page.locator(".dict-concordance a").first().getAttribute("href");
+ await page.goto(new URL(passage,page.url()).href);
+ await page.waitForFunction(()=>document.querySelector(".gothic-token.parallel-selected"));
+ assert.equal(await page.locator(".gothic-token.parallel-selected").getAttribute("data-slot"),new URL(page.url()).searchParams.get("slot"));
  const evidence=await page.evaluate(async()=>{
   const e=await WulfilaSource.edition(),a=await alignmentData();
   const linked=Object.entries(a.wulfila).find(([slot,l])=>e.lookup(l.word)?.pages.some(p=>p.facsimiles.length));
