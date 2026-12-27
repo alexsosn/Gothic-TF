@@ -9,6 +9,7 @@ on:
       - export_alignment_web.py
       - tests/test_edition_alignment.cjs
       - tests/audit_web_alignment.py
+      - tests/browser-smoke.cjs
       - align_greek.py
       - align_proiel.py
       - align_sblgnt.py
@@ -42,6 +43,25 @@ jobs:
           git clone --depth 1 --branch v1.0.0 https://github.com/alexsosn/sblgnt.git sources/sblgnt
           (cd sources/sblgnt && sha256sum -c data-notices/SHA256SUMS)
           PYTHONPATH=. python tests/audit_web_alignment.py
+      - name: Chromium end-to-end research smoke
+        run: |
+          python - <<'PY'
+          import json
+          from tf.fabric import Fabric
+          a=Fabric(locations="sources/sblgnt/tf/morphgnt-v6.12",silent="deep").loadAll()
+          fields=["word","text","lemma","morph_pos","morph_case","morph_gender","morph_number","morph_person","morph_tense","morph_voice","morph_mood","morph_degree"]
+          rows=[]
+          for v in a.F.otype.s("verse"):
+              b,c,n=a.T.sectionFromNode(v)
+              rows.append(dict(book=b,chapter=c,verse=n,words=[{f:a.Fs(f).v(w) for f in fields if a.Fs(f).v(w) is not None} for w in a.L.d(v,otype="word")]))
+          with open("/tmp/morphgnt-browser.json","w",encoding="utf-8") as out:
+              json.dump(rows,out,ensure_ascii=False)
+          PY
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+          python -m http.server 8765 --directory site > /tmp/gothic-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          node tests/browser-smoke.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
