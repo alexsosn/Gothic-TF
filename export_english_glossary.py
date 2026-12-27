@@ -66,7 +66,30 @@ def main():
     assert len(entries)>500, f"Unexpected glossary inventory: {len(entries)}"
     assert any("word" in r.get("gloss","").lower() for r in entries.get("waurd",[]))
     assert any(key(r.get("reference",""))=="seina" for r in entries.get("sik",[])), "Missing sik cross-reference"
-    args.output.write_text(json.dumps(dict(source=URL,edition="Wilhelm Braune, translated and edited by G. H. Balg (1895), Project Gutenberg 50336",sha256=hashlib.sha256(raw).hexdigest(),method="Normalized headword candidates; explicit grammar labels; no sense disambiguation",entries=entries),ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    args.output.write_text(json.dumps(dict(license="Public domain historical text (US); Project Gutenberg transcription",source=URL,edition="Wilhelm Braune, translated and edited by G. H. Balg (1895), Project Gutenberg 50336",sha256=hashlib.sha256(raw).hexdigest(),method="Normalized headword candidates; explicit grammar labels; no sense disambiguation",entries=entries),ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    def resolve(head):
+        queue=[key(head)]
+        seen=set()
+        found=[]
+        for k in queue:
+            if k in seen:continue
+            seen.add(k)
+            for row in entries.get(k,[]):
+                if row.get("gloss"):found.append(row)
+                if row.get("reference"):queue.append(key(row["reference"]))
+        return found
+    assert resolve("sik"),"Unresolved sik reference"
+    corpus=args.output.parent/"corpus.json"
+    if corpus.exists():
+        from collections import Counter
+        tokens=[t for sentence in json.loads(corpus.read_text(encoding="utf-8")) for t in sentence["tokens"]]
+        missing_path=args.output.parent/"wiktionary-missing.json"
+        missing=json.loads(missing_path.read_text(encoding="utf-8"))
+        covered=[row for row in missing if resolve(row["lemma"])]
+        counts=Counter(t.get("upos","") for t in tokens if resolve(t.get("lemma","")))
+        audit=dict(total_tokens=len(tokens),historical_lemma_matches=sum(counts.values()),historical_by_pos=dict(counts),additional_candidate_tokens=sum(row["count"] for row in covered),additional_candidates=covered)
+        args.output.with_name("historical-coverage.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
+        print("Historical coverage:",json.dumps(audit,ensure_ascii=False))
     print("English glossary:",len(entries),"headwords",sum(map(len,entries.values())),"entries")
 
 if __name__=="__main__":
