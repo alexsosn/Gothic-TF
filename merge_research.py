@@ -85,6 +85,12 @@ def merge(wulfila, parallel, output, ud=None, proiel=None):
         "person": ("ps", {"first":"p1","second":"p2","third":"p3",
                            "first person":"p1","second person":"p2","third person":"p3"}),
         "tense": ("vt", {"present":"pres","past":"past"}),
+        "case": ("case", {k:v for k,v in zip(
+            ("nominative","accusative","dative","genitive","vocative","instrumental"),
+            ("nom","acc","dat","gen","voc","ins"))}),
+        "mood": ("mood", {v:v for v in ("indicative","subjunctive","optative","imperative","infinitive","participle")}),
+        "voice": ("voice", {v:v for v in ("active","middle","passive")}),
+        "degree": ("degree", {v:v for v in ("positive","comparative","superlative")}),
     }
     for prefix,kind,language in (("got","gothic_token","got"),("grc","tischendorf_token","grc")):
         for old in p.F.otype.s(kind):
@@ -114,6 +120,20 @@ def merge(wulfila, parallel, output, ud=None, proiel=None):
                 value = nf.get("ud_"+alias,{}).get(n)
                 if value is not None:
                     nf[alias][n] = value
+            for alias,feature,values in (
+                ("case","Case",{"Nom":"nom","Acc":"acc","Dat":"dat","Gen":"gen","Voc":"voc","Ins":"ins"}),
+                ("mood","Mood",{"Ind":"indicative","Sub":"subjunctive","Opt":"optative","Imp":"imperative"}),
+                ("mood","VerbForm",{"Inf":"infinitive","Part":"participle"}),
+                ("voice","Voice",{"Act":"active","Mid":"middle","Pass":"passive"}),
+                ("degree","Degree",{"Pos":"positive","Cmp":"comparative","Sup":"superlative"}),
+            ):
+                value = nf.get("ud_morph_"+feature,{}).get(n)
+                if value in values:
+                    existing = nf[alias].get(n)
+                    if existing is not None and existing != values[value]:
+                        del nf[alias][n]
+                    else:
+                        nf[alias][n] = values[value]
     normalize_wulfila(w,nf,maps["wulfila"])
     for alias in ("gn","nu","ps","vt","sp","languageISO","case","mood","voice","strength","degree"):
         if alias in nf:
