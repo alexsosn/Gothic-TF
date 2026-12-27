@@ -1,32 +1,34 @@
 "use strict";
 const WulfilaDictionary=(()=>{
- let data=null,entries=[],matches=[],offset=0,occurrences=new Map(),forms=new Map(),ranking=null,entryGeneration=0;
+ let data=null,entries=[],matches=[],offset=0,index=null,ranking=null,entryGeneration=0,loading=null;
+ const occurrenceCache=new Map();
  const normalize=s=>String(s??"").normalize("NFC").toLocaleLowerCase();
  const text=n=>(n.text||"")+n.children.map(c=>text(c)+(c.tail||"")).join("");
  const head=n=>n.children.find(c=>["form","headword","orth","lemma"].includes(c.tag));
  async function load(){
-  if(data)return;
-  $("dict-status").textContent="Loading Project Wulfila dictionary and corpus…";
-  data=await WulfilaSource.load();
-  entries=Object.entries(data.lexemes).map(([id,l])=>({id,l,head: l.headword|| (head(l.record)?text(head(l.record)).trim():id),gloss:l.dictionary.map(text).join(" ")})).sort((a,b)=>a.head.localeCompare(b.head,"de"));
-  ranking=DictionaryRanking.build(entries.map(e=>({id:e.id,text:e.gloss})));
-  for(const [id,a] of Object.entries(data.analyses)){
-   for(const key of new Set(a.groups.flatMap(g=>g.options.map(l=>l.lexeme)).filter(Boolean))){
-    if(!occurrences.has(key))occurrences.set(key,[]);
-    occurrences.get(key).push(id);
-    if(!forms.has(key))forms.set(key,new Set());
-    forms.get(key).add(normalize(a.form));
-   }
-  }
-  for(const pos of [...new Set(entries.flatMap(e=>e.l.pos))].sort())$("dict-pos").add(new Option(pos,pos));
-  for(const letter of [...new Set(entries.map(e=>normalize(e.head).slice(0,1)))].filter(Boolean).sort())$("dict-letter").add(new Option(letter,letter));
+  if(loading)return loading;
+  loading=(async()=>{
+   $("dict-status").textContent="Loading Project Wulfila lexicon…";
+   [data,index]=await Promise.all([WulfilaSource.lexical(),fetchJSON("wulfila-source/dictionary-index.json")]);
+   if(Object.keys(index).length!==3655||Object.keys(data.lexemes).some(id=>!index[id]))throw Error("Invalid dictionary index");
+   entries=Object.entries(data.lexemes).map(([id,l])=>({id,l,head:l.headword||(head(l.record)?text(head(l.record)).trim():id),gloss:l.dictionary.map(text).join(" ")})).sort((a,b)=>a.head.localeCompare(b.head,"de"));
+   ranking=DictionaryRanking.build(entries.map(e=>({id:e.id,text:e.gloss})));
+   for(const pos of [...new Set(entries.flatMap(e=>e.l.pos))].sort())$("dict-pos").add(new Option(pos,pos));
+   for(const letter of [...new Set(entries.map(e=>normalize(e.head).slice(0,1)))].filter(Boolean).sort())$("dict-letter").add(new Option(letter,letter));
+  })().catch(e=>{loading=null;throw e;});
+  return loading;
+ }
+ function loadOccurrences(id){
+  if(!index[id].count)return Promise.resolve([]);
+  if(!occurrenceCache.has(id))occurrenceCache.set(id,fetchJSON("wulfila-source/occurrences/"+encodeURIComponent(id)+".json").then(rows=>{if(rows.length!==index[id].count)throw Error("Occurrence count mismatch");return rows;}).catch(e=>{occurrenceCache.delete(id);throw e;}));
+  return occurrenceCache.get(id);
  }
  function render(){
   const target=$("dict-results");
   for(const e of matches.slice(offset,offset+30)){
    const a=element("article","",target);
    const b=element("button",e.head+" · "+e.id,a);b.type="button";b.onclick=()=>open(e.id);
-   element("p",e.l.pos.join(", ")+" · "+(occurrences.get(e.id)?.length||0)+" candidate token occurrences",a);
+   element("p",e.l.pos.join(", ")+" · "+index[e.id].count+" candidate token occurrences",a);
    if(e.score!==undefined)element("small","Text similarity: "+e.score.toFixed(3),a);
    element("p",e.gloss.trim().slice(0,200),a);
   }
@@ -48,14 +50,16 @@ const WulfilaDictionary=(()=>{
     element("h4","Related dictionary text (TF-IDF)",panel);
     for(const hit of related){const e=entries.find(x=>x.id===hit.id);const b=element("button",e.head+" · "+hit.score.toFixed(3),panel);b.type="button";b.onclick=()=>open(hit.id);}
    }
-   const ids=occurrences.get(id)||[];
-   element("h4",ids.length+" candidate token occurrences",panel);
+   element("h4",index[id].count+" candidate token occurrences",panel);
+   const records=await loadOccurrences(id);
+   if(generation!==entryGeneration)return;
+   const ids=records.map(r=>r.id),byId=new Map(records.map(r=>[r.id,r]));
    const details=element("details","",panel);element("summary","Source token IDs",details);
    element("p",ids.join(", "),details);
 
    const [a]=await Promise.all([alignmentData(),ensureFullCorpus()]);
    if(generation!==entryGeneration)return;
-   const m={links:Object.fromEntries(Object.entries(a.wulfila||{}).filter(([slot,l])=>{const t=data.analyses[l.word];return t&&t.segment===l.segment&&t.witness===l.witness;}))};
+   const m={links:Object.fromEntries(Object.entries(a.wulfila||{}).filter(([slot,l])=>{const t=byId.get(l.word);return t&&t.segment===l.segment&&t.witness===l.witness;}))};
    if(m){
     const wanted=new Set(ids),slots=new Set(Object.entries(m.links).filter(([k,v])=>wanted.has(v.word)).map(([k])=>Number(k)));
     const hits=corpus.flatMap(s=>s.tokens.filter(t=>slots.has(t.id)).map(t=>({t,s})));
@@ -67,7 +71,7 @@ const WulfilaDictionary=(()=>{
     const more=element("button","More occurrences",panel);more.type="button";
     function batch(){
      for(const key of ids.slice(cursor,cursor+20)){
-      const row=element("article","",list),source=data.analyses[key],linked=byWord.get(key)||[];
+      const row=element("article","",list),source=byId.get(key),linked=byWord.get(key)||[];
       const first=linked[0];
       if(first){
        const {t,s}=first,[book,ch,v]=ref(t);
@@ -76,8 +80,7 @@ const WulfilaDictionary=(()=>{
        const i=s.tokens.indexOf(t),selected=new Set(linked.map(x=>x.t.id));
        for(const token of s.tokens.slice(Math.max(0,i-5),i+6)){element(selected.has(token.id)?"mark":"span",script(token),line);line.append(document.createTextNode(" "));}
       }else{element("strong",source.form,row);element("p",[source.book,source.segment,source.witness].filter(Boolean).join(" · ")+" — no UD correspondence",row);}
-      const candidates=new Set(source.groups.flatMap(g=>g.options.map(l=>l.lexeme)).filter(Boolean));
-      element("small",source.witness+" · "+(candidates.size>1?"ambiguous lemma candidates":"source lemma candidate"),row);
+      element("small",source.witness+" · "+(source.ambiguous?"ambiguous lemma candidates":"source lemma candidate"),row);
      }
      cursor+=20;more.hidden=cursor>=ids.length;
     }
@@ -91,7 +94,7 @@ const WulfilaDictionary=(()=>{
    const q=normalize($("dict-query").value.trim()),where=$("dict-field").value,pos=$("dict-pos").value,letter=$("dict-letter").value;
    const method=$("dict-method").value,raw=$("dict-query").value.trim();
    const base=entries.filter(e=>(!pos||e.l.pos.includes(pos))&&(!letter||normalize(e.head).startsWith(letter)));
-   const field=e=>where==="gloss"?[e.gloss]:where==="id"?[e.id]:where==="word"?[...(forms.get(e.id)||[])]:[e.head];
+   const field=e=>where==="gloss"?[e.gloss]:where==="id"?[e.id]:where==="word"?index[e.id].forms:[e.head];
    if(method==="ranked"&&raw){
     const lookup=new Map(base.map(e=>[e.id,e]));
     matches=ranking.search(raw).filter(x=>lookup.has(x.id)).map(x=>({...lookup.get(x.id),score:x.score}));
