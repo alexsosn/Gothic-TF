@@ -109,6 +109,16 @@ def build(directory, output):
         ef["oslots"][n] = slots
         for k,v in attrs.items():
             nf[k][n] = v
+    typed_ids = defaultdict(list)
+    for i,(typ,slots,attrs,parent) in enumerate(records):
+        if "attr_id" in attrs:
+            typed_ids[typ,attrs["attr_id"]].append(node_ids[i])
+    def resolve(n, feature, typ, key):
+        targets = typed_ids.get((typ,key),[])
+        if len(targets)==1:
+            ef[feature][n] = {targets[0]}
+        else:
+            nf["unresolved_"+feature][n] = key
     for i,(typ,slots,attrs,parent) in enumerate(records):
         n = node_ids[i]
         if parent is not None:
@@ -125,6 +135,14 @@ def build(directory, output):
                 else:
                     # Preserve original attribute and report unresolved references.
                     nf["unresolved_witness"][n] = attrs["attr_wit"]
+        if typ == "tokens_tag" and "attr_ref" in attrs:
+            resolve(n,"tag_reference","grammar_tag",attrs["attr_ref"])
+        if typ == "lemmas_pos":
+            resolve(n,"pos_reference","grammar_pos",attrs.get("xml_text","").strip())
+        if typ == "lemmas_inflection" and "attr_class" in attrs:
+            resolve(n,"inflection_reference","grammar_class",attrs["attr_class"])
+        if typ == "lex" and "attr_parent" in attrs:
+            resolve(n,"lex_parent","lex",attrs["attr_parent"])
         if typ == "tokens_lemma" and "attr_ref" in attrs:
             targets = by_id.get(("lemmas",attrs["attr_ref"]),[])
             if len(targets)==1:
@@ -165,6 +183,13 @@ def build(directory, output):
             assert {n:set(v) for n,v in api.Es(f).items()} == values, f
     print("Validated Wulfila native graph:",nslots+len(records),"nodes;",nslots,"slots")
     print("Unresolved lemma references:",len(nf["unresolved_lemma_ref"]))
+    for feature in ("tag_reference","pos_reference","inflection_reference","lex_parent"):
+        print("Semantic links",feature,len(ef.get(feature,{})),
+              "unresolved",len(nf.get("unresolved_"+feature,{})))
+    assert len(ef.get("tag_reference",{}))+len(nf.get("unresolved_tag_reference",{})) == 101896
+    assert len(ef.get("pos_reference",{}))+len(nf.get("unresolved_pos_reference",{})) == 3655
+    assert len(ef.get("inflection_reference",{}))+len(nf.get("unresolved_inflection_reference",{})) == 3655
+    assert len(ef.get("tag_reference",{})) > 100000
 
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
