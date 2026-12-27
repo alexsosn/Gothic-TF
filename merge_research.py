@@ -2,6 +2,7 @@
 import argparse
 import xml.etree.ElementTree as ET
 from align_proiel import correspondence
+from wulfila_profile import normalize as normalize_wulfila
 from collections import defaultdict
 from pathlib import Path
 from tf.fabric import Fabric
@@ -113,7 +114,8 @@ def merge(wulfila, parallel, output, ud=None, proiel=None):
                 value = nf.get("ud_"+alias,{}).get(n)
                 if value is not None:
                     nf[alias][n] = value
-    for alias in ("gn","nu","ps","vt","sp","languageISO"):
+    normalize_wulfila(w,nf,maps["wulfila"])
+    for alias in ("gn","nu","ps","vt","sp","languageISO","case","mood","voice","strength","degree"):
         if alias in nf:
             md[alias] = {"valueType":"str","description":"Conservative BHSA-inspired source-local alias; original annotations remain authoritative"}
             print("Common morphology",alias,len(nf[alias]))
