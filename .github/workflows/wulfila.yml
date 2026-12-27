@@ -19,4 +19,4 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python inspect_wulfila.py
-      - run: python convert_wulfila.py
+      - run: python convert_wulfila.py --proiel sources/proiel/gothic-nt.xml
