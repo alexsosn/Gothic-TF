@@ -76,6 +76,35 @@ def merge(wulfila, parallel, output, ud=None, proiel=None):
         assert len(ef["proiel_ud_bridge"]) == 55333
         md["proiel_ud_bridge"] = {"valueType":"int","edgeValues":True}
         print("UD bridge:",len(ef["proiel_ud_bridge"]),"PROIEL tokens, 55336 UD words")
+    # Conservative common morphology: only unambiguous source categories.
+    # Do not project one edition's morphology onto another via alignment.
+    aliases = {
+        "gender": ("gn", {"masculine":"m","feminine":"f","neuter":"n"}),
+        "number": ("nu", {"singular":"sg","plural":"pl","dual":"du"}),
+        "person": ("ps", {"first":"p1","second":"p2","third":"p3",
+                           "first person":"p1","second person":"p2","third person":"p3"}),
+        "tense": ("vt", {"present":"pres","past":"past"}),
+    }
+    for prefix,kind,language in (("got","gothic_token","got"),("grc","tischendorf_token","grc")):
+        for old in p.F.otype.s(kind):
+            n = maps["parallel"][old]
+            nf["languageISO"][n] = language
+            for category,(alias,values) in aliases.items():
+                source = "parallel_"+prefix+"_morph_"+category
+                value = nf.get(source,{}).get(n)
+                if value in values:
+                    nf[alias][n] = values[value]
+    if ud is not None:
+        for old in sources["ud"].F.otype.s("word"):
+            n = maps["ud"][old]
+            for alias in ("gn","nu","ps","vt","sp","languageISO"):
+                value = nf.get("ud_"+alias,{}).get(n)
+                if value is not None:
+                    nf[alias][n] = value
+    for alias in ("gn","nu","ps","vt","sp","languageISO"):
+        if alias in nf:
+            md[alias] = {"valueType":"str","description":"Conservative BHSA-inspired source-local alias; original annotations remain authoritative"}
+            print("Common morphology",alias,len(nf[alias]))
     for f in ("otype","display","source_graph","source_slot"):
         md[f] = {"valueType":"str"}
     md["source_node"] = {"valueType":"int"}
