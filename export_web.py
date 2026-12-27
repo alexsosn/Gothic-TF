@@ -26,7 +26,29 @@ def main():
         assert sum(not t["heads"] for t in tokens) == 1
         data.append({"id": F.sent_id.v(s), "tokens": tokens})
     assert sum(len(s["tokens"]) for s in data) == 55336
-    (out / "corpus.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    def write(path, value):
+        path.write_text(json.dumps(value,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    write(out/"corpus.json",data)
+    from collections import defaultdict
+    books=defaultdict(list)
+    chapters=defaultdict(set)
+    for sentence in data:
+        refs=[t["ref"].split("_",1) for t in sentence["tokens"]]
+        for book in dict.fromkeys(b for b,_ in refs):
+            books[book].append(sentence)
+        for book,ref in refs:
+            chapters[book].add(ref.split(".",1)[0])
+    directory=out/"corpus-books"
+    directory.mkdir(exist_ok=True)
+    manifest={}
+    for book,sentences in books.items():
+        path=directory/(book+".json")
+        write(path,sentences)
+        manifest[book]={"chapters":sorted(chapters[book],key=lambda x:(not x.isdigit(),int(x) if x.isdigit() else x)),
+                        "sentences":len(sentences),"bytes":path.stat().st_size}
+    assert {s["id"] for rows in books.values() for s in rows}=={s["id"] for s in data}
+    write(out/"corpus-books.json",manifest)
+    print("Book shards:",len(books),"full bytes:",(out/"corpus.json").stat().st_size,"smallest:",min(x["bytes"] for x in manifest.values()))
 
 if __name__ == "__main__":
     main()
