@@ -67,6 +67,12 @@ def export(source, output):
     coverage["ud_tokens"]["with_relations"]=sum(reachable(norm(t["lemma"])) or reachable(norm(t["word"])) for t in tokens)
     coverage["wulfila"]["with_relations"]=sum(reachable(norm(h)) for h in heads)
     coverage["ud_lemmas"]["with_relations"]=sum(reachable(norm(h)) for h in ud_keys)
+    from collections import Counter
+    missing=Counter((t["lemma"],t.get("upos","")) for t in tokens if not (reachable(norm(t["lemma"])) or reachable(norm(t["word"]))))
+    missing_rows=[dict(lemma=lemma,pos=pos,count=count) for (lemma,pos),count in sorted(missing.items(),key=lambda x:(-x[1],x[0]))]
+    assert sum(r["count"] for r in missing_rows)==len(tokens)-coverage["ud_tokens"]["with_relations"]
+    output.with_name("wiktionary-missing.json").write_text(json.dumps(missing_rows,ensure_ascii=False,indent=2),encoding="utf-8")
+    print("Most frequent uncovered lemma/POS:",json.dumps(missing_rows[:20],ensure_ascii=False))
     print("English spelling coverage:",json.dumps(coverage))
     output.with_name("wiktionary-coverage.json").write_text(json.dumps(coverage,indent=2),encoding="utf-8")
     print("Wiktionary lexical headwords:",len(entries),"entries:",sum(map(len,entries.values())),"bytes:",output.stat().st_size)
