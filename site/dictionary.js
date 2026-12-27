@@ -27,10 +27,10 @@ const WulfilaDictionary=(()=>{
   const target=$("dict-results");
   for(const e of matches.slice(offset,offset+30)){
    const a=element("article","",target);
-   const b=element("button",e.head+" · "+e.id,a);b.type="button";b.onclick=()=>open(e.id);
+   const b=element("button",bothScripts(e.head)+" · "+e.id,a);b.type="button";b.onclick=()=>open(e.id);
    element("p",e.l.pos.join(", ")+" · "+index[e.id].count+" candidate token occurrences",a);
    if(e.score!==undefined)element("small","Text similarity: "+e.score.toFixed(3),a);
-   element("p",e.gloss.trim().slice(0,200),a);
+   element("p",e.gloss.trim()?"Streitberg (German): "+e.gloss.trim().slice(0,200):"No linked Streitberg definition",a);
   }
   offset+=30;$("dict-more").hidden=offset>=matches.length;
  }
@@ -41,14 +41,15 @@ const WulfilaDictionary=(()=>{
    const e=entries.find(x=>x.id===id);if(!e)return;
    if(generation!==entryGeneration)return;
    const panel=$("dict-entry");panel.replaceChildren();
-   element("h3",e.head+" · "+e.id,panel);
+   element("h3",bothScripts(e.head)+" · "+e.id,panel);
    element("p",e.l.pos.join(", "),panel);
    const metadata=element("details","",panel);element("summary","Source lexical metadata",metadata);element("p",text(e.l.record),metadata);
+   element("h4","Streitberg — German dictionary",panel);
    for(const d of e.l.dictionary)element("p",text(d),panel);
    const related=ranking.related(id).slice(0,8);
    if(related.length){
     element("h4","Related dictionary text (TF-IDF)",panel);
-    for(const hit of related){const e=entries.find(x=>x.id===hit.id);const b=element("button",e.head+" · "+hit.score.toFixed(3),panel);b.type="button";b.onclick=()=>open(hit.id);}
+    for(const hit of related){const e=entries.find(x=>x.id===hit.id);const b=element("button",bothScripts(e.head)+" · "+hit.score.toFixed(3),panel);b.type="button";b.onclick=()=>open(hit.id);}
    }
    element("h4",index[id].count+" candidate token occurrences",panel);
    const records=await loadOccurrences(id);
@@ -79,7 +80,7 @@ const WulfilaDictionary=(()=>{
        const line=element("p","",row);line.className="concordance-context";
        const i=s.tokens.indexOf(t),selected=new Set(linked.map(x=>x.t.id));
        for(const token of s.tokens.slice(Math.max(0,i-5),i+6)){element(selected.has(token.id)?"mark":"span",script(token),line);line.append(document.createTextNode(" "));}
-      }else{element("strong",source.form,row);element("p",[source.book,source.segment,source.witness].filter(Boolean).join(" · ")+" — no UD correspondence",row);}
+      }else{element("strong",bothScripts(source.form),row);element("p",[source.book,source.segment,source.witness].filter(Boolean).join(" · ")+" — no UD correspondence",row);}
       element("small",source.witness+" · "+(source.ambiguous?"ambiguous lemma candidates":"source lemma candidate"),row);
      }
      cursor+=20;more.hidden=cursor>=ids.length;
@@ -94,7 +95,7 @@ const WulfilaDictionary=(()=>{
    const q=normalize($("dict-query").value.trim()),where=$("dict-field").value,pos=$("dict-pos").value,letter=$("dict-letter").value;
    const method=$("dict-method").value,raw=$("dict-query").value.trim();
    const base=entries.filter(e=>(!pos||e.l.pos.includes(pos))&&(!letter||normalize(e.head).startsWith(letter)));
-   const field=e=>where==="gloss"?[e.gloss]:where==="id"?[e.id]:where==="word"?index[e.id].forms:[e.head];
+   const field=e=>where==="gloss"?[e.gloss]:where==="id"?[e.id]:where==="word"?index[e.id].forms.flatMap(f=>[f,gothicForm(f)]):[e.head,gothicForm(e.head)];
    if(method==="ranked"&&raw){
     const lookup=new Map(base.map(e=>[e.id,e]));
     matches=ranking.search(raw).filter(x=>lookup.has(x.id)).map(x=>({...lookup.get(x.id),score:x.score}));
