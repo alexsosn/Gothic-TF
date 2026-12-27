@@ -13,7 +13,7 @@ def build(source, target, output, lemma_recovery=False):
     gothic, greek = sources(source)
     mapping = align(gothic, greek, target, lemma_recovery=lemma_recovery)
     links = source_links(gothic, greek)
-    api = Fabric(locations=str(target)).load("book chapter verse morph_word_form morph_lemma morph_pos morph_tense morph_mood")
+    api = Fabric(locations=str(target)).load("book chapter verse morph_word_form morph_lemma morph_pos morph_tense morph_mood morph_person morph_voice morph_case morph_number morph_gender morph_degree morph_source_pos morph_source_parsing morph_morphology")
     if not api:
         raise RuntimeError("Cannot load SBLGNT")
     nf, ef = defaultdict(dict), defaultdict(dict)
@@ -71,7 +71,7 @@ def build(source, target, output, lemma_recovery=False):
             if source_slots:
                 groups[prefix+"_source",source.get("id")] = source_slots
     for w in api.F.otype.s("morph_word"):
-        attrs = {f:api.Fs(f).v(w) for f in ("morph_word_form","morph_lemma","morph_pos","morph_tense","morph_mood")}
+        attrs = {f:api.Fs(f).v(w) for f in ("morph_word_form","morph_lemma","morph_pos","morph_tense","morph_mood","morph_person","morph_voice","morph_case","morph_number","morph_gender","morph_degree","morph_source_pos","morph_source_parsing","morph_morphology")}
         attrs["sblgnt_node"] = w
         add("sblgnt_word",w,attrs,api.T.sectionFromNode(w))
     nodes = {}
