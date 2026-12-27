@@ -10,6 +10,34 @@ function alignmentData(){
  if(!alignmentPromise)alignmentPromise=fetch("proiel-alignment.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).catch(e=>{alignmentPromise=null;throw e;});
  return alignmentPromise;
 }
+let morphPromise=null;
+function morphData(){
+ if(!morphPromise)morphPromise=fetch("https://alexsosn.github.io/sblgnt/data/morphgnt.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(rows=>new Map(rows.map(v=>[ [v.book,v.chapter,v.verse].join(":"),v.words]))).catch(e=>{morphPromise=null;throw e;});
+ return morphPromise;
+}
+async function showEdition(panel,link,context,t){
+ const section=element("section","",panel);
+ element("h3","MorphGNT SBLGNT candidates",section);
+ try{
+ const words=(await morphData()).get(link.ref.join(":"));
+ if(selectedToken!==t.id)return;
+ if(!words){element("p","No corresponding MorphGNT verse.",section);return;}
+ const index=context.findIndex(x=>x.id===link.greek_id);
+ const pairs=EditionAlignment.align(context,words).filter(x=>x.i===index);
+ const status=new Map(pairs.map(x=>[x.j,x.status]));
+ const line=element("p","",section);line.lang="grc";
+ words.forEach((w,j)=>{
+ const s=status.get(j);
+ const n=element(s?"mark":"span",w.text??w.word,line);
+ if(s){n.className="alignment-"+s;n.title=s.replaceAll("_"," ")+" · "+(w.lemma||"");}
+ line.append(document.createTextNode(" "));
+ });
+ const labels={mandatory_lcs:"Mandatory exact-form LCS",ambiguous_lcs:"Ambiguous exact-form LCS",unique_lemma_gap:"Unique lemma in gap"};
+ for(const p of pairs)element("p",words[p.j].word+" — "+labels[p.status],section);
+ if(!pairs.length)element("p","No conservative candidate in this edition.",section);
+ element("small","Computed locally within this verse. Algorithmic candidates, not verified philological equivalence.",section);
+ }catch(e){if(selectedToken===t.id)element("p","MorphGNT unavailable: "+e.message,section);}
+}
 function showAlignment(t){
  selectedToken=t.id;
  const panel=$("alignment-detail");
@@ -35,6 +63,7 @@ function showAlignment(t){
  const [book,ch,v]=link.ref;
  const a=element("a","Open corresponding SBLGNT verse",panel);
  a.href="https://alexsosn.github.io/sblgnt/?"+new URLSearchParams({book,chapter:ch,verse:v})+"#v-"+v;
+ showEdition(panel,link,context,t);
  }).catch(e=>{if(selectedToken===t.id)panel.textContent="Alignment unavailable: "+e.message;});
 }
 
