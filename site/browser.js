@@ -202,49 +202,49 @@ let manuscriptPromise=null;
 let lexicalPromise=null;
 function showWulfilaLexical(t,id){
  const panel=$("wulfila-lexical");panel.replaceChildren();
- if(!lexicalPromise)lexicalPromise=WulfilaSource.load().catch(()=>{lexicalPromise=null;return null;});
- lexicalPromise.then(data=>{
+ Promise.all([WulfilaSource.lexical(),WulfilaSource.evidence(ref(t)[0]),alignmentData(ref(t)[0])]).catch(()=>null).then(data=>{
  if(selectedToken!==t.id)return;
- if(!data){panel.textContent="Local lexical data unavailable.";return;}
- const record=data.analyses[id];
- if(!record){panel.textContent="No analysis record.";return;}
+ if(!data){panel.textContent="Lexical data unavailable.";return;}
+ const [lexical,evidence,alignment]=data;
+ const link=alignment.wulfila?.[String(t.id)],record=evidence[id]?.analysis;
+ if(!record||!link||link.word!==id||record.segment!==link.segment||record.witness!==link.witness)return;
  function sourceText(n){return (n.text||"")+n.children.map(c=>sourceText(c)+(c.tail||"")).join("");}
  for(const [i,g] of record.groups.entries()){
   const group=element("section","",panel);
   element("h3","Analysis "+(i+1)+" · verified: "+(g.verified??"unspecified"),group);
   for(const l of g.options){
-   const lex=data.lexemes[l.lexeme];
+   const lex=lexical.lexemes[l.ref];
    const block=element("details","",group);
-   element("summary",(l.ref||"Unresolved lemma")+" · "+l.tags.flatMap(t=>t.labels.length?t.labels:[t.ref]).join(", "),block);
+   element("summary",(l.ref||"Unresolved lemma")+" · "+l.tags.flatMap(t=>{const labels=lexical.names.get("tag:"+t)||[];return labels.length?labels:[t];}).join(", "),block);
    if(l.subtoken!==null)element("p","Subtoken: "+l.subtoken,block);
    if(!lex){element("p","Unresolved source reference",block);continue;}
    element("p",lex.pos.join(", "),block);
    element("p",sourceText(lex.record),block);
    for(const d of lex.dictionary)element("p",sourceText(d),block);
   }
-  if(!g.options.length)element("p","No lemma candidate in this analysis.",group);
+ 
  }
- if(!record.groups.length)panel.textContent="No source analysis.";
+
  for(const s of record.subtokens)element("p","Subtokens: "+sourceText(s),panel);
  });
 }
 function showManuscript(t){
  $("wulfila-lexical").replaceChildren();
  const panel=$("manuscript-detail");panel.replaceChildren();
- Promise.all([alignmentData(ref(t)[0]),WulfilaSource.load(),WulfilaSource.edition()]).catch(()=>null).then(data=>{
+ Promise.all([alignmentData(ref(t)[0]),WulfilaSource.evidence(ref(t)[0])]).catch(()=>null).then(data=>{
  if(selectedToken!==t.id)return;
  if(!data){element("p","Wulfila source evidence unavailable.",panel);return;}
- const [a,w,edition]=data;
- const l=a.wulfila?.[String(t.id)],token=l&&w.analyses[l.word];
- const item=token&&token.segment===l.segment&&token.witness===l.witness?{...l,form:token.form,match:token.form===l.form?"exact form":"different source form",...(edition.lookup(l.word)||{pages:[],apparatus:[]})}:null;
- if(!item){element("p","No exact source identifier bridge to Wulfila.",panel);return;}
+ const [a,evidence]=data;
+ const l=a.wulfila?.[String(t.id)],record=l&&evidence[l.word],token=record?.analysis;
+ const item=token&&token.segment===l.segment&&token.witness===l.witness?{...l,form:token.form,match:token.form===l.form?"exact form":"different source form",pages:record.pages,apparatus:record.apparatus}:null;
+ if(!item)return;
  element("p",item.word+" · "+item.form+" · "+item.match,panel);
  if($("wulfila-lexical").closest("details").open)showWulfilaLexical(t,item.word);
  for(const p of item.pages){
  const row=element("p",p.witness+" · "+p.label+" (derived page membership)",panel);
  for(const url of p.facsimiles){const a=element("a"," View facsimile",row);a.href=url;a.target="_blank";a.rel="noopener noreferrer";}
  }
- if(!item.pages.length)element("p","No resolved manuscript page for this token.",panel);
+
  for(const app of item.apparatus){
  element("h3","Apparatus "+(app.id||""),panel);
  for(const r of app.readings){const p=element("p",r.witnesses.join(", ")+" · "+(r.words.map(w=>w.form||w.id).join(" ")||"[no word tokens]"),panel);p.title=r.words.map(w=>w.id).join(", ");}
