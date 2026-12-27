@@ -5,7 +5,31 @@ const lexemes = new Map();
 const pageSize = 50;
 let mode = 'reader';
 const greekBooks={MATT:"Matthew",MARK:"Mark",LUKE:"Luke",JOHN:"John",ROM:"Romans","1COR":"1_Corinthians","2COR":"2_Corinthians",GAL:"Galatians",EPH:"Ephesians",PHIL:"Philippians",COL:"Colossians","1THESS":"1_Thessalonians","2THESS":"2_Thessalonians","1TIM":"1_Timothy","2TIM":"2_Timothy",TIT:"Titus",PHLM:"Philemon"};
-let greekPromise=null;
+let greekPromise=null,alignmentPromise=null,selectedToken=null;
+function alignmentData(){
+ if(!alignmentPromise)alignmentPromise=fetch("proiel-alignment.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).catch(e=>{alignmentPromise=null;throw e;});
+ return alignmentPromise;
+}
+function showAlignment(t){
+ selectedToken=t.id;
+ const panel=$("alignment-detail");
+ panel.replaceChildren();
+ element("p","Loading PROIEL word correspondence…",panel);
+ alignmentData().then(data=>{
+ if(selectedToken!==t.id)return;
+ panel.replaceChildren();
+ const link=data.links[String(t.id)];
+ if(!link){element("p","No original PROIEL word alignment for this token.",panel);return;}
+ const word=element("strong",link.form,panel);word.lang="grc";
+ element("p","Lemma: "+(link.lemma||"—"),panel);
+ element("p","Tischendorf 1869 · original PROIEL link "+link.gothic_id+" → "+link.greek_id,panel);
+ if(link.split)element("p","Multiple UD slots share this original token.",panel);
+ const [book,ch,v]=link.ref;
+ const a=element("a","Open corresponding SBLGNT verse",panel);
+ a.href="https://alexsosn.github.io/sblgnt/?"+new URLSearchParams({book,chapter:ch,verse:v})+"#v-"+v;
+ }).catch(e=>{if(selectedToken===t.id)panel.textContent="Alignment unavailable: "+e.message;});
+}
+
 function greekData(){
  if(!greekPromise)greekPromise=fetch("https://alexsosn.github.io/sblgnt/data/verses.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(rows=>new Map(rows.map(v=>[v.book+":"+v.chapter+":"+v.verse,v.text]))).catch(e=>{greekPromise=null;throw e;});
  return greekPromise;
@@ -101,6 +125,7 @@ function inspect(t,s) {
   $("lexemeLink").onclick=()=>showLexeme(t);
   $("lexemeLink").textContent="Lexeme: "+(t.lemma||"")+" · "+(t.upos||"")+" ("+(t.freq_lex||0)+" occurrences)";
   tree(s,t);
+  showAlignment(t);
 }
 function predicate(t) {
   const [book,chapter,verse]=ref(t);
