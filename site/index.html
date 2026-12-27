@@ -10,15 +10,22 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem}nav button[aria-pressed=true]{backgrou
 fieldset{border:1px solid #8797aa;margin:.8rem 0;padding:.6rem;min-width:0}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border:1px solid #8797aa;padding:.4rem;text-align:right}caption{text-align:left;font-weight:bold;margin:.5rem 0}
 .verse-pair{border:1px solid #8797aa;border-radius:10px;padding:1rem;margin:0 0 1rem}.verse-pair h3{margin:0 0 .7rem;font-size:1rem}.verse-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.verse-columns h4{font-size:.8rem;margin:0 0 .4rem;color:inherit}.verse-text{font-size:1.15rem;line-height:1.85;overflow-wrap:anywhere}.verse-text .token{border-radius:4px;line-height:1.5;padding:.2rem .3rem}.parallel-selected{outline:2px solid #2464a1;background:#dcecff!important;color:#16385a!important}.parallel-linked{background:#ffdf75!important;color:#222!important;text-decoration:underline}.pair-notice{font-size:.85rem;margin:.5rem 0 0}.workspace main{min-width:0}aside{max-height:calc(100vh - 2rem);overflow:auto}@media(max-width:850px){.workspace{display:block}aside{position:static;max-height:none}.verse-columns{grid-template-columns:1fr}.verse-columns section+section{border-top:1px solid #8797aa;padding-top:.7rem}}
  .inspector-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.inspector-header h2{font-size:1.15rem;margin:.5rem 0}#inspector-close{display:none}#inspector details{border-top:1px solid #8797aa;padding:.65rem 0}#inspector summary{cursor:pointer;font-weight:600}#word-overview{padding:.75rem 0}#word-overview p{margin:.35rem 0}#word-overview strong{font-size:1.4rem}#word-overview small{display:block}@media(max-width:850px){#inspector{display:none;position:fixed;inset:auto 0 0;z-index:20;box-sizing:border-box;width:100%;max-height:55dvh;overflow:auto;background:#faf9f6;box-shadow:0 -4px 24px #0003;border-top:2px solid #8797aa;padding:1rem}#inspector.is-open{display:block}#inspector-close{display:inline-block}body:has(#inspector.is-open){padding-bottom:55dvh}}@media(max-width:850px) and (prefers-color-scheme:dark){#inspector{background:#17191d}}
+#workspaces{border-bottom:1px solid #8797aa;padding-bottom:.6rem;margin-bottom:.6rem}#workspaces button{font-weight:600}#modes button{font-size:.9rem}#modes{min-height:2rem}#mode-help{font-size:.9rem}#filters{display:flex;flex-wrap:wrap;align-items:end;gap:.3rem}#filters label{display:flex;flex-direction:column;font-size:.85rem;gap:.2rem}#filters label:has(input[type=checkbox]){flex-direction:row;align-items:center}
 </style>
 <h1>Gothic-TF</h1>
-<nav aria-label="Research workspace" id="modes">
-<button type="button" data-mode="reader" aria-pressed="true">Reader</button>
-<button type="button" data-mode="lexicon" aria-pressed="false">Lexicon</button>
-<button type="button" data-mode="lab" aria-pressed="false">Corpus Lab</button>
-<button type="button" data-mode="parallel" aria-pressed="false">Parallel Texts</button>
-<button type="button" data-mode="dictionary" aria-pressed="false">Wulfila Dictionary</button>
-<button type="button" data-mode="reverse" aria-pressed="false">Greek → Gothic</button>
+<nav aria-label="Research workspace" id="workspaces">
+<button type="button" data-workspace="read" aria-pressed="true">Read</button>
+<button type="button" data-workspace="search" aria-pressed="false">Search</button>
+<button type="button" data-workspace="dictionary" aria-pressed="false">Dictionary</button>
+<button type="button" data-workspace="research" aria-pressed="false">Research</button>
+</nav>
+<nav aria-label="View options" id="modes">
+<button type="button" data-mode="reader" data-group="read" aria-pressed="true">Gothic text</button>
+<button type="button" data-mode="parallel" data-group="read" aria-pressed="false">Gothic + Greek</button>
+<button type="button" data-mode="lexicon" data-group="search" aria-pressed="false" hidden>Word search</button>
+<button type="button" data-mode="lab" data-group="search" aria-pressed="false" hidden>Grammar search</button>
+<button type="button" data-mode="dictionary" data-group="dictionary" aria-pressed="false" hidden>Wulfila / Streitberg (local)</button>
+<button type="button" data-mode="reverse" data-group="research" aria-pressed="false" hidden>Greek → Gothic</button>
 </nav>
 <p id="mode-help">Select a passage and inspect its words.</p>
 <p>UD Gothic-PROIEL · <a href="https://github.com/alexsosn/Gothic-TF">Source and citation</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Data license</a></p>
