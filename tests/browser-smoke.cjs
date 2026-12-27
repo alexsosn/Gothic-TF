@@ -38,6 +38,27 @@ const fs=require("node:fs/promises");
  assert.ok(await page.locator("#results .token").count());
  await page.locator("#results .token").first().click();
  assert.ok(await page.locator("#tree .treeword").count());
+ await page.locator('[data-mode="parallel"]').click();
+ await page.waitForFunction(()=>document.querySelector(".verse-pair .greek-token"));
+ const cards=page.locator(".verse-pair");
+ const headings=await cards.locator("h3").allTextContents();
+ assert.equal(new Set(headings).size,headings.length,"one card per verse");
+ let found=false;
+ for(const card of await cards.all()){
+  for(const token of await card.locator(".gothic-token").all()){
+   await token.click();
+   if(await card.locator(".greek-token.parallel-linked").count()){
+    assert.equal(await card.locator(".gothic-token.parallel-selected").count(),1);
+    await card.locator(".greek-token.parallel-linked").first().click();
+    assert.ok(await card.locator(".gothic-token.parallel-linked").count());
+    assert.equal(await card.locator(".greek-token.parallel-selected").count(),1);
+    assert.ok((await page.locator("#detail").innerText()).includes("pos:"));
+    found=true;break;
+   }
+  }
+  if(found)break;
+ }
+ assert.ok(found,"expected at least one bidirectional word alignment in Mark 1");
  assert.deepEqual(errors,[]);
  console.log("Chromium end-to-end passed:",status,"TSV rows",lines.length);
  }finally{await browser.close();}
