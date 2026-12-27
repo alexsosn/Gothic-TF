@@ -1,0 +1,28 @@
+name: Historical English glossary audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - export_english_glossary.py
+      - .github/workflows/historical-glossary.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and parse actual historical source
+        run: |
+          curl --fail --location --retry 4 https://www.gutenberg.org/files/50336/50336-h/50336-h.htm -o /tmp/braune.html
+          sha256sum /tmp/braune.html
+          python export_english_glossary.py /tmp/braune.html --output /tmp/english-glossary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-glossary-audit
+          path: /tmp/english-glossary.json
+          if-no-files-found: error
