@@ -37,7 +37,7 @@ jobs:
       - name: Fetch independently attributed Wulfila source snapshot
         run: |
           mkdir -p site/wulfila-source
-          for name in lemmas grammar tokens; do
+          for name in lemmas grammar tokens edition; do
             curl --fail --location --retry 4 "https://www.wulfila.be/gothic/text/data/$name.xml" -o "site/wulfila-source/$name.xml"
           done
           curl --fail --location --retry 4 https://www.wulfila.be/lib/streitberg/1910/text/dictionary.xml -o site/wulfila-source/dictionary.xml
@@ -47,8 +47,24 @@ jobs:
           b244730d4352f3b66416e73095952514c60f3068e5fde8ad48adeaafedc83f0c  grammar.xml
           cf98ab057e5a4141ee9ca7701da518871f125b6299394db5feaad469263b6e85  tokens.xml
           6cf4b241c4d8fe4ef38eefa0256899e1d085e3fc915288825de27be5ff592986  dictionary.xml
+          ef5da62f5327d7acc88ccb78f3e8cca25fa242f18c9b5b9aa18791d032e68d86  edition.xml
           EOF
           printf '%s\n' 'Project Wulfila, University of Antwerp. Source: https://www.wulfila.be/ . Historical text and dictionary public domain; project annotations for non-commercial use with attribution: https://www.wulfila.be/project/copyright/ . Unmodified XML files.' > RIGHTS.txt
+      - name: Resolve external manuscript facsimile links
+        run: |
+          python - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from facsimile import links,page_key
+          index=links(Path("sources/wulfila"))
+          pages={}
+          for n in ET.parse("site/wulfila-source/edition.xml").getroot().iter():
+              if n.tag.rsplit("}",1)[-1]=="pb" and n.get("ed")=="CA":
+                  urls=sorted(index.get(page_key(n.get("n","")),()))
+                  if urls: pages[n.get("n")]=urls
+          assert len(pages)>300
+          Path("site/wulfila-source/facsimile-links.json").write_text(json.dumps(pages),encoding="utf-8")
+          PY
       - run: node --check site/wulfila-source.js
       - run: node --check site/browser.js
       - run: node --check site/parallel-reader.js
