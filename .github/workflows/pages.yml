@@ -92,6 +92,16 @@ jobs:
               rows.append(dict(book=b,chapter=c,verse=n,words=[{f:a.Fs(f).v(w) for f in fields if a.Fs(f).v(w) is not None} for w in a.L.d(v,otype="word")]))
           with open("/tmp/morphgnt-browser.json","w",encoding="utf-8") as out:
               json.dump(rows,out,ensure_ascii=False)
+          from pathlib import Path
+          from collections import defaultdict
+          grouped=defaultdict(list)
+          for row in rows: grouped[row["book"]].append(row)
+          target=Path("site/greek-books")
+          target.mkdir(exist_ok=True)
+          for book,records in grouped.items():
+              (target/(book+".json")).write_text(json.dumps(records,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+          assert sum(len(v["words"]) for records in grouped.values() for v in records)==137554
+          (target/"RIGHTS.txt").write_text("MorphGNT SBLGNT v6.12, James K. Tauber (ed.), https://github.com/morphgnt/sblgnt ; CC BY-SA 3.0 annotations. SBL Greek New Testament, Michael W. Holmes (ed.), copyright 2010 SBL and Logos, CC BY 4.0 text. Derived from alexsosn/sblgnt v1.0.0, partitioned by book without changes to the records. https://alexsosn.github.io/sblgnt/#sources",encoding="utf-8")
           PY
           npm install --no-save --no-package-lock playwright@1.58.2
           npx playwright install --with-deps chromium firefox
