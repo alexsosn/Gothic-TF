@@ -1,0 +1,18 @@
+{
+  "title": "Gothic-TF: Gothic linguistic corpora in Text-Fabric",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Sosnovshchenko, Oleksandr",
+      "orcid": "0009-0004-3846-8829"
+    }
+  ],
+  "description": "Conversion software for Gothic linguistic corpora. Upstream data retain their own licenses and must be cited separately.",
+  "license": "mit",
+  "keywords": [
+    "Gothic",
+    "Text-Fabric",
+    "digital philology",
+    "corpus linguistics"
+  ]
+}
