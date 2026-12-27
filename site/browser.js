@@ -244,5 +244,5 @@ fetch("corpus.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).
   $("book").value=p.get("book")||"";chapters();
   for(const id of ["chapter","verse","query","pos","feature","value"])$(id).value=p.get(id)||"";
   $("gothic").checked=p.get("script")!=="latin";
-  if(mode!=="reverse")search();
+  if(mode!=="reverse")search();else ReverseSearch.restore();
 }).catch(e=>{$("status").textContent="Unable to load corpus: "+e.message;});
