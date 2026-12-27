@@ -2,7 +2,7 @@
 const GothicEnglish=(()=>{
  let pending;
  const posMap={NOUN:["noun"],PROPN:["name","proper-noun"],VERB:["verb"],AUX:["verb"],ADJ:["adj"],ADV:["adv"],PRON:["pron"],DET:["det","pron"],ADP:["prep"],CCONJ:["conj"],SCONJ:["conj"],NUM:["num"],PART:["particle"],INTJ:["intj"]};
- function load(){if(!pending)pending=fetchJSON("wiktionary-gothic.json").then(d=>d.entries).catch(e=>{pending=null;throw e;});return pending;}
+ function load(){if(!pending)pending=fetchJSON("wiktionary-glosses.json").then(d=>d.entries).catch(e=>{pending=null;throw e;});return pending;}
  function candidates(entries,lemma,upos){
   const key=gothicForm(lemma).normalize("NFC").toLowerCase();
   const all=entries[key]||[];
