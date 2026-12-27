@@ -16,3 +16,14 @@ Changes: conversion to Text-Fabric, BHSA-inspired derived aliases, inferred spac
 - Facsimile: external hyperlinks only, no copied images or thumbnails until item-specific rights are checked.
 - The combined research graph remains local. Public Pages v1 uses only the existing UD export and external resource links. Separate licenses and attribution for independently distributable layers; no blanket MIT license for data.
 - No newly generated merged graph, Greek corpus or Wulfila annotation export is uploaded to Pages, releases or Zenodo pending review. This is a conservative publication policy, not a legal determination.
+
+
+## Follow-up rights review: Greek text and facsimiles (2026-12-27)
+
+This supersedes the earlier blanket hold on standalone Greek publication.
+- SBLGNT v1.1 (2022-12-19) is CC BY 4.0, confirmed by https://www.sblgnt.com/license/ and https://github.com/Faithlife/SBLGNT . Credit Michael W. Holmes (editor), Society of Biblical Literature and Logos Bible Software (copyright 2010), identify conversion changes, link source and license. Historical EULA restrictions are not the current license.
+- MorphGNT parsing and lemmatization are CC BY-SA 3.0, as stated at https://github.com/morphgnt/sblgnt . The standalone Greek TF adaptation can be published with appropriate attribution and compatible ShareAlike licensing, retaining CC BY 4.0 attribution for the underlying text. Verify exact pinned source notices before packaging.
+- Do not impose NC on the independent Greek layer. Keep independently licensed exports separate from NC-SA Gothic layers; a single browser may display them together. A genuinely inseparable combined adaptation still needs a compatibility review.
+- The 1927 facsimile, Alvin record 173610, is reported as Public Domain Mark 1.0 by Project Wulfila's 2026 source note: https://wulfila.be/gothic/manuscripts/Codex_Argenteus_table.pdf . Prefer the library's own images and retain bibliographic attribution. This does not independently establish rights in Landau's 1998 digitization.
+- Alvin record 60279 (original manuscript): direct record access blocked during review. At least one image is labeled CC0 on https://commons.wikimedia.org/wiki/File:Codex_Argenteus_page.jpg ; verify record-level rights before bulk redistribution. Alvin metadata are CC0 and its IIIF service supports reuse: https://www.alvin-portal.org/info/en/copyright.html and https://cora.alvin-portal.org/alvin/en/api/iiif .
+- Publication recommendation: independent Greek and Gothic data packages with per-source notices; IIIF or external facsimile delivery after rights verification. No change to Wulfila modern annotation publication hold or monolithic merged-graph hold.
