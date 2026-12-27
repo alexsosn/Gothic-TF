@@ -15,6 +15,8 @@ def main():
     occurrences=defaultdict(list)
     tokens=ET.parse(root/"tokens.xml").getroot()
     seen=set()
+    token_index={}
+    heads={n.attrib["id"]:" ".join("".join(f.itertext()).strip() for f in children(n,"form")) for n in children(ET.parse(root/"lemmas.xml").getroot(),"lemma")}
     for b in children(tokens,"book"):
         for s in children(b,"segment"):
             for n in children(s,"token"):
@@ -23,6 +25,7 @@ def main():
                 seen.add(key)
                 form=next(("".join(f.itertext()) for f in children(n,"form")),"")
                 candidates=sorted({l.get("ref") for a in children(n,"analysis") for l in children(a,"lemma") if l.get("ref") in lexemes})
+                token_index[key]=dict(segment=s.get("id"),witness=s.get("wit"),candidates=candidates)
                 for k in candidates:
                     index[k]["count"]+=1
                     index[k]["forms"].add(form)
@@ -39,6 +42,27 @@ def main():
             assert item["count"]==len(occurrences[k])
             write(directory/(k+".json"),occurrences[k])
     write(root/"dictionary-index.json",index)
+    alignment=json.loads((root.parent/"proiel-alignment.json").read_text(encoding="utf-8"))
+    corpus=json.loads((root.parent/"corpus.json").read_text(encoding="utf-8"))
+    books=defaultdict(dict)
+    rejected=0
+    for sentence in corpus:
+        for t in sentence["tokens"]:
+            slot=str(t["id"])
+            link=alignment.get("wulfila",{}).get(slot)
+            if not link:continue
+            record=token_index.get(link["word"])
+            if not record or record["segment"]!=link["segment"] or record["witness"]!=link["witness"]:
+                rejected+=1
+                continue
+            book=t["ref"].split()[0]
+            books[book][slot]=dict(word=link["word"],segment=record["segment"],witness=record["witness"],lemmas=[dict(id=k,head=heads[k]) for k in record["candidates"]])
+    target=root/"lexical-books"
+    target.mkdir(exist_ok=True)
+    for book,rows in books.items():
+        assert book.isalnum(),book
+        write(target/(book+".json"),rows)
+    print("Validated Wulfila lexical bridge:",sum(map(len,books.values())),"slots;",rejected,"rejected;",len(books),"books")
     print("Dictionary index:",len(index),"lexemes;",sum(i["count"] for i in index.values()),"candidate occurrences;",(root/"dictionary-index.json").stat().st_size,"bytes")
 
 if __name__=="__main__":
