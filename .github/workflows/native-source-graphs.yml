@@ -44,7 +44,7 @@ jobs:
           expected={"token":57211,"sentence":5457,"ud_link":55336} if source=="proiel" else {"word":67404,"lex":3655,"edition_app":3801,"proiel_link":53549}
           for kind,count in expected.items():
               assert len(a.F.otype.s(kind))==count,(kind,count)
-          files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(path.glob("*.tf"))}
+          files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(path.glob("*.tf")) if p.is_file()}
           assert files
           report={"source":source,"nodes":a.F.otype.maxNode,"slots":a.F.otype.maxSlot,"inventory":expected,"sha256":files}
           Path("native-inventory.json").write_text(json.dumps(report,indent=2))
