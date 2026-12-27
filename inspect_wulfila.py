@@ -33,6 +33,11 @@ def audit(directory, proiel_path):
             examples = [dict(e.attrib) for e in roots[name].iter(tag) if e.attrib][:3]
             if examples:
                 print("Attribute examples",name,tag,examples)
+    # Dictionary may be namespaced; inspect coordinates without logging text.
+    for tag in ("entry","xref","form"):
+        elements = [e for e in roots["dictionary.xml"].iter() if e.tag.rsplit("}",1)[-1]==tag]
+        print("Dictionary signatures",tag,dict(Counter(tuple(sorted(e.attrib)) for e in elements)))
+        print("Dictionary attribute samples",tag,[dict(e.attrib) for e in elements if e.attrib][:8])
     tokens = {}
     segments = {}
     counts = Counter()
