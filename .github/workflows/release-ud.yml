@@ -32,8 +32,12 @@ jobs:
           import pathlib, subprocess, re
           root=pathlib.Path("tf/ud-1.0")
           tracked=set(subprocess.check_output(["git","ls-files",str(root)],text=True).splitlines())
-          actual={str(p) for p in root.glob("*.tf")}
-          assert actual=={p for p in tracked if p.endswith(".tf")}
+          actual={p.as_posix() for p in root.glob("*.tf")}
+          print("Tracked only:", sorted(tracked-actual))
+          print("Generated only:", sorted(actual-tracked))
+          # git ls-files may include cached TF internals; restrict to direct features.
+          tracked_features={p for p in tracked if p.endswith(".tf") and pathlib.Path(p).parent==root}
+          assert actual==tracked_features, (actual-tracked_features,tracked_features-actual)
           def normalize(b):
               return re.sub(rb"(?m)^@dateWritten=[^\r\n]*\r?$",b"@dateWritten=ignored",b)
           for p in sorted(actual):
