@@ -6,6 +6,9 @@ on:
     paths:
       - site/**
       - export_web.py
+      - export_alignment_web.py
+      - align_proiel.py
+      - align_sblgnt.py
       - .github/workflows/pages.yml
 permissions:
   contents: read
@@ -26,6 +29,7 @@ jobs:
       - run: python convert_ud.py
       - run: python validate_ud.py
       - run: python export_web.py
+      - run: python export_alignment_web.py
       - run: node --check site/browser.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
