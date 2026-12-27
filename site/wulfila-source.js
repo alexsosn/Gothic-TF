@@ -1,7 +1,7 @@
 "use strict";
 const WulfilaSource=(()=>{
  const base="wulfila-source/";
- let promise;
+ let promise,lexicalPromise;
  const children=(n,tag)=>Array.from(n.children).filter(x=>!tag||x.localName===tag);
  const attr=(n,k)=>n.getAttribute(k);
  function tree(n){
@@ -15,10 +15,10 @@ const WulfilaSource=(()=>{
   if(d.querySelector("parsererror"))throw Error("Invalid Wulfila XML: "+name);
   return d.documentElement;
  }
- async function build(){
-  const [lemmas,grammar,dictionary,tokens]=await Promise.all(["lemmas.xml","grammar.xml","dictionary.xml","tokens.xml"].map(xml));
+ async function buildLexical(){
+  const [lemmas,grammar,dictionary]=await Promise.all(["lemmas.xml","grammar.xml","dictionary.xml"].map(xml));
   const names=new Map(Array.from(grammar.querySelectorAll("pos[id],tag[id]"),n=>[n.localName+":"+attr(n,"id"),children(n,"name").map(x=>x.textContent.trim())]));
-  const lexemes={},analyses={};
+  const lexemes={};
   for(const n of children(lemmas,"lemma")){
    const id=attr(n,"id"),headword=children(n,"form").map(x=>x.textContent.trim()).join(" ");
    if(!id||!headword||lexemes[id])throw Error("Invalid lemma identity");
@@ -27,6 +27,13 @@ const WulfilaSource=(()=>{
   for(const n of children(dictionary,"entry")){
    const id=attr(n,"dbref");if(lexemes[id])lexemes[id].dictionary.push(tree(n));
   }
+  if(Object.keys(lexemes).length!==3655||Object.values(lexemes).reduce((n,l)=>n+l.dictionary.length,0)!==3573)throw Error("Unexpected Wulfila lexical inventory");
+  return {lexemes,names};
+ }
+ function lexical(){if(!lexicalPromise)lexicalPromise=buildLexical().catch(e=>{lexicalPromise=null;throw e;});return lexicalPromise;}
+ async function build(){
+  const [{lexemes,names},tokens]=await Promise.all([lexical(),xml("tokens.xml")]);
+  const analyses={};
   for(const b of children(tokens,"book"))for(const s of children(b,"segment"))for(const n of children(s,"token")){
    const id=attr(n,"id");
    analyses[id]={form:children(n,"form")[0]?.textContent||"",segment:attr(s,"id"),witness:attr(s,"wit"),book:attr(b,"id"),groups:children(n,"analysis").map(a=>({verified:attr(a,"verified"),options:children(a,"lemma").map(l=>({ref:attr(l,"ref"),lexeme:lexemes[attr(l,"ref")]?attr(l,"ref"):null,subtoken:attr(l,"subtoken"),tags:children(l,"tag").map(t=>({ref:attr(t,"ref"),labels:names.get("tag:"+attr(t,"ref"))||[]}))}))})),subtokens:children(n,"subtokens").map(tree)};
@@ -80,5 +87,5 @@ const WulfilaSource=(()=>{
   }};
  }
  function edition(){if(!editionPromise)editionPromise=buildEdition().catch(e=>{editionPromise=null;throw e;});return editionPromise;}
- return {load,edition};
+ return {load,lexical,edition};
 })();
