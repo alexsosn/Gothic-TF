@@ -4,7 +4,7 @@
 @source=https://raw.githubusercontent.com/UniversalDependencies/UD_Gothic-PROIEL/c51bc78b73ecea95bd4569a904544ce660636446/
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-27T02:47:06+00:00Z
+@dateWritten=2026-12-27T02:50:54+00:00Z
 
 46	Prs
 66	Rel
