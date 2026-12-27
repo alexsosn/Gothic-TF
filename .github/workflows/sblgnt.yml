@@ -5,6 +5,8 @@ on:
     paths:
       - build_parallel.py
       - merge_research.py
+      - wulfila_profile.py
+      - tests/test_wulfila_profile.py
       - align_proiel.py
       - convert_ud.py
       - bhsa_profile.py
