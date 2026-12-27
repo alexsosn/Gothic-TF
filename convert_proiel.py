@@ -14,10 +14,12 @@ from convert_ud import download
 
 def build(path, ud_dir, output):
     root = ET.parse(path).getroot()
-    ud = Fabric(locations=str(ud_dir)).load("sent_id word")
-    if not ud:
-        raise RuntimeError("Cannot load UD")
-    mapped = correspondence(root, ud)
+    mapped = {}
+    if ud_dir is not None:
+        ud = Fabric(locations=str(ud_dir)).load("sent_id word")
+        if not ud:
+            raise RuntimeError("Cannot load UD")
+        mapped = correspondence(root, ud)
     nf, ef = defaultdict(dict), defaultdict(dict)
     tokens, groups, ids = [], [], {}
     for source in root.findall("source"):
@@ -89,7 +91,7 @@ def build(path, ud_dir, output):
         raise RuntimeError("PROIEL load failed")
     assert len(api.F.otype.s("token")) == 57211
     assert len(api.F.otype.s("sentence")) == 5457
-    assert len(api.F.otype.s("ud_link")) == 55336
+    assert len(api.F.otype.s("ud_link")) == (55336 if ud_dir is not None else 0)
     for f, values in nf.items():
         assert dict(api.Fs(f).items()) == values, f
     for f, values in ef.items():
@@ -103,12 +105,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source",type=Path,default=Path("sources/proiel/gothic-nt.xml"))
     parser.add_argument("--ud",type=Path,default=Path("tf/ud-1.0"))
+    parser.add_argument("--source-only",action="store_true",help="Exclude derived UD correspondence nodes for independently licensed PROIEL release")
     parser.add_argument("--output",type=Path,default=Path("local/proiel-1.0"))
     args = parser.parse_args()
     args.source.parent.mkdir(parents=True,exist_ok=True)
     if not args.source.exists():
         download(URL,args.source)
-    build(args.source,args.ud,args.output)
+    build(args.source,None if args.source_only else args.ud,args.output)
 
 if __name__ == "__main__":
     main()
