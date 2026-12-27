@@ -11,6 +11,7 @@ on:
       - convert_ud.py
       - bhsa_profile.py
       - convert_wulfila.py
+      - export_manuscript_local.py
       - align_greek.py
       - align_sblgnt.py
       - tests/test_alignment.py
@@ -49,7 +50,12 @@ jobs:
       - name: Build and query local bilingual TF graph
         run: python build_parallel.py --sblgnt "$RUNNER_TEMP/unified" --output "$RUNNER_TEMP/parallel"
       - name: Build Wulfila with PROIEL identity links
-        run: python convert_wulfila.py --proiel sources/proiel/gothic-nt.xml --output "$RUNNER_TEMP/wulfila"
+        run: python convert_wulfila.py --proiel sources/proiel/gothic-nt.xml --facsimile --output "$RUNNER_TEMP/wulfila"
+      - name: Audit local manuscript browser export
+        run: |
+          python export_manuscript_local.py --wulfila "$RUNNER_TEMP/wulfila"
+          test -s local/manuscript-browser/manuscript-local.json
+          test ! -e site/manuscript-local.json
       - name: Merge and query local research graph
         run: python merge_research.py --wulfila "$RUNNER_TEMP/wulfila" --parallel "$RUNNER_TEMP/parallel" --output "$RUNNER_TEMP/research" --ud tf/ud-1.0 --proiel sources/proiel/gothic-nt.xml
       # No source text, Greek TF data or alignment reports are uploaded.
