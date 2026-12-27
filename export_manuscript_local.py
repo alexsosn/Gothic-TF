@@ -27,7 +27,8 @@ def export(wulfila, ud, proiel, output):
             yield n
     def reading(n):
         return dict(id=f("attr_xml_id",n),witnesses=[f("attr_xml_id",x) for x in w.E.reading_witness.f(n)],
-                    words=[f("attr_xml_id",x) for x in w.L.d(n,otype="edition_w")
+                    words=[dict(id=f("attr_xml_id",x),form=f("word_form",next(iter(w.E.tei_correspondence.f(x))))) 
+                           for x in sorted(w.L.d(n,otype="edition_w"),key=lambda x:tuple(reversed([f("xml_ordinal",p) for p in (x,*parents(x))])))
                            if n in parents(x)])
     for link in w.F.otype.s("proiel_link"):
         pid=f("proiel_id",link)
@@ -50,6 +51,8 @@ def export(wulfila, ud, proiel, output):
             result[str(slot)]=item
     assert len(result)>50000
     assert sum(bool(v["pages"]) for v in result.values())>10000
+    assert any(p["facsimiles"] for v in result.values() for p in v["pages"]), "Build Wulfila with --facsimile"
+    assert any(a["readings"] for v in result.values() for a in v["apparatus"])
     shutil.copytree("site",output)
     (output/"manuscript-local.json").write_text(json.dumps(dict(scope="local only",source="Project Wulfila",method="Original PROIEL identifiers; derived page membership",links=result),ensure_ascii=False),encoding="utf-8")
     print("Local manuscript browser:",output,len(result),"UD slots;",sum(bool(v["pages"]) for v in result.values()),"with page evidence")
