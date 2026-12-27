@@ -2,12 +2,13 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gothic-TF Corpus Browser</title>
 <style>
-body{font:16px system-ui;max-width:1000px;margin:auto;padding:1.5rem;color:#20242a;background:#faf9f6}h1{font-size:2rem}label{display:inline-block;margin:.4rem}input,select,button{font:inherit;padding:.45rem;max-width:100%}button{cursor:pointer}article{border-top:1px solid #ccc;padding:1rem 0}.token{border:0;background:transparent;padding:.2rem;color:#23436a}.hit{background:#ffe5a0}#detail{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;padding:1rem}small{color:#555}a{color:#23436a}#results{line-height:1.8}
+body{font:16px system-ui;max-width:1400px;margin:auto;padding:1.5rem;color:#20242a;background:#faf9f6}h1{font-size:2rem}label{display:inline-block;margin:.4rem}input,select,button{font:inherit;padding:.45rem;max-width:100%}button{cursor:pointer}article{border-top:1px solid #ccc;padding:1rem 0}.token{border:0;background:transparent;padding:.2rem;color:#23436a}.hit{background:#ffe5a0}#detail{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;padding:1rem}small{color:#555}a{color:#23436a}#results{line-height:1.8}
 #tree ul{list-style:none;padding-left:1.2rem;border-left:1px solid #aeb8c2}#tree li{margin:.35rem 0}.treeword{background:white;border:1px solid #ccd3da;border-radius:.25rem;text-align:left}.treeword.hit{background:#ffe5a0}#lexemeSummary{overflow-wrap:anywhere}#tree{overflow-x:auto}#detail{max-height:24rem;overflow:auto}
 nav{display:flex;flex-wrap:wrap;gap:.5rem}nav button[aria-pressed=true]{background:#23436a;color:white} .workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem;align-items:start}aside{position:sticky;top:1rem;min-width:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3475b5;outline-offset:3px}[hidden]{display:none!important}@media(max-width:720px){.workspace{display:flex;flex-direction:column}main,aside{width:100%}aside{position:static}}@media(prefers-color-scheme:dark){body{background:#17191d;color:#e5e7eb}a,.token{color:#a5c9f5}#detail,.treeword{background:#252a32;color:#e5e7eb}.hit,.treeword.hit{background:#755b20;color:white}small{color:#b7bec7}}
 .parallel-text{border-left:3px solid #8797aa;padding-left:1rem;margin-top:.7rem}.parallel-text p{font:1.15rem/1.7 Georgia,serif;margin:.3rem 0}.parallel-text a{font-size:.85rem}
 .alignment-mandatory_lcs{background:#ffdf75;color:#222}.alignment-ambiguous_lcs{background:#fff;color:#222;border:2px dashed #997000}.alignment-unique_lemma_gap{background:#dcecff;color:#222;text-decoration:underline dotted}
 fieldset{border:1px solid #8797aa;margin:.8rem 0;padding:.6rem;min-width:0}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border:1px solid #8797aa;padding:.4rem;text-align:right}caption{text-align:left;font-weight:bold;margin:.5rem 0}
+.verse-pair{border:1px solid #8797aa;border-radius:10px;padding:1rem;margin:0 0 1rem}.verse-pair h3{margin:0 0 .7rem;font-size:1rem}.verse-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.verse-columns h4{font-size:.8rem;margin:0 0 .4rem;color:inherit}.verse-text{font-size:1.15rem;line-height:1.85;overflow-wrap:anywhere}.verse-text .token{border-radius:4px;line-height:1.5;padding:.2rem .3rem}.parallel-selected{outline:2px solid #2464a1;background:#dcecff!important;color:#16385a!important}.parallel-linked{background:#ffdf75!important;color:#222!important;text-decoration:underline}.pair-notice{font-size:.85rem;margin:.5rem 0 0}.workspace main{min-width:0}aside{max-height:calc(100vh - 2rem);overflow:auto}@media(max-width:850px){.workspace{display:block}aside{position:static;max-height:none}.verse-columns{grid-template-columns:1fr}.verse-columns section+section{border-top:1px solid #8797aa;padding-top:.7rem}}
 </style>
 <h1>Gothic-TF</h1>
 <nav aria-label="Research workspace" id="modes">
@@ -39,6 +40,7 @@ fieldset{border:1px solid #8797aa;margin:.8rem 0;padding:.6rem;min-width:0}table
 </aside></div>
 <script src="edition-alignment.js"></script>
 <script src="browser.js"></script>
+<script src="parallel-reader.js"></script>
 <script src="reverse-search.js"></script>
 <script src="dictionary-ranking.js"></script>
 <script src="dictionary.js"></script>
