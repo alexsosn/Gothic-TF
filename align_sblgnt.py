@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from tf.fabric import Fabric
 from inspect_proiel import REV, URL
 from convert_ud import download
-from align_greek import candidates
+from align_greek import candidates, lemma_gap_candidates
 
 GREEK_URL = f"https://raw.githubusercontent.com/proiel/proiel-treebank/{REV}/greek-nt.xml"
 BOOKS = dict(zip(
@@ -62,8 +62,8 @@ def source_links(gothic, greek):
     print("PROIEL link audit:",dict(counts))
     return links
 
-def align(gothic, greek, directory, output=None):
-    api = Fabric(locations=str(directory)).load("book chapter verse morph_word_form")
+def align(gothic, greek, directory, output=None, lemma_recovery=False):
+    api = Fabric(locations=str(directory)).load("book chapter verse morph_word_form morph_lemma")
     if not api or api.F.otype.slotType != "unit" or "morph_word" not in api.F.otype.all:
         raise ValueError("Expected locally built unified SBLGNT")
     greek_verses = defaultdict(list)
@@ -84,8 +84,13 @@ def align(gothic, greek, directory, output=None):
         counts["shared_verses"] += 1
         counts["tischendorf_tokens_in_shared_verses"] += len(tokens)
         counts["sblgnt_tokens_in_shared_verses"] += len(words)
-        for (i,j),status in candidates([t.get("form") for t in tokens],
-                                      [api.F.morph_word_form.v(w) for w in words]).items():
+        left = [t.get("form") for t in tokens]
+        right = [api.F.morph_word_form.v(w) for w in words]
+        matches = candidates(left,right)
+        if lemma_recovery:
+            matches.update(lemma_gap_candidates(left,right,[t.get("lemma") for t in tokens],
+                           [api.F.morph_lemma.v(w) for w in words],matches))
+        for (i,j),status in matches.items():
             greek_map[tokens[i].get("id")].append((words[j],status))
             counts[status] += 1
     counts["greek_verses_without_morphgnt"] = len(set(greek_verses) - covered_refs)
@@ -98,6 +103,7 @@ def align(gothic, greek, directory, output=None):
         counts["gothic_tokens_with_candidate"] += bool(matches)
         counts["gothic_tokens_without_candidate"] += not matches
         counts["gothic_tokens_with_mandatory_candidate"] += any(status == "mandatory_lcs" for _, status in matches)
+        counts["gothic_tokens_with_lemma_candidate"] += any(status == "unique_lemma_gap" for _, status in matches)
         counts["gothic_tokens_with_only_ambiguous_candidates"] += bool(matches) and all(status == "ambiguous_lcs" for _, status in matches)
     print("Cross-edition candidate audit:",dict(counts),flush=True)
     print("Unmatched Greek references by book:",dict(Counter(ref[0] for ref in set(greek_verses)-covered_refs)),flush=True)
@@ -122,10 +128,11 @@ def main():
     parser.add_argument("--source",type=Path,default=Path("sources/proiel"))
     parser.add_argument("--sblgnt",type=Path)
     parser.add_argument("--output",type=Path)
+    parser.add_argument("--lemma-recovery",action="store_true")
     args = parser.parse_args()
     gothic,greek = sources(args.source)
     if args.sblgnt:
-        align(gothic,greek,args.sblgnt,args.output)
+        align(gothic,greek,args.sblgnt,args.output,args.lemma_recovery)
     else:
         source_links(gothic,greek)
 
