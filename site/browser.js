@@ -275,7 +275,7 @@ function inspect(t,s) {
   tree(s,t);
   showAlignment(t);
   const english=element("section","",$("word-overview"));
-  GothicEnglish.load().then(entries=>{if(selectedToken===t.id){const c=GothicEnglish.candidates(entries,t.lemma,t.upos,t.word);GothicEnglish.render(english,c.rows,c.matched);}}).catch(e=>{if(selectedToken===t.id)english.textContent="English glossary unavailable: "+e.message;});
+  GothicEnglish.load().then(async entries=>{let c=GothicEnglish.candidates(entries,t.lemma,t.upos,t.word);if(selectedToken!==t.id)return;GothicEnglish.render(english,c.rows,c.matched);try{c=await GothicEnglish.tokenCandidates(entries,t);}catch(e){console.warn("Wulfila lexical bridge unavailable",e);return;}if(selectedToken===t.id){english.replaceChildren();GothicEnglish.render(english,c.rows,c.matched);}}).catch(e=>{if(selectedToken===t.id)english.textContent="English glossary unavailable: "+e.message;});
   const manuscript=$("manuscript-detail"), lexical=$("wulfila-lexical");
   manuscript.textContent="Open this section to load manuscript evidence.";lexical.textContent="Open this section to load Wulfila analyses.";
   manuscript.closest("details").ontoggle=()=>{if(manuscript.closest("details").open&&selectedToken===t.id)showManuscript(t);};
