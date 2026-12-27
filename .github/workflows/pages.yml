@@ -1,6 +1,12 @@
 name: Deploy corpus browser
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - export_web.py
+      - .github/workflows/pages.yml
 permissions:
   contents: read
   pages: write
@@ -20,6 +26,7 @@ jobs:
       - run: python convert_ud.py
       - run: python validate_ud.py
       - run: python export_web.py
+      - run: node --check site/browser.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
