@@ -34,7 +34,9 @@ fieldset{border:1px solid #8797aa;margin:.8rem 0;padding:.6rem;min-width:0}table
 <label>Book <select id="book"><option value="">All</option></select></label>
 <label>Chapter <select id="chapter"><option value="">All</option></select></label>
 <label>Verse <input id="verse" size="5"></label>
-<label data-search>Word or lemma <input id="query"></label>
+<label data-search>Search by <select id="query-field"><option value="lemma">Lemma</option><option value="word">Word form</option></select></label>
+<label data-search>Match <select id="query-match"><option value="exact">Exact</option><option value="contains">Contains</option></select></label>
+<label data-search>Gothic query (script or transliteration) <input id="query" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
 <label data-lab>POS <select id="pos"><option value="">All</option></select></label>
 <label data-lab>Feature <select id="feature"><option value="">None</option></select></label>
 <label data-lab>Value <input id="value" size="12"></label>
