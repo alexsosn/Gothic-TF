@@ -45,9 +45,10 @@ def main():
     alignment=json.loads((root.parent/"proiel-alignment.json").read_text(encoding="utf-8"))
     corpus=json.loads((root.parent/"corpus.json").read_text(encoding="utf-8"))
     books=defaultdict(dict)
+    contexts=defaultdict(list)
     rejected=0
     for sentence in corpus:
-        for t in sentence["tokens"]:
+        for ordinal,t in enumerate(sentence["tokens"]):
             slot=str(t["id"])
             link=alignment.get("wulfila",{}).get(slot)
             if not link:continue
@@ -57,6 +58,8 @@ def main():
                 continue
             book=t["ref"].split("_",1)[0]
             books[book][slot]=dict(word=link["word"],segment=record["segment"],witness=record["witness"],lemmas=[dict(id=k,head=heads[k]) for k in record["candidates"]])
+            window=sentence["tokens"][max(0,ordinal-5):ordinal+6]
+            contexts[link["word"]].append(dict(id=t["id"],ref=t["ref"],context=[{k:w[k] for k in ("id","word","g_word_utf8")} for w in window]))
     assert sum(map(len,books.values()))>50000
     assert set(books)<=set(json.loads((root.parent/"corpus-books.json").read_text(encoding="utf-8")))
     target=root/"lexical-books"
@@ -64,6 +67,17 @@ def main():
     for book,rows in books.items():
         assert book.isalnum(),book
         write(target/(book+".json"),rows)
+    # Keep UD context excerpts separate from the Wulfila source occurrence records.
+    context_dir=root.parent/"ud-contexts"
+    context_dir.mkdir(exist_ok=True)
+    total=0
+    for lemma,rows in occurrences.items():
+        linked={r["id"]:contexts[r["id"]] for r in rows if r["id"] in contexts}
+        if linked:write(context_dir/(lemma+".json"),linked)
+        total+=len(linked)
+    assert sum(map(len,contexts.values()))==sum(map(len,books.values()))
+    write(root/"concordance-index.json",{"lemmas":{k:sum(r["id"] in contexts for r in rows) for k,rows in occurrences.items()},"linked_occurrences":total})
+    print("Context index:",total,"linked lemma occurrences;",len(list(context_dir.glob("*.json"))),"shards")
     print("Validated Wulfila lexical bridge:",sum(map(len,books.values())),"slots;",rejected,"rejected;",len(books),"books")
     print("Dictionary index:",len(index),"lexemes;",sum(i["count"] for i in index.values()),"candidate occurrences;",(root/"dictionary-index.json").stat().st_size,"bytes")
 
