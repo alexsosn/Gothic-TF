@@ -1,0 +1,39 @@
+name: SBLGNT alignment integration
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - align_greek.py
+      - align_sblgnt.py
+      - tests/test_alignment.py
+      - .github/workflows/sblgnt.yml
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install text-fabric==13.1.0
+      - run: python -m unittest discover -s tests -v
+      - name: Fetch pinned converter and sources
+        run: |
+          git clone https://github.com/alexsosn/sblgnt.git "$RUNNER_TEMP/sblgnt"
+          git -C "$RUNNER_TEMP/sblgnt" checkout b89ebcb9dd975da4fc30a1b6e0db7c6575f61a3c
+          git clone https://github.com/morphgnt/sblgnt.git "$RUNNER_TEMP/morphgnt"
+          git -C "$RUNNER_TEMP/morphgnt" checkout aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d
+          git clone https://github.com/Faithlife/SBLGNT.git "$RUNNER_TEMP/faithlife"
+          git -C "$RUNNER_TEMP/faithlife" checkout c4d241a9c1c479a55b989ba35a4976c1d0b8052c
+      - name: Build and audit local Greek graph
+        run: |
+          cd "$RUNNER_TEMP/sblgnt"
+          python -m scripts.build_unified_tf --morphgnt-dir "$RUNNER_TEMP/morphgnt" --faithlife-dir "$RUNNER_TEMP/faithlife" --output "$RUNNER_TEMP/unified"
+          python -m scripts.audit_unified_tf --morphgnt-dir "$RUNNER_TEMP/morphgnt" --faithlife-dir "$RUNNER_TEMP/faithlife" --tf-dir "$RUNNER_TEMP/unified"
+      - name: Align real corpora
+        run: |
+          python align_sblgnt.py --sblgnt "$RUNNER_TEMP/unified" --output "$RUNNER_TEMP/alignment"
+      # No source text, Greek TF data or alignment reports are uploaded.
