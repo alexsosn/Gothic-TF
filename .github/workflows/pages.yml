@@ -65,6 +65,13 @@ jobs:
           python -m http.server 8765 --directory site > /tmp/gothic-http.log 2>&1 &
           trap 'kill $!' EXIT
           node tests/browser-smoke.cjs
+      - name: Save actual browser screenshots for UX review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux-screenshots
+          path: ux-screenshots/
+          if-no-files-found: warn
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
