@@ -1,0 +1,20 @@
+apiVersion: 3
+provenanceSpec:
+  corpus: Gothic-TF (UD Gothic-PROIEL)
+  version: ud-1.0
+  branch: main
+dataDisplay:
+  exampleSectionHtml: '<code>MATT 9:1</code>'
+  textFormat: text-orig-full
+typeDisplay:
+  word:
+    features: sp gn nu ps vt
+    featuresBare: lex upos morph_Case morph_Mood
+  sentence:
+    label: '{sent_id}'
+  lex:
+    lexOcc: word
+    template: '{lex_utf8}'
+    label: '{lex_utf8}'
+    features: freq_lex upos
+interfaceDefaults: {}
