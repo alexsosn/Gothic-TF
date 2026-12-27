@@ -153,6 +153,54 @@ def build(directory, output, proiel_path=None):
                 ef["lemma_reference"][n] = {node_ids[targets[0]]}
             else:
                 nf["unresolved_lemma_ref"][n] = attrs["attr_ref"]
+    # Derive page membership in TEI document order, separately per witness.
+    # A page milestone inside a word may link that word to two pages.
+    current_page = {}
+    word_context = {}
+    counts = Counter()
+    ancestors = []
+    for i,(typ,slots,attrs,parent) in enumerate(records):
+        if attrs["xml_source"] != "edition":
+            continue
+        while ancestors and ancestors[-1] != parent:
+            ancestors.pop()
+        if typ == "edition_rdg":
+            pass
+        witness = next((records[a][2].get("attr_wit") for a in reversed(ancestors)
+                        if records[a][0]=="edition_rdg" and records[a][2].get("attr_wit")),None)
+        if witness:
+            witnesses = witness.split()
+            witness = witnesses[0].lstrip("#") if len(witnesses)==1 else None
+        if typ == "edition_pb":
+            ed = attrs.get("attr_ed")
+            if ed:
+                if witness and ed != witness:
+                    counts["witness_mismatch"] += 1
+                else:
+                    n = node_ids[i]
+                    resolve_targets = by_id.get(("edition",ed),[])
+                    if len(resolve_targets)==1 and records[resolve_targets[0]][0]=="edition_witness":
+                        ef["page_witness"][n] = {node_ids[resolve_targets[0]]}
+                    current_page[ed] = n
+                    word = next((a for a in reversed(ancestors) if records[a][0]=="edition_w"),None)
+                    if word is not None and witness==ed:
+                        target = next(iter(ef["tei_correspondence"][node_ids[word]]))
+                        ef["word_page"].setdefault(target,set()).add(n)
+                        counts["internal_break"] += 1
+        elif typ == "edition_w":
+            target = next(iter(ef["tei_correspondence"][node_ids[i]]))
+            if witness and witness in current_page:
+                ef["word_page"].setdefault(target,set()).add(current_page[witness])
+            else:
+                counts["no_preceding_page"] += 1
+        ancestors.append(i)
+    print("Page membership audit:",dict(counts))
+    print("Page witness links:",len(ef["page_witness"]),
+          "words linked:",len(ef["word_page"]),
+          "multiple pages:",sum(len(v)>1 for v in ef["word_page"].values()))
+    assert all(nf["otype"][n]=="word" and all(nf["otype"][p]=="edition_pb" for p in pages)
+               for n,pages in ef["word_page"].items())
+    assert len(ef["word_page"]) > 0
     # External PROIEL IDs live on typed occurrence-link nodes, not edges
     # to nonexistent nodes in another TF graph.
     if proiel_path is not None:
