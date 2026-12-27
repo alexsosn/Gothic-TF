@@ -22,6 +22,14 @@ function showAlignment(t){
  if(!link){element("p","No original PROIEL word alignment for this token.",panel);return;}
  const word=element("strong",link.form,panel);word.lang="grc";
  element("p","Lemma: "+(link.lemma||"—"),panel);
+ const context=data.verses?.[link.ref.join(":")]||[];
+ const line=element("p","",panel);line.lang="grc";
+ for(const token of context){
+  const n=element(token.id===link.greek_id?"mark":"span",token.form,line);
+  n.title=token.lemma||"";
+  line.append(document.createTextNode(" "));
+ }
+
  element("p","Tischendorf 1869 · original PROIEL link "+link.gothic_id+" → "+link.greek_id,panel);
  if(link.split)element("p","Multiple UD slots share this original token.",panel);
  const [book,ch,v]=link.ref;
