@@ -1,12 +1,13 @@
-const {chromium}=require("playwright");
+const {chromium,firefox}=require("playwright");
+const engine=process.env.BROWSER==="firefox"?firefox:chromium;
 const assert=require("node:assert/strict");
 const fs=require("node:fs/promises");
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await engine.launch({headless:true});
  try{
  const page=await browser.newPage({acceptDownloads:true,viewport:{width:1440,height:1000}});
  await fs.mkdir("ux-screenshots",{recursive:true});
- async function capture(name){await page.screenshot({path:"ux-screenshots/"+name+".png",animations:"disabled"});}
+ async function capture(name){await page.screenshot({path:"ux-screenshots/"+(process.env.BROWSER||"chromium")+"-"+name+".png",animations:"disabled"});}
  async function noOverflow(){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"page horizontal overflow");}
  const errors=[];
  page.on("pageerror",e=>errors.push(e.message));
@@ -95,10 +96,11 @@ const fs=require("node:fs/promises");
  });
  assert.equal(evidence.words,67404);assert.equal(evidence.apps,3801);assert.ok(evidence.slot);
  await page.evaluate(slot=>{for(const s of corpus){const t=s.tokens.find(t=>String(t.id)===slot);if(t){inspect(t,s);break;}}},evidence.slot);
+ await page.locator("#manuscript-detail").evaluate(el=>{el.closest("details").open=true;});
  await page.waitForFunction(()=>document.querySelector("#manuscript-detail a"));
  assert.ok((await page.locator("#manuscript-detail a").first().getAttribute("href")).startsWith("https://"));
 
  assert.deepEqual(errors,[]);
- console.log("Chromium end-to-end passed:",status,"TSV rows",lines.length);
+ console.log((process.env.BROWSER||"chromium")+" end-to-end passed:",status,"TSV rows",lines.length);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
