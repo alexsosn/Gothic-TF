@@ -2,7 +2,8 @@
 const ReverseSearch=(()=>{
  const fields=["pos","case","gender","number","person","tense","voice","mood","degree"];
  let index=null,rows=[],shown=0,request=0,preparing=null;
- const keys=['lemma',...fields,'confidence'];
+ const gotFields={gpos:"upos",gtense:"morph_Tense",gmood:"morph_Mood",gverbform:"morph_VerbForm",gcase:"morph_Case",gnumber:"morph_Number",gvoice:"morph_Voice"};
+ const keys=['lemma',...fields,'confidence',...Object.keys(gotFields),'gaxis','graxis'];
  const norm=EditionAlignment.normalize;
  async function prepare(){
   if(index)return index;
@@ -37,6 +38,10 @@ const ReverseSearch=(()=>{
    const sel=$("gr-"+f);
    for(const val of [...new Set(records.map(r=>r.w["morph_"+f]).filter(Boolean))].sort())sel.add(new Option(val.replaceAll("_"," "),val));
   }
+  for(const [key,field] of Object.entries(gotFields)){
+   const values=new Set([...slots.values()].map(x=>x.t[field]).filter(Boolean));
+   for(const v of [...values].sort())$("gr-"+key).add(new Option(v,v));
+  }
   index=records;return index;
  }
  function render(){
@@ -61,11 +66,12 @@ const ReverseSearch=(()=>{
    const records=await prepare();if(serial!==request)return;
    const lemma=norm($("gr-lemma").value.trim()),filters=fields.map(f=>[f,$("gr-"+f).value]).filter(x=>x[1]);
    const allowed=$("gr-confidence").value;
+   const gotFilters=Object.entries(gotFields).map(([k,f])=>[f,$("gr-"+k).value]).filter(x=>x[1]);
    const url=new URL(location.href);url.searchParams.set('mode','reverse');
    for(const k of keys){const v=$('gr-'+k).value.trim();if(v)url.searchParams.set('gr-'+k,v);else url.searchParams.delete('gr-'+k);}
    history.replaceState(null,'',url);
-   if(!lemma&&!filters.length){$("reverse-status").textContent="Specify a Greek lemma or grammatical category.";rows=[];$("reverse-results").replaceChildren();$("reverse-summary").replaceChildren();$("reverse-more").hidden=true;return;}
-   rows=records.filter(r=>(!lemma||norm(r.w.lemma)===lemma)&&filters.every(([f,v])=>r.w["morph_"+f]===v)).map(r=>({...r,links:r.links.filter(l=>allowed==="all"||l.status===allowed)}));
+   if(!lemma&&!filters.length&&!gotFilters.length){$("reverse-status").textContent="Specify a Greek or Gothic lexical or grammatical constraint.";rows=[];$("reverse-results").replaceChildren();$("reverse-summary").replaceChildren();$("reverse-more").hidden=true;return;}
+   rows=records.filter(r=>(!lemma||norm(r.w.lemma)===lemma)&&filters.every(([f,v])=>r.w["morph_"+f]===v)).map(r=>({...r,links:r.links.filter(l=>(allowed==="all"||l.status===allowed)&&gotFilters.every(([f,v])=>l.t[f]===v))}));
    const counts=new Map(),statuses=new Map();
    let aligned=0,pairs=0;
    for(const r of rows){
@@ -82,11 +88,32 @@ const ReverseSearch=(()=>{
    const list=element("ul","",summary);
    for(const [k,v] of [...counts].sort((a,b)=>b[1]-a[1]))element("li",k+": "+v,list);
    element("p",[...statuses].map(([k,v])=>k+": "+v).join(" · "),summary);
+   matrix(summary);
    shown=0;$("reverse-results").replaceChildren();render();$('reverse-export').disabled=!rows.length;
   }catch(e){if(serial===request)$("reverse-status").textContent="Reverse search unavailable: "+e.message;}
  }
  $("reverse-form").addEventListener("submit",e=>{e.preventDefault();search();});
  $("reverse-load").onclick=()=>prepare().then(()=>{$("reverse-load").hidden=true;$("reverse-status").textContent="Greek filters ready.";}).catch(e=>{$("reverse-status").textContent=e.message;});
+ function matrix(panel){
+  const g=$("gr-graxis").value,h=$("gr-gaxis").value;
+  const cells=new Map(),xs=new Set(),ys=new Set();
+  for(const r of rows){
+   const x=r.w["morph_"+g]||"Unspecified";xs.add(x);
+   for(const l of r.links){const y=l.t[gotFields[h]]||"Unspecified";ys.add(y);const k=JSON.stringify([x,y]);cells.set(k,(cells.get(k)||0)+1);}
+  }
+  const cols=[...ys].sort(),wrap=element("div","",panel);wrap.style.overflowX="auto";
+  const table=element("table","",wrap);element("caption","Candidate-pair contingency table: Greek "+g+" × Gothic "+gotFields[h],table);
+  const head=element("tr","",element("thead","",table));element("th","Greek / Gothic",head).scope="col";
+  for(const y of cols)element("th",y,head).scope="col";
+  element("th","Pairs",head).scope="col";
+  const body=element("tbody","",table);
+  for(const x of [...xs].sort()){
+   const row=element("tr","",body);element("th",x,row).scope="row";let total=0;
+   for(const y of cols){const n=cells.get(JSON.stringify([x,y]))||0;total+=n;element("td",String(n),row);}
+   element("td",String(total),row);
+  }
+  element("p","Zero denotes no eligible pair under the current filters; missing annotation is kept as Unspecified.",panel);
+ }
  function exportRows(){
  const columns=["reference","greek_ordinal","greek_form","greek_lemma",...fields.map(f=>"greek_"+f),"gothic_ud_slot","gothic_proiel_id","tischendorf_proiel_id","gothic_sentence","gothic_form","gothic_lemma","gothic_pos","gothic_tense","gothic_mood","gothic_verbform","candidate_status"];
  const cell=x=>String(x??"").replace(/[\t\r\n]/g," ");
@@ -102,7 +129,7 @@ const ReverseSearch=(()=>{
  $("reverse-more").onclick=render;
  async function restore(){
  const p=new URLSearchParams(location.search);
- if(p.get("mode")!=="reverse"||!keys.some(k=>k!=="confidence"&&p.has("gr-"+k)))return;
+ if(p.get("mode")!=="reverse"||!keys.some(k=>!["confidence","gaxis","graxis"].includes(k)&&p.has("gr-"+k)))return;
  try{await prepare();for(const k of keys)if(p.has("gr-"+k))$("gr-"+k).value=p.get("gr-"+k);$("reverse-load").hidden=true;await search();}
  catch(e){$("reverse-status").textContent=e.message;}
  }
