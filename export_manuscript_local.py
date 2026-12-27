@@ -55,6 +55,8 @@ def export(wulfila, ud, proiel, output):
     assert any(a["readings"] for v in result.values() for a in v["apparatus"])
     shutil.copytree("site",output)
     (output/"manuscript-local.json").write_text(json.dumps(dict(scope="local only",source="Project Wulfila",method="Original PROIEL identifiers; derived page membership",links=result),ensure_ascii=False),encoding="utf-8")
+    from wulfila_lexical_export import lexical_export
+    (output/"wulfila-lexical-local.json").write_text(json.dumps(lexical_export(w),ensure_ascii=False),encoding="utf-8")
     print("Local manuscript browser:",output,len(result),"UD slots;",sum(bool(v["pages"]) for v in result.values()),"with page evidence")
 
 if __name__=="__main__":
