@@ -18,7 +18,7 @@ from align_greek import candidates
 GREEK_URL = f"https://raw.githubusercontent.com/proiel/proiel-treebank/{REV}/greek-nt.xml"
 BOOKS = dict(zip(
     "MATT MARK LUKE JOHN ACTS ROM 1COR 2COR GAL EPH PHIL COL 1THESS 2THESS 1TIM 2TIM TIT PHLM HEB JAS 1PET 2PET 1JOHN 2JOHN 3JOHN JUDE REV".split(),
-    ["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"]))
+    ["Matthew","Mark","Luke","John","Acts","Romans","1_Corinthians","2_Corinthians","Galatians","Ephesians","Philippians","Colossians","1_Thessalonians","2_Thessalonians","1_Timothy","2_Timothy","Titus","Philemon","Hebrews","James","1_Peter","2_Peter","1_John","2_John","3_John","Jude","Revelation"]))
 
 def reference(value):
     m = re.fullmatch(r"([A-Z0-9]+) (\d+)\.(\d+)", value or "")
@@ -99,9 +99,10 @@ def align(gothic, greek, directory, output=None):
         counts["gothic_tokens_without_candidate"] += not matches
         counts["gothic_tokens_with_mandatory_candidate"] += any(status == "mandatory_lcs" for _, status in matches)
         counts["gothic_tokens_with_only_ambiguous_candidates"] += bool(matches) and all(status == "ambiguous_lcs" for _, status in matches)
+    print("Cross-edition candidate audit:",dict(counts),flush=True)
+    print("Unmatched Greek references by book:",dict(Counter(ref[0] for ref in set(greek_verses)-covered_refs)),flush=True)
     assert counts["shared_verses"] > 7000, "Unexpectedly low verse correspondence"
     assert counts["gothic_tokens_with_candidate"] > 40000, "Unexpectedly low Gothic coverage"
-    print("Cross-edition candidate audit:",dict(counts))
     if output:
         output.mkdir(parents=True, exist_ok=True)
         hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
