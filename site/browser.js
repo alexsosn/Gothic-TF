@@ -194,21 +194,16 @@ function showWulfilaLexical(t,id){
 function showManuscript(t){
  $("wulfila-lexical").replaceChildren();
  const panel=$("manuscript-detail");panel.replaceChildren();
- if(!manuscriptPromise)manuscriptPromise=Promise.all([alignmentData(),WulfilaSource.load(),WulfilaSource.edition()]).then(([a,w,edition])=>{
- const links={};
- for(const [slot,l] of Object.entries(a.wulfila||{})){
-  const token=w.analyses[l.word];
-  if(token&&token.segment===l.segment&&token.witness===l.witness)links[slot]={...l,form:token.form,match:token.form===l.form?"exact form":"different source form",...(edition.lookup(l.word)||{pages:[],apparatus:[]})};
- }
- return {links};
- }).catch(()=>{manuscriptPromise=null;return null;});
+ if(!manuscriptPromise)manuscriptPromise=Promise.all([alignmentData(),WulfilaSource.load(),WulfilaSource.edition()]).catch(()=>{manuscriptPromise=null;return null;});
  manuscriptPromise.then(data=>{
  if(selectedToken!==t.id)return;
  if(!data){element("p","Wulfila source evidence unavailable.",panel);return;}
- const item=data.links[String(t.id)];
+ const [a,w,edition]=data;
+ const l=a.wulfila?.[String(t.id)],token=l&&w.analyses[l.word];
+ const item=token&&token.segment===l.segment&&token.witness===l.witness?{...l,form:token.form,match:token.form===l.form?"exact form":"different source form",...(edition.lookup(l.word)||{pages:[],apparatus:[]})}:null;
  if(!item){element("p","No exact source identifier bridge to Wulfila.",panel);return;}
  element("p",item.word+" · "+item.form+" · "+item.match,panel);
- showWulfilaLexical(t,item.word);
+ if($("wulfila-lexical").closest("details").open)showWulfilaLexical(t,item.word);
  for(const p of item.pages){
  const row=element("p",p.witness+" · "+p.label+" (derived page membership)",panel);
  for(const url of p.facsimiles){const a=element("a"," View facsimile",row);a.href=url;a.target="_blank";a.rel="noopener noreferrer";}
@@ -226,9 +221,9 @@ function openInspector(form,lemma,features){
  element("strong",form,panel);element("p",lemma||"No lemma",panel);
  element("small",features.filter(Boolean).join(" · "),panel);
  inspectorTrigger=document.activeElement;
- $("inspector").classList.add("is-open");
+ $("inspector").classList.add("is-open");document.body.classList.add("inspector-open");
 }
-$("inspector-close").onclick=()=>{$("inspector").classList.remove("is-open");if(inspectorTrigger?.isConnected)inspectorTrigger.focus();};
+$("inspector-close").onclick=()=>{$("inspector").classList.remove("is-open");document.body.classList.remove("inspector-open");if(inspectorTrigger?.isConnected)inspectorTrigger.focus({preventScroll:true});};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("inspector").classList.contains("is-open"))$("inspector-close").click();});
 function inspect(t,s) {
   openInspector(script(t),t.lemma,[t.upos,...Object.entries(t).filter(([k])=>k.startsWith("morph_")).map(([k,v])=>k.slice(6)+": "+v)]);
@@ -243,7 +238,12 @@ function inspect(t,s) {
   $("lexemeLink").textContent="Lexeme: "+(t.lemma||"")+" · "+(t.upos||"")+" ("+(t.freq_lex||0)+" occurrences)";
   tree(s,t);
   showAlignment(t);
-  showManuscript(t);
+  const manuscript=$("manuscript-detail"), lexical=$("wulfila-lexical");
+  manuscript.textContent="Open this section to load manuscript evidence.";lexical.textContent="Open this section to load Wulfila analyses.";
+  manuscript.closest("details").ontoggle=()=>{if(manuscript.closest("details").open&&selectedToken===t.id)showManuscript(t);};
+  lexical.closest("details").ontoggle=()=>{if(lexical.closest("details").open&&selectedToken===t.id)alignmentData().then(a=>{const l=a.wulfila?.[String(t.id)];if(selectedToken===t.id&&l)showWulfilaLexical(t,l.word);});};
+  if(manuscript.closest("details").open)showManuscript(t);
+  else if(lexical.closest("details").open)alignmentData().then(a=>{const l=a.wulfila?.[String(t.id)];if(selectedToken===t.id&&l)showWulfilaLexical(t,l.word);});
 }
 function predicate(t) {
   const [book,chapter,verse]=ref(t);
