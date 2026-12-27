@@ -152,6 +152,8 @@ const fs=require("node:fs/promises");
  assert.equal(await page.locator('#dict-method option[value="ranked"]').evaluate(el=>el.disabled),true);
  await page.locator("#dict-form button").click();
  await page.waitForFunction(()=>document.querySelector("#dict-results article"));
+ const reflexive=await page.evaluate(async()=>GothicEnglish.candidates(await GothicEnglish.load(),"sik","PRON").rows);
+ assert.ok(reflexive.some(e=>e.source==="braune-balg"&&e.path.some(p=>p.target==="seina")&&e.senses.some(s=>s.glosses.some(g=>g.includes("reflexive pronoun")))),JSON.stringify(reflexive));
  const englishFixture=await page.evaluate(async()=>GothicEnglish.glosses(GothicEnglish.candidates(await GothicEnglish.load(),"waurd").rows));
  assert.ok(englishFixture.some(g=>/\bword\b/i.test(g)),JSON.stringify(englishFixture));
  const resultText=await page.locator("#dict-results article").first().innerText();
