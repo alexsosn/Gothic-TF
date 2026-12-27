@@ -4,7 +4,7 @@
 @source=https://raw.githubusercontent.com/UniversalDependencies/UD_Gothic-PROIEL/c51bc78b73ecea95bd4569a904544ce660636446/
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-27T18:34:49+00:00Z
+@dateWritten=2026-12-27T18:48:31+00:00Z
 
 conj
 prep
