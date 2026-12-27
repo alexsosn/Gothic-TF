@@ -156,6 +156,27 @@ function tree(s,t) {
   const ul=document.createElement("ul");panel.append(ul);
   for(const root of byHead.get(0)||[])branch(root,ul,new Set());
 }
+let manuscriptPromise=null;
+function showManuscript(t){
+ const panel=$("manuscript-detail");panel.replaceChildren();
+ if(!manuscriptPromise)manuscriptPromise=fetch("manuscript-local.json").then(r=>r.ok?r.json():null).catch(()=>null);
+ manuscriptPromise.then(data=>{
+ if(selectedToken!==t.id)return;
+ if(!data){element("p","Manuscript evidence is available in the local Wulfila browser only.",panel);return;}
+ const item=data.links[String(t.id)];
+ if(!item){element("p","No exact source identifier bridge to Wulfila.",panel);return;}
+ element("p",item.word+" · "+item.form+" · "+item.match,panel);
+ for(const p of item.pages){
+ const row=element("p",p.witness+" · "+p.label+" (derived page membership)",panel);
+ for(const url of p.facsimiles){const a=element("a"," View facsimile",row);a.href=url;a.target="_blank";a.rel="noopener noreferrer";}
+ }
+ if(!item.pages.length)element("p","No resolved manuscript page.",panel);
+ for(const app of item.apparatus){
+ element("h3","Apparatus "+(app.id||""),panel);
+ for(const r of app.readings)element("p",r.witnesses.join(", ")+" · "+r.words.join(", "),panel);
+ }
+ });
+}
 function inspect(t,s) {
   const head = s.tokens.find(x=>t.heads.includes(x.id));
   const dependents = s.tokens.filter(x=>x.heads.includes(t.id));
@@ -168,6 +189,7 @@ function inspect(t,s) {
   $("lexemeLink").textContent="Lexeme: "+(t.lemma||"")+" · "+(t.upos||"")+" ("+(t.freq_lex||0)+" occurrences)";
   tree(s,t);
   showAlignment(t);
+  showManuscript(t);
 }
 function predicate(t) {
   const [book,chapter,verse]=ref(t);
