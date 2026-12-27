@@ -1,5 +1,5 @@
 import unittest
-from align_greek import candidates, normalize
+from align_greek import candidates, normalize, lemma_gap_candidates
 from align_sblgnt import reference
 
 class GreekAlignmentTests(unittest.TestCase):
@@ -17,6 +17,15 @@ class GreekAlignmentTests(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(candidates(["."],["."]), {})
         self.assertEqual(candidates(["λόγος"],[]), {})
+
+    def test_lemma_gap(self):
+        self.assertEqual(lemma_gap_candidates(["ὁ","λέγει"],["ὁ","ἔλεγεν"],
+                         ["ὁ","λέγω"],["ὁ","λέγω"],{(0,0):"mandatory_lcs"}),
+                         {(1,1):"unique_lemma_gap"})
+
+    def test_lemma_crossing(self):
+        self.assertEqual(lemma_gap_candidates(["a","b"],["c","d"],
+                         ["x","y"],["y","x"],{}), {})
 
     def test_reference(self):
         self.assertEqual(reference("1COR 1.2"),("1_Corinthians",1,2))
