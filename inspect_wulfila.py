@@ -22,6 +22,17 @@ def audit(directory, proiel_path):
         roots[name] = ET.parse(path).getroot()
         print(name, "sha256", hashlib.sha256(path.read_bytes()).hexdigest())
         print(name, "elements", dict(Counter(e.tag.rsplit("}",1)[-1] for e in roots[name].iter())))
+    # Report structural signatures only, without reproducing source text.
+    for name in ("tokens.xml","lemmas.xml","grammar.xml","dictionary.xml"):
+        signatures = Counter()
+        for e in roots[name].iter():
+            if e.tag in ("analysis","lemma","tag","pos","inflection","class","streitberg","entry","sense","xref","st"):
+                signatures[(e.tag,tuple(sorted(e.attrib)),tuple(sorted({ch.tag for ch in e})))] += 1
+        print("Structural signatures",name,dict(signatures))
+        for tag in ("pos","inflection","class","tag","streitberg","lemma","entry","xref"):
+            examples = [dict(e.attrib) for e in roots[name].iter(tag) if e.attrib][:3]
+            if examples:
+                print("Attribute examples",name,tag,examples)
     tokens = {}
     segments = {}
     counts = Counter()
