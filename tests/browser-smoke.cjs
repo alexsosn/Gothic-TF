@@ -59,6 +59,12 @@ const fs=require("node:fs/promises");
   if(found)break;
  }
  assert.ok(found,"expected at least one bidirectional word alignment in Mark 1");
+ await page.setViewportSize({width:390,height:844});
+ await page.locator(".verse-pair .gothic-token").first().click();
+ assert.ok(await page.locator("#inspector").isVisible());
+ assert.ok(await page.locator("#word-overview strong").count());
+ await page.locator("#inspector-close").click();
+ assert.equal(await page.locator("#inspector").isVisible(),false);
  assert.deepEqual(errors,[]);
  console.log("Chromium end-to-end passed:",status,"TSV rows",lines.length);
  }finally{await browser.close();}
