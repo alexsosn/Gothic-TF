@@ -40,7 +40,7 @@ const ParallelReader=(()=>{
   }
   if(!greek){notice.textContent=hits?hits.size+" matching token(s)":"Select a word.";return;}
   if(!key){rt.textContent="No canonical Greek verse.";ready=true;return;}
-  Promise.all([alignmentData(),morphData()]).then(([a,m])=>{
+  Promise.all([alignmentData(b),morphData(greekBooks[b])]).then(([a,m])=>{
    if(!card.isConnected)return;
    words=m.get(key)||[];rt.replaceChildren();
    const context=a.verses[key]||[];
