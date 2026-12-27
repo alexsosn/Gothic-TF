@@ -1,0 +1,45 @@
+name: Published native TF compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/remote-native.yml, app/**]
+permissions:
+  contents: read
+jobs:
+  remote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [default, ud-1.0]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'text-fabric[github]==13.1.0' 'PyGithub==2.5.0'
+      - name: Load published app without a checkout or pre-existing cache
+        env:
+          GHPERS: ${{ github.token }}
+          EDITION: ${{ matrix.edition }}
+        run: |
+          export HOME="$(mktemp -d)"
+          cd "$HOME"
+          python - <<'PY'
+          import os
+          from tf.app import use
+          edition=os.environ["EDITION"]
+          kwargs={} if edition=="default" else {"version":edition}
+          app=use("alexsosn/Gothic-TF",silent="deep",**kwargs)
+          assert app and app.api, edition
+          api=app.api
+          print("Loaded edition:",edition,api.F.otype.all)
+          assert len(api.F.otype.s("book"))==17
+          assert len(api.F.otype.s("word"))==55336
+          verse=api.T.nodeFromSection(("MARK",1,1))
+          assert isinstance(verse,int),verse
+          assert api.L.d(verse,otype="word")
+          assert api.S.search("word upos=VERB",silent="deep")
+          print("Remote native TF smoke passed",edition)
+          PY
