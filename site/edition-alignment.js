@@ -1,6 +1,6 @@
 "use strict";
 (function(root){
- const normalize=s=>String(s??"").toLowerCase().replace(/ς/g,"σ").normalize("NFD").replace(/[^\p{L}]/gu,"");
+ const normalize=s=>String(s??"").normalize("NFD").toLowerCase().replace(/ς/g,"σ").replace(/\u0345/g,"ι").replace(/\u03d0/g,"β").replace(/\u03d1/g,"θ").replace(/\u03d5/g,"φ").replace(/\u03d6/g,"π").replace(/\u03f0/g,"κ").replace(/\u03f1/g,"ρ").replace(/\u03f5/g,"ε").replace(/[^\p{L}]/gu,"");
  function candidates(left,right){
   const a=left.map(normalize),b=right.map(normalize),n=a.length,m=b.length;
   const p=Array.from({length:n+1},()=>Array(m+1).fill(0)),q=Array.from({length:n+1},()=>Array(m+1).fill(0));
