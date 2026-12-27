@@ -1,0 +1,12757 @@
+@node
+@language=got
+@license=CC BY-NC-SA 3.0
+@source=https://raw.githubusercontent.com/UniversalDependencies/UD_Gothic-PROIEL/c51bc78b73ecea95bd4569a904544ce660636446/
+@valueType=str
+@writtenBy=Text-Fabric
+@dateWritten=2026-12-27T02:47:06+00:00Z
+
+5	Act
+12	Act
+19	Act
+24	Act
+31	Act
+33	Act
+Act
+39	Act
+Act
+42	Act
+45	Act
+49	Act
+59	Act
+64	Act
+68	Act
+74	Act
+78	Pass
+84	Act
+86	Act
+90	Pass
+94	Act
+100	Act
+110	Act
+114	Act
+116	Pass
+Act
+121	Act
+124	Act
+126	Act
+130	Act
+139	Act
+143	Act
+148	Act
+152	Act
+155	Act
+161	Act
+168	Act
+172	Act
+176	Act
+185	Act
+187	Act
+192	Act
+Act
+197	Act
+199	Act
+205	Act
+212	Act
+221	Act
+226	Pass
+228	Act
+231	Act
+234	Act
+238	Act
+240	Pass
+Act
+243	Act
+246	Act
+251	Act
+254	Act
+257	Act
+268	Act
+270	Act
+273	Act
+277	Act
+281	Act
+290	Act
+298	Act
+300	Act
+303	Act
+307	Act
+311	Act
+320	Act
+323	Pass
+326	Act
+330	Act
+332	Act
+338	Act
+343	Act
+349	Act
+351	Act
+355	Pass
+Act
+Act
+359	Act
+361	Pass
+Act
+366	Act
+368	Act
+374	Act
+377	Pass
+384	Act
+391	Act
+399	Act
+407	Act
+410	Act
+416	Act
+Act
+433	Act
+Act
+436	Pass
+Act
+447	Act
+450	Act
+458	Act
+463	Act
+470	Act
+477	Act
+Act
+486	Act
+489	Act
+494	Act
+496	Act
+499	Act
+502	Act
+505	Act
+Act
+508	Pass
+Act
+Act
+514	Act
+519	Act
+521	Act
+524	Act
+526	Act
+529	Act
+531	Act
+534	Act
+537	Act
+540	Act
+550	Act
+556	Act
+564	Act
+566	Act
+571	Act
+578	Act
+581	Act
+588	Act
+594	Act
+Act
+606	Act
+Act
+611	Act
+616	Act
+621	Act
+630	Act
+633	Act
+639	Act
+646	Pass
+650	Act
+652	Act
+657	Act
+660	Act
+664	Act
+668	Act
+678	Act
+681	Act
+687	Act
+689	Act
+694	Act
+697	Act
+701	Act
+707	Act
+Act
+710	Pass
+715	Act
+Act
+721	Act
+724	Act
+735	Act
+738	Act
+742	Act
+746	Act
+750	Act
+757	Pass
+759	Act
+762	Act
+768	Act
+771	Act
+775	Act
+782	Act
+785	Act
+788	Act
+801	Act
+806	Act
+810	Act
+814	Act
+820	Act
+825	Act
+832	Act
+843	Act
+847	Act
+858	Act
+866	Act
+871	Act
+873	Act
+878	Act
+883	Pass
+885	Act
+887	Act
+890	Act
+895	Act
+Act
+902	Act
+905	Pass
+907	Act
+918	Act
+921	Act
+924	Act
+933	Act
+937	Act
+939	Act
+941	Act
+951	Act
+956	Act
+958	Act
+961	Act
+965	Act
+971	Act
+978	Act
+983	Act
+989	Act
+994	Act
+1002	Act
+1009	Act
+1012	Act
+1015	Act
+1019	Act
+1022	Act
+1025	Act
+1027	Act
+1029	Act
+1033	Act
+1036	Act
+1040	Act
+1043	Act
+1048	Act
+1052	Act
+1057	Act
+1063	Act
+1065	Act
+1067	Act
+1076	Act
+1082	Act
+1087	Act
+Act
+Act
+1099	Act
+Act
+1104	Act
+1106	Act
+1108	Act
+Act
+1120	Act
+1132	Act
+1137	Pass
+1140	Act
+1145	Act
+1147	Act
+1149	Act
+1151	Act
+1154	Act
+1157	Act
+1162	Act
+Act
+1172	Act
+1175	Act
+1179	Act
+1190	Act
+1195	Act
+1197	Act
+1205	Pass
+1208	Act
+1213	Act
+1215	Act
+1217	Act
+1223	Act
+1231	Act
+1233	Act
+1237	Act
+1240	Act
+1254	Act
+1261	Act
+1263	Act
+1268	Act
+1274	Act
+1278	Act
+1281	Pass
+1285	Pass
+1290	Act
+1295	Act
+1299	Act
+1305	Act
+1313	Act
+1323	Act
+1328	Act
+1334	Act
+1337	Act
+1340	Act
+1344	Act
+1348	Act
+1353	Act
+1357	Act
+1359	Act
+1364	Act
+1370	Act
+1374	Act
+1377	Act
+1380	Act
+1387	Act
+1389	Pass
+Act
+1396	Act
+1401	Act
+1403	Pass
+1407	Act
+1413	Act
+1417	Act
+1420	Act
+1423	Act
+1428	Act
+1430	Act
+1435	Act
+1437	Act
+1441	Act
+1446	Act
+1448	Act
+1452	Act
+1459	Act
+1463	Act
+1472	Act
+Act
+Act
+1476	Act
+1479	Act
+Act
+1482	Act
+1484	Act
+1486	Act
+1488	Act
+1492	Act
+1496	Act
+Act
+1500	Act
+1503	Act
+1507	Act
+1509	Act
+1512	Act
+1515	Act
+1518	Act
+1527	Act
+1531	Act
+1534	Act
+1537	Act
+1541	Act
+1546	Pass
+1548	Act
+1553	Act
+Act
+1557	Act
+1560	Act
+1563	Act
+1569	Act
+1572	Act
+1575	Act
+1583	Act
+Act
+1591	Act
+1593	Act
+1598	Act
+1601	Act
+1603	Act
+1606	Act
+1608	Act
+Act
+1612	Act
+1614	Act
+1617	Act
+1619	Act
+1626	Act
+1628	Act
+1636	Act
+1638	Act
+1652	Pass
+1658	Act
+1664	Act
+1668	Act
+1671	Act
+Act
+1675	Act
+1683	Act
+1689	Act
+1692	Act
+1696	Act
+1700	Act
+1705	Act
+1707	Act
+1712	Pass
+Act
+1719	Act
+1727	Act
+Act
+1730	Act
+1732	Pass
+1736	Act
+1740	Act
+1743	Act
+Act
+1751	Act
+Act
+1757	Act
+1760	Act
+1764	Act
+1768	Act
+1770	Act
+1776	Act
+1785	Act
+1789	Act
+1795	Act
+1799	Act
+1802	Act
+1804	Act
+1809	Act
+1812	Act
+1816	Act
+1819	Act
+1823	Act
+1827	Act
+1835	Act
+1841	Pass
+Act
+1847	Act
+1849	Act
+1852	Act
+1854	Act
+1856	Act
+1858	Act
+1860	Act
+1865	Act
+1867	Act
+1869	Act
+Act
+1875	Act
+1881	Act
+Act
+1884	Act
+1891	Act
+1894	Act
+1901	Act
+1907	Act
+1912	Act
+1914	Act
+1921	Act
+Act
+1930	Act
+1934	Act
+1936	Act
+1944	Pass
+1948	Act
+1950	Act
+1952	Act
+1954	Act
+1956	Act
+1962	Act
+1965	Act
+1968	Act
+Act
+1976	Act
+1986	Act
+1991	Act
+Act
+1994	Act
+Act
+2007	Act
+2011	Act
+2013	Act
+2015	Act
+2020	Act
+2023	Act
+2025	Act
+2030	Act
+2036	Act
+2038	Act
+2042	Act
+2046	Act
+2049	Pass
+2057	Act
+2062	Act
+2064	Act
+2069	Act
+2072	Act
+2078	Act
+2081	Act
+Pass
+2086	Act
+Act
+2089	Act
+2092	Act
+2095	Act
+2101	Act
+2103	Act
+Act
+2109	Act
+2114	Act
+2119	Act
+Act
+2124	Act
+2127	Act
+Act
+2130	Act
+2133	Act
+2138	Act
+2141	Act
+2143	Act
+2147	Pass
+2149	Act
+2152	Act
+2156	Act
+Act
+2161	Act
+2164	Act
+2173	Act
+Act
+2180	Act
+2182	Act
+2192	Act
+2198	Act
+Act
+2203	Act
+2209	Act
+2211	Act
+2213	Act
+2219	Act
+Act
+2224	Act
+2226	Act
+2228	Act
+2231	Act
+2236	Act
+2243	Act
+2245	Act
+2250	Act
+2253	Act
+2260	Act
+2263	Act
+2266	Pass
+2273	Act
+2277	Act
+2286	Act
+2294	Act
+2297	Act
+2307	Act
+2310	Act
+2312	Act
+2320	Pass
+2322	Act
+2326	Act
+2333	Act
+Act
+2336	Act
+2339	Act
+Act
+2346	Act
+2350	Act
+2352	Act
+2354	Act
+2363	Act
+2366	Act
+2368	Act
+2372	Act
+2379	Act
+2382	Act
+2385	Act
+2388	Act
+2390	Act
+Act
+2396	Act
+2399	Act
+2407	Act
+2414	Act
+2418	Act
+Act
+2422	Act
+2425	Act
+2429	Act
+2431	Act
+2435	Pass
+Act
+2439	Act
+2441	Act
+2445	Act
+2449	Act
+2457	Act
+2460	Act
+2465	Act
+2467	Act
+Act
+2472	Act
+2476	Act
+2481	Act
+2484	Act
+2487	Act
+2489	Act
+Act
+2496	Act
+2499	Act
+2503	Act
+2506	Act
+2510	Act
+2513	Act
+Act
+2518	Act
+2521	Act
+Act
+2530	Act
+2533	Act
+2540	Pass
+Act
+2543	Act
+2547	Act
+2549	Act
+2553	Pass
+Act
+2559	Act
+2563	Act
+2566	Act
+2572	Act
+2577	Act
+2581	Act
+2587	Act
+2591	Act
+2595	Act
+Pass
+2598	Pass
+2602	Act
+2605	Act
+2615	Act
+2620	Act
+2626	Act
+2632	Act
+2637	Act
+2641	Act
+2645	Act
+2649	Act
+2658	Act
+2661	Act
+2673	Act
+2684	Act
+Pass
+2688	Pass
+2693	Pass
+2695	Act
+2699	Act
+2706	Act
+Act
+2714	Pass
+2719	Act
+2732	Pass
+Act
+2736	Act
+2740	Act
+2745	Act
+2750	Act
+2761	Act
+2765	Act
+2770	Act
+2782	Act
+2784	Act
+2786	Act
+Act
+2792	Act
+Act
+2797	Act
+2799	Act
+2820	Act
+2826	Act
+2831	Act
+2837	Act
+2843	Act
+2847	Act
+2850	Act
+2854	Act
+2857	Act
+2861	Act
+2866	Act
+2869	Act
+2872	Act
+2876	Act
+Act
+2879	Act
+2882	Act
+2889	Act
+2892	Act
+2899	Act
+2902	Act
+2914	Act
+2918	Act
+2922	Act
+2924	Act
+2926	Act
+2931	Act
+2935	Act
+2937	Act
+2943	Act
+2948	Act
+2952	Act
+2957	Act
+2959	Act
+2963	Act
+2965	Act
+2967	Act
+2970	Act
+Act
+2974	Act
+2976	Act
+2978	Act
+2981	Act
+2984	Act
+2987	Act
+2990	Act
+2993	Pass
+2996	Act
+3000	Pass
+3006	Act
+Act
+3009	Act
+3015	Act
+3018	Act
+3022	Pass
+3025	Act
+Act
+3030	Pass
+3034	Pass
+Act
+3039	Act
+3042	Act
+Act
+3046	Act
+3052	Act
+3056	Pass
+Act
+3060	Act
+3066	Act
+3072	Act
+3075	Act
+3082	Act
+3091	Act
+3099	Act
+3104	Pass
+3106	Act
+Act
+3116	Act
+3119	Act
+Act
+3122	Act
+3125	Act
+Act
+3128	Act
+3130	Act
+Act
+3134	Act
+3138	Act
+3140	Act
+3144	Act
+3148	Act
+Act
+3153	Act
+Act
+3157	Act
+Act
+3162	Act
+3164	Act
+3166	Act
+3168	Act
+Act
+3173	Act
+3175	Act
+3177	Act
+3189	Pass
+Act
+3196	Act
+Act
+3201	Act
+3208	Act
+3218	Act
+3226	Pass
+3235	Act
+3237	Act
+3243	Act
+3255	Pass
+3259	Act
+3264	Act
+3267	Pass
+3272	Act
+3277	Act
+3283	Act
+3293	Act
+3298	Act
+3301	Act
+3305	Act
+3310	Act
+3316	Act
+3320	Act
+3323	Act
+3327	Act
+3331	Act
+3338	Act
+3340	Act
+3346	Act
+3350	Pass
+3356	Pass
+3363	Act
+3366	Act
+3368	Act
+Pass
+Act
+3373	Act
+3376	Act
+3379	Act
+3384	Act
+3392	Act
+3395	Act
+3398	Act
+3402	Act
+3405	Pass
+3417	Act
+3420	Act
+3422	Act
+3424	Act
+3429	Act
+3435	Act
+3437	Act
+3449	Act
+3451	Act
+3456	Act
+3459	Act
+3465	Act
+3470	Pass
+3472	Act
+3474	Act
+3478	Act
+3484	Act
+3487	Act
+Act
+3491	Act
+3493	Act
+3498	Act
+3504	Act
+Act
+Act
+3510	Act
+3512	Act
+3517	Act
+3521	Act
+3525	Act
+3528	Act
+3534	Act
+Act
+3540	Act
+3544	Act
+3550	Act
+3557	Act
+3560	Act
+3563	Act
+3569	Act
+3571	Act
+Act
+3579	Act
+3584	Act
+3589	Act
+3591	Act
+Act
+3594	Act
+3597	Act
+3601	Act
+3605	Pass
+3614	Act
+3617	Act
+3619	Act
+3624	Pass
+3626	Act
+3636	Act
+3639	Act
+3641	Act
+3643	Act
+3649	Act
+3652	Act
+3657	Pass
+Act
+Act
+Act
+3668	Act
+3671	Act
+3676	Act
+3678	Act
+3683	Act
+3685	Act
+Act
+3691	Act
+3694	Act
+3696	Pass
+Act
+Act
+3705	Act
+3708	Act
+Act
+3716	Act
+3720	Pass
+Act
+3730	Act
+3732	Pass
+3736	Act
+3738	Act
+3744	Pass
+3746	Act
+3751	Act
+3757	Act
+3762	Act
+3766	Act
+3771	Act
+3775	Act
+3777	Act
+3781	Act
+3784	Pass
+Act
+3793	Act
+3795	Act
+3800	Act
+3805	Act
+3808	Act
+3815	Act
+3824	Act
+3827	Act
+3833	Act
+Act
+3838	Pass
+Pass
+3841	Pass
+3844	Act
+3848	Act
+3850	Act
+3856	Pass
+3858	Act
+3863	Act
+3865	Act
+3870	Act
+3875	Act
+3883	Act
+Act
+3890	Act
+3892	Act
+3895	Act
+3899	Act
+3901	Act
+3905	Act
+3913	Pass
+3915	Act
+3921	Act
+3934	Act
+3938	Act
+3949	Act
+3951	Act
+3956	Act
+Act
+Act
+3961	Act
+3965	Act
+3970	Act
+3972	Act
+3975	Act
+3978	Act
+3983	Act
+Act
+3986	Act
+Act
+3990	Act
+3995	Act
+3998	Act
+4004	Act
+4012	Act
+4015	Act
+4018	Act
+4023	Act
+4025	Act
+4027	Act
+4033	Act
+4039	Act
+4048	Act
+4050	Act
+4055	Pass
+Act
+4058	Act
+4063	Act
+4065	Act
+4072	Act
+4074	Act
+4079	Act
+4083	Act
+4101	Act
+Act
+4113	Act
+4116	Act
+4119	Act
+4125	Act
+Act
+4130	Act
+4134	Act
+4139	Act
+4146	Act
+4150	Act
+4156	Act
+Act
+4167	Act
+4175	Act
+4178	Act
+4185	Act
+4187	Act
+4190	Act
+Act
+4193	Act
+4197	Act
+Act
+4200	Act
+4209	Act
+4213	Act
+4216	Act
+4219	Act
+4223	Act
+4230	Act
+4233	Act
+4235	Act
+Act
+4239	Act
+4242	Act
+Act
+4246	Act
+4251	Act
+4259	Pass
+Act
+4266	Act
+4272	Act
+4278	Act
+4281	Act
+4285	Act
+4289	Act
+4295	Act
+4302	Act
+4310	Pass
+Act
+4318	Act
+4321	Act
+4325	Pass
+4335	Act
+4341	Act
+Act
+Act
+4352	Act
+4354	Act
+Act
+4361	Act
+4367	Act
+4373	Act
+4377	Act
+4383	Pass
+Act
+4391	Act
+4395	Act
+Pass
+4402	Act
+4407	Act
+4411	Act
+4419	Act
+4425	Act
+4429	Act
+4436	Pass
+4440	Act
+4445	Act
+4450	Pass
+Act
+4453	Act
+4457	Act
+4461	Act
+4463	Act
+4467	Act
+4471	Act
+4473	Act
+4477	Act
+4481	Act
+4489	Act
+4493	Act
+4497	Act
+4500	Act
+4504	Act
+4506	Act
+4511	Act
+4515	Act
+4520	Act
+4523	Act
+4535	Act
+4539	Act
+4542	Act
+4551	Act
+4555	Act
+4562	Act
+4565	Act
+4569	Act
+4575	Act
+Act
+4580	Act
+4587	Act
+4597	Act
+Act
+Act
+4606	Act
+Act
+4609	Act
+4613	Act
+4618	Act
+4621	Act
+Act
+4624	Act
+4631	Act
+4637	Act
+4640	Act
+4644	Act
+4646	Act
+4648	Act
+4652	Act
+4654	Act
+4668	Act
+4670	Act
+4672	Act
+4686	Act
+Act
+4700	Act
+4705	Act
+4710	Act
+Act
+4713	Act
+4717	Act
+4723	Act
+4727	Pass
+4729	Act
+4731	Act
+4737	Act
+4740	Act
+4745	Pass
+Act
+4750	Act
+4753	Act
+4759	Act
+4762	Act
+Act
+4767	Act
+4772	Act
+Act
+4775	Act
+4781	Act
+4784	Act
+4792	Act
+4794	Act
+4800	Act
+4802	Act
+4805	Act
+4815	Act
+4818	Act
+4820	Act
+Act
+4830	Act
+4832	Act
+4836	Act
+Act
+4841	Act
+4843	Act
+4848	Act
+Act
+4851	Act
+4854	Act
+Act
+4858	Act
+4861	Act
+4863	Act
+Act
+4868	Act
+4874	Act
+4879	Act
+4881	Act
+4884	Act
+4887	Act
+4890	Act
+4894	Act
+4897	Act
+4900	Act
+4903	Act
+4908	Act
+4915	Act
+Act
+Act
+4920	Act
+4927	Act
+4931	Act
+4937	Act
+4939	Act
+4944	Act
+4951	Act
+4955	Act
+4958	Act
+4963	Act
+4968	Act
+4972	Act
+4976	Act
+Pass
+4982	Act
+4984	Act
+4988	Act
+4991	Act
+4994	Act
+Act
+5000	Act
+5003	Act
+5008	Act
+5013	Pass
+5017	Act
+5024	Act
+5026	Act
+5034	Act
+5037	Act
+Act
+5045	Act
+5052	Act
+5054	Act
+5058	Act
+5064	Act
+5067	Act
+5070	Pass
+5075	Act
+Act
+5078	Act
+5083	Act
+5086	Act
+5089	Act
+5094	Act
+5096	Act
+5101	Act
+Act
+Act
+5109	Act
+5114	Act
+5117	Act
+5119	Act
+5124	Act
+5127	Act
+Act
+5130	Act
+5135	Act
+5137	Act
+5144	Act
+5148	Act
+5151	Act
+Act
+5156	Act
+5160	Act
+5163	Act
+5167	Act
+Act
+5172	Act
+5175	Act
+5184	Act
+5189	Act
+5193	Act
+5201	Act
+5203	Act
+5209	Act
+5215	Act
+5221	Act
+5223	Act
+5225	Act
+5227	Act
+5231	Act
+5237	Act
+5239	Act
+Act
+5245	Act
+5250	Act
+5252	Act
+5254	Act
+5262	Act
+5268	Act
+5270	Act
+5274	Act
+5281	Act
+5283	Act
+5290	Act
+5293	Act
+Act
+5296	Act
+5299	Pass
+5306	Act
+5315	Act
+5320	Act
+5331	Act
+5334	Act
+5342	Act
+5350	Act
+5354	Act
+5361	Act
+5363	Act
+Act
+5371	Act
+5374	Act
+Act
+5379	Act
+5384	Act
+5390	Pass
+Act
+5394	Act
+5398	Act
+5401	Act
+5404	Act
+5407	Act
+5414	Act
+5424	Act
+5427	Pass
+Act
+Act
+5434	Act
+5439	Act
+5441	Act
+5446	Act
+Pass
+5455	Act
+5463	Act
+5468	Act
+5471	Pass
+Act
+5475	Act
+5477	Act
+5481	Act
+5484	Act
+5489	Pass
+Act
+5492	Act
+5496	Act
+5499	Pass
+5501	Act
+5505	Act
+5508	Act
+5510	Act
+5512	Act
+5515	Act
+5517	Act
+5526	Act
+5530	Act
+5535	Act
+5537	Act
+5543	Act
+5551	Act
+5556	Act
+5559	Act
+5570	Act
+5593	Act
+5597	Act
+Act
+5602	Act
+5608	Pass
+Act
+5617	Act
+5621	Act
+5623	Act
+5628	Act
+5633	Act
+5641	Act
+Act
+5646	Act
+Act
+5650	Act
+5655	Act
+5660	Act
+5662	Act
+5666	Act
+5668	Act
+5671	Act
+5675	Act
+5678	Act
+5683	Act
+5685	Act
+5687	Act
+5690	Act
+5693	Act
+5696	Act
+5709	Act
+5714	Act
+5742	Act
+5745	Act
+5749	Act
+5755	Act
+5758	Act
+5760	Act
+5766	Act
+Act
+5769	Act
+5772	Pass
+Act
+5779	Act
+Act
+5783	Act
+5790	Act
+5794	Act
+5798	Act
+5802	Act
+5805	Act
+5811	Pass
+5813	Act
+Act
+5823	Pass
+5825	Act
+Act
+5833	Act
+5838	Pass
+Act
+5841	Act
+Act
+5845	Act
+5848	Act
+5851	Act
+5855	Act
+5860	Act
+5866	Act
+5868	Act
+5872	Pass
+5882	Act
+5885	Act
+5889	Act
+5894	Act
+5898	Act
+5901	Act
+5903	Act
+5912	Act
+Act
+5916	Act
+5919	Act
+5923	Act
+5937	Act
+5940	Act
+5942	Act
+5944	Act
+5953	Act
+5958	Act
+Act
+5969	Act
+5980	Act
+5983	Act
+Act
+5988	Act
+5996	Act
+5999	Act
+6010	Act
+6012	Act
+6018	Act
+6023	Act
+6025	Act
+6027	Act
+6029	Act
+6033	Act
+6035	Act
+6038	Act
+6042	Act
+6045	Act
+6050	Act
+6055	Act
+6060	Act
+6064	Act
+6070	Act
+Act
+6075	Act
+6077	Act
+6080	Act
+6084	Act
+6088	Act
+6093	Act
+6096	Act
+6101	Act
+6103	Act
+6105	Act
+6107	Act
+6117	Act
+6119	Act
+6121	Act
+Act
+6125	Act
+6127	Act
+6138	Act
+6141	Pass
+Act
+Act
+6154	Act
+6156	Act
+Act
+6160	Act
+6162	Act
+Act
+6166	Act
+6169	Act
+6172	Pass
+6176	Act
+6180	Act
+6188	Act
+6190	Act
+6192	Act
+6197	Act
+6199	Pass
+6204	Act
+6207	Act
+6210	Act
+6213	Pass
+6219	Act
+6224	Pass
+6227	Act
+6233	Act
+6237	Act
+6243	Act
+6246	Act
+6254	Pass
+6257	Act
+6261	Pass
+6264	Act
+6278	Act
+Act
+6284	Act
+6287	Act
+6293	Pass
+6295	Act
+6299	Act
+6302	Act
+6312	Act
+6317	Act
+6322	Pass
+6330	Pass
+6333	Act
+6338	Pass
+6340	Act
+6345	Act
+6348	Act
+6350	Act
+Act
+6353	Act
+6356	Act
+6358	Act
+6362	Act
+Pass
+6366	Pass
+6369	Act
+6373	Act
+Pass
+6379	Act
+6382	Act
+Pass
+6386	Act
+6388	Act
+6394	Act
+6399	Act
+6401	Act
+6408	Act
+6410	Act
+6413	Act
+6419	Act
+6432	Pass
+6435	Act
+6438	Act
+6441	Act
+6443	Act
+6450	Act
+6457	Pass
+6463	Act
+6469	Pass
+Act
+6472	Act
+6477	Act
+6481	Act
+6487	Act
+6492	Act
+6498	Act
+Act
+6504	Act
+6510	Act
+6513	Act
+6522	Pass
+Act
+6527	Act
+6530	Act
+6533	Act
+6540	Act
+6544	Act
+6550	Act
+6556	Act
+6558	Act
+6564	Act
+6566	Act
+6569	Act
+6577	Act
+6579	Act
+Act
+6583	Act
+6587	Act
+6591	Act
+6594	Act
+Act
+6597	Act
+6602	Act
+6607	Act
+6610	Act
+6615	Act
+6622	Act
+6628	Act
+6631	Act
+6638	Act
+6643	Act
+6653	Act
+6661	Act
+6663	Act
+6670	Pass
+6674	Pass
+Act
+6677	Act
+6687	Act
+6691	Act
+6693	Act
+6704	Act
+Act
+6707	Act
+6710	Act
+6714	Act
+6716	Act
+6719	Act
+6722	Act
+6733	Act
+6736	Act
+6738	Act
+6745	Act
+6751	Act
+6759	Act
+6761	Act
+6766	Act
+6770	Act
+6776	Pass
+6781	Act
+6786	Act
+Act
+6795	Act
+6797	Act
+6802	Act
+6806	Act
+6811	Act
+6818	Act
+6825	Act
+6830	Act
+6833	Act
+6835	Act
+6842	Act
+Act
+6845	Act
+6847	Pass
+6849	Act
+6853	Act
+6856	Act
+6858	Pass
+6860	Act
+6863	Act
+6866	Act
+6868	Act
+6871	Act
+6873	Act
+6882	Act
+Act
+6885	Act
+6890	Act
+6894	Act
+6897	Act
+6902	Act
+6905	Act
+6908	Act
+6911	Act
+6918	Act
+6924	Act
+6926	Act
+6929	Act
+6931	Act
+Act
+6937	Act
+6942	Act
+6944	Act
+6951	Act
+6958	Act
+6963	Act
+6970	Act
+6972	Act
+6977	Act
+6980	Act
+6985	Act
+6987	Act
+Act
+6993	Act
+6995	Act
+6997	Act
+7001	Act
+7007	Act
+7012	Act
+7020	Act
+7025	Act
+7031	Act
+7035	Act
+Act
+7039	Act
+7043	Act
+7047	Act
+7052	Act
+Act
+7056	Act
+7062	Act
+7066	Act
+7073	Act
+7081	Act
+Act
+7086	Act
+7089	Act
+7092	Act
+7097	Act
+7100	Act
+7103	Act
+7106	Act
+7108	Act
+Act
+7112	Act
+7116	Act
+7118	Act
+Act
+7121	Act
+7124	Act
+7126	Act
+7130	Act
+7137	Act
+7143	Act
+7145	Act
+7149	Act
+7157	Act
+Act
+7162	Act
+7166	Act
+7169	Act
+7175	Act
+7178	Pass
+Act
+7184	Act
+7186	Act
+7189	Act
+7194	Act
+7204	Act
+7210	Act
+7213	Act
+7215	Act
+7218	Act
+Act
+7223	Act
+7225	Act
+7229	Act
+7231	Act
+7233	Act
+7237	Act
+7239	Act
+7250	Act
+7253	Act
+7256	Act
+7258	Act
+7263	Act
+7270	Act
+Pass
+7275	Act
+Act
+7279	Act
+7283	Act
+Act
+7289	Act
+7293	Act
+7299	Act
+7302	Act
+7304	Act
+Act
+7307	Act
+7310	Act
+7315	Act
+7322	Act
+7324	Act
+7327	Act
+7330	Act
+Act
+Act
+7341	Pass
+7349	Act
+7352	Act
+7369	Act
+7376	Pass
+Act
+7380	Act
+7385	Act
+7401	Act
+7405	Act
+7410	Act
+Act
+7413	Act
+7418	Act
+7421	Act
+7423	Act
+7427	Act
+7429	Act
+7433	Act
+7439	Act
+7444	Act
+7463	Act
+7467	Act
+7472	Act
+7476	Act
+7478	Act
+7485	Act
+7488	Act
+7490	Act
+7492	Act
+7502	Act
+7505	Act
+7517	Act
+Act
+7520	Act
+7524	Act
+7526	Act
+7531	Act
+7533	Act
+7538	Act
+7542	Act
+7549	Act
+7552	Act
+7559	Act
+7562	Act
+7565	Act
+7568	Act
+7573	Act
+7576	Act
+7581	Act
+7584	Act
+7586	Act
+7593	Act
+Act
+7597	Act
+7609	Act
+Act
+7617	Pass
+Act
+7620	Act
+7627	Act
+7630	Act
+7632	Act
+7635	Act
+7638	Act
+7641	Act
+7648	Act
+7651	Act
+7654	Act
+7658	Act
+7660	Pass
+7669	Act
+7680	Act
+7685	Act
+7687	Act
+7691	Act
+Act
+7697	Act
+7701	Act
+7703	Act
+7706	Act
+7711	Act
+7713	Act
+7721	Act
+Act
+7727	Act
+7730	Act
+7734	Act
+7736	Act
+7742	Act
+Act
+Act
+7747	Act
+7753	Act
+7756	Pass
+7765	Act
+7767	Act
+7769	Act
+7772	Act
+7776	Act
+Act
+7782	Act
+Act
+7789	Act
+7796	Act
+7803	Act
+7808	Act
+7811	Act
+7813	Act
+7817	Act
+7822	Act
+7827	Act
+7834	Act
+7836	Act
+7838	Act
+7843	Act
+7845	Act
+7849	Act
+7854	Act
+Act
+7857	Act
+7860	Act
+7864	Act
+7874	Act
+7877	Act
+7884	Act
+7889	Act
+7891	Act
+7893	Act
+7902	Act
+7906	Act
+7914	Act
+Pass
+Act
+7925	Act
+7928	Act
+Act
+7937	Act
+7939	Act
+7942	Act
+7945	Act
+7947	Act
+7958	Act
+7970	Act
+7973	Act
+7977	Pass
+7979	Act
+7983	Act
+Act
+7989	Act
+7996	Pass
+Act
+8002	Act
+8007	Act
+8013	Act
+Act
+8018	Act
+8022	Act
+8024	Act
+8035	Act
+8037	Act
+8041	Act
+8046	Pass
+8048	Act
+8052	Act
+Act
+8062	Act
+8069	Pass
+8072	Act
+8074	Act
+8082	Act
+8088	Act
+8091	Act
+8095	Act
+8101	Act
+8108	Act
+8113	Act
+8115	Act
+8119	Act
+8121	Act
+8125	Act
+8128	Act
+8131	Act
+8135	Act
+8137	Act
+8140	Act
+8144	Act
+8146	Act
+8150	Act
+8152	Act
+Act
+8156	Act
+8162	Act
+8170	Act
+8177	Act
+8179	Act
+8184	Act
+8188	Act
+8190	Act
+8193	Act
+8203	Act
+Act
+8207	Act
+8214	Act
+8216	Act
+8225	Act
+8243	Act
+8245	Act
+8249	Act
+Act
+8257	Act
+8261	Act
+Act
+8266	Act
+Act
+Act
+8274	Act
+8278	Act
+Act
+8285	Act
+8288	Act
+8291	Act
+8296	Act
+Act
+8301	Act
+8305	Act
+8308	Act
+8318	Act
+8323	Act
+8329	Act
+Act
+8336	Act
+8340	Act
+8342	Pass
+8346	Act
+8351	Act
+8357	Act
+8366	Act
+8372	Act
+8375	Act
+8379	Act
+8384	Act
+8391	Act
+Act
+8396	Act
+8399	Act
+8401	Act
+8406	Act
+Act
+8410	Act
+8414	Act
+8419	Act
+8422	Act
+8427	Act
+8432	Act
+8436	Act
+8439	Act
+Act
+8443	Act
+8446	Act
+Act
+8449	Act
+Act
+8460	Act
+8463	Act
+8465	Act
+Act
+8468	Act
+8472	Act
+8482	Act
+8485	Act
+8487	Act
+8490	Act
+8496	Act
+8503	Act
+8505	Act
+8511	Act
+8513	Act
+8518	Act
+8522	Act
+8526	Act
+8529	Act
+8532	Act
+8536	Act
+8541	Act
+Act
+8544	Act
+8548	Act
+8551	Act
+8556	Act
+8561	Act
+Act
+8564	Act
+8567	Act
+8571	Act
+8573	Act
+8578	Act
+8582	Act
+8587	Act
+8590	Act
+8598	Act
+8603	Act
+8606	Act
+Act
+8609	Act
+8615	Act
+8618	Act
+8621	Act
+8626	Act
+8628	Act
+8631	Pass
+8636	Act
+8638	Act
+8642	Act
+8646	Act
+Act
+8654	Act
+8660	Act
+8662	Act
+8664	Act
+8668	Act
+8672	Act
+8674	Act
+8676	Act
+8680	Act
+8684	Act
+8687	Act
+8689	Act
+8692	Act
+8696	Act
+8698	Act
+8701	Act
+8703	Act
+8706	Act
+8711	Act
+8719	Act
+Act
+8736	Act
+8739	Act
+8742	Act
+8748	Act
+8750	Act
+8754	Act
+8759	Act
+8763	Act
+8765	Act
+8769	Act
+8774	Act
+8778	Act
+8782	Act
+8784	Act
+8788	Act
+Act
+Act
+8795	Act
+Act
+8799	Act
+8806	Act
+8808	Act
+8811	Pass
+Act
+8814	Act
+8818	Act
+8823	Act
+8828	Act
+8831	Act
+8836	Act
+8849	Act
+8852	Act
+8857	Act
+8859	Act
+8862	Act
+8876	Act
+8883	Act
+Act
+Act
+8888	Act
+8892	Act
+8895	Act
+8900	Act
+8904	Act
+Act
+8908	Act
+8912	Act
+8914	Act
+Pass
+Act
+8927	Act
+8932	Act
+8937	Act
+8939	Act
+8942	Act
+Act
+8947	Act
+8950	Act
+8954	Act
+8956	Act
+Act
+8963	Act
+8970	Act
+8976	Act
+8980	Act
+8983	Act
+Act
+8988	Act
+8992	Act
+8996	Act
+8999	Act
+Act
+9004	Act
+9013	Act
+9017	Act
+9020	Act
+9025	Act
+9031	Act
+9038	Act
+9047	Act
+9049	Pass
+9053	Act
+9057	Act
+9067	Act
+9071	Act
+9074	Act
+9078	Act
+9082	Act
+9085	Act
+9088	Pass
+9095	Act
+9103	Act
+9111	Act
+9119	Act
+Act
+9130	Act
+Act
+9133	Pass
+Act
+9140	Act
+Act
+9145	Act
+9147	Act
+9152	Act
+9155	Act
+9157	Act
+9170	Act
+9172	Act
+Act
+9175	Pass
+9177	Act
+9179	Act
+9182	Act
+9188	Act
+9194	Act
+9197	Act
+9201	Act
+9209	Act
+9214	Act
+9219	Act
+9221	Act
+9228	Act
+9232	Act
+9236	Act
+9238	Act
+9242	Act
+9244	Act
+9246	Act
+9248	Act
+9253	Act
+Act
+9258	Act
+Act
+9264	Act
+9267	Act
+9271	Pass
+Act
+9278	Act
+9280	Pass
+Act
+9283	Act
+9288	Act
+9290	Act
+9295	Act
+9297	Pass
+Act
+9302	Act
+9305	Act
+9312	Act
+9319	Act
+9321	Act
+9323	Act
+Act
+9327	Act
+9331	Act
+9335	Act
+9340	Act
+9342	Act
+9347	Act
+9349	Act
+9354	Act
+Act
+9358	Act
+9360	Act
+9364	Act
+9366	Act
+9370	Act
+9374	Act
+9377	Act
+9379	Act
+9382	Act
+9387	Act
+9390	Act
+9392	Act
+9397	Act
+9402	Act
+9407	Act
+9410	Act
+9413	Act
+Act
+9416	Act
+9423	Act
+9426	Act
+9430	Act
+9439	Act
+9444	Act
+9448	Act
+Act
+9451	Act
+9456	Act
+9459	Act
+9464	Act
+Act
+9468	Act
+9475	Act
+Act
+Act
+9480	Act
+9485	Act
+9487	Act
+9491	Act
+9497	Act
+9502	Act
+Act
+9509	Act
+9513	Act
+9516	Act
+9518	Act
+9520	Act
+9525	Act
+9527	Act
+9530	Act
+9534	Act
+9537	Act
+9539	Act
+9545	Act
+9551	Act
+Act
+9555	Act
+9563	Act
+Act
+9572	Act
+Act
+9578	Act
+9581	Act
+9583	Act
+9587	Act
+9593	Pass
+9598	Act
+9601	Pass
+9604	Act
+9608	Act
+9612	Act
+9614	Act
+9616	Act
+9622	Pass
+Act
+9631	Act
+9634	Act
+9638	Act
+9641	Act
+9643	Act
+Act
+9648	Act
+9653	Act
+9655	Act
+Act
+9663	Act
+9665	Act
+9673	Act
+9675	Act
+9683	Act
+9688	Act
+9693	Act
+9696	Act
+9699	Act
+9701	Act
+9705	Act
+9707	Act
+9712	Act
+9716	Act
+9719	Act
+9723	Act
+9727	Act
+9729	Act
+9734	Act
+9736	Act
+9742	Act
+9744	Act
+9748	Act
+9753	Act
+9757	Act
+9766	Act
+9768	Act
+9772	Act
+9778	Act
+9783	Act
+9787	Act
+9791	Pass
+9797	Pass
+Act
+9803	Act
+9807	Act
+9811	Act
+9815	Act
+9819	Act
+Act
+9826	Act
+9831	Act
+9835	Act
+9840	Act
+9842	Act
+9846	Act
+Act
+9854	Act
+Act
+9861	Act
+9866	Act
+9870	Act
+9875	Act
+9877	Act
+9881	Act
+9883	Act
+9890	Act
+Act
+9899	Act
+9903	Act
+9907	Pass
+9912	Pass
+9918	Pass
+Act
+9921	Pass
+Act
+9928	Act
+9934	Act
+Act
+9942	Act
+9951	Act
+9953	Act
+9956	Act
+9958	Act
+9960	Pass
+9962	Act
+9965	Act
+Act
+9970	Act
+Act
+9974	Act
+9978	Act
+9980	Act
+9984	Act
+9986	Act
+9988	Act
+9990	Act
+9996	Act
+10007	Act
+10012	Act
+10020	Act
+10029	Act
+10037	Act
+10041	Act
+10051	Act
+10054	Act
+10059	Act
+10063	Act
+10065	Act
+10071	Act
+10075	Pass
+10077	Act
+10079	Act
+10084	Act
+10090	Act
+10092	Act
+10094	Act
+10097	Act
+10099	Act
+10102	Act
+10105	Act
+10110	Act
+10115	Act
+10119	Act
+10123	Act
+10130	Act
+10134	Act
+10136	Act
+10140	Act
+10143	Act
+10147	Act
+10150	Act
+Act
+10153	Act
+10157	Act
+10162	Act
+10165	Act
+10170	Act
+10180	Act
+10182	Act
+10184	Act
+10186	Act
+10188	Act
+10191	Act
+Act
+10199	Act
+Act
+10206	Act
+10212	Act
+10215	Act
+10218	Act
+10224	Act
+10226	Act
+Act
+10229	Act
+10231	Act
+10235	Act
+Act
+10238	Act
+10241	Act
+10247	Act
+10251	Act
+10253	Act
+10255	Act
+10259	Act
+10261	Act
+10269	Act
+10273	Act
+10277	Act
+10284	Act
+Act
+10290	Act
+10292	Act
+10298	Act
+10300	Act
+10305	Act
+10311	Act
+10315	Act
+Act
+10322	Act
+Act
+Act
+10328	Act
+10332	Act
+10340	Act
+10343	Act
+10346	Act
+10351	Act
+10354	Act
+10356	Act
+10359	Act
+10361	Act
+10365	Act
+10367	Act
+10391	Act
+10422	Act
+10428	Act
+10433	Act
+10437	Act
+Act
+10442	Act
+10444	Act
+10446	Act
+10448	Act
+10452	Act
+10454	Act
+10456	Act
+10458	Act
+10461	Act
+10467	Pass
+10473	Act
+10477	Act
+10481	Act
+10484	Act
+10487	Act
+10491	Act
+10496	Act
+10498	Act
+10507	Act
+10509	Act
+10513	Act
+Act
+10518	Act
+10521	Act
+Act
+10527	Act
+10530	Act
+10542	Act
+10548	Act
+10553	Act
+10555	Act
+Act
+10558	Act
+10562	Act
+10567	Pass
+10569	Pass
+10572	Act
+10575	Act
+10578	Act
+10587	Act
+Act
+10594	Pass
+Pass
+10599	Act
+10606	Act
+10609	Act
+10612	Pass
+Act
+10615	Act
+10618	Act
+Act
+10626	Act
+10628	Act
+10631	Act
+10634	Act
+Act
+10637	Act
+10643	Act
+10648	Act
+10654	Act
+Act
+10659	Act
+10664	Act
+10666	Act
+10668	Act
+10676	Act
+10680	Act
+10682	Act
+10689	Act
+10693	Act
+10707	Act
+10711	Act
+10713	Act
+10718	Act
+Act
+Act
+10722	Act
+10726	Act
+10729	Act
+10733	Act
+10738	Act
+10741	Act
+10744	Act
+10746	Act
+Act
+10750	Act
+10753	Act
+10756	Act
+10758	Act
+Act
+10763	Act
+10766	Act
+Act
+10771	Act
+Act
+10777	Act
+10779	Act
+10784	Act
+10789	Act
+10792	Act
+10797	Act
+10799	Act
+10803	Act
+10806	Act
+10811	Act
+10820	Act
+10825	Act
+10828	Act
+10836	Act
+10839	Act
+10841	Pass
+10848	Act
+Act
+10851	Act
+10856	Act
+10859	Act
+Act
+10864	Act
+10868	Act
+10870	Act
+10873	Act
+10875	Pass
+10882	Act
+10888	Act
+Act
+10893	Act
+Act
+10899	Act
+10903	Act
+10907	Act
+10910	Act
+10916	Act
+10922	Act
+10929	Act
+10934	Act
+10938	Act
+10943	Act
+10946	Act
+Act
+Act
+10950	Pass
+10952	Act
+10956	Pass
+10958	Act
+10970	Act
+10978	Act
+10983	Act
+10985	Act
+10994	Act
+10999	Act
+11001	Act
+11004	Act
+11006	Act
+11009	Act
+11014	Act
+11019	Act
+11026	Act
+11030	Act
+Act
+11041	Act
+11043	Act
+11048	Act
+11052	Act
+11056	Act
+Act
+11059	Act
+11061	Act
+11070	Act
+11072	Act
+11075	Act
+11078	Act
+11084	Act
+Act
+11090	Act
+11096	Pass
+Act
+11103	Pass
+11107	Act
+11114	Act
+11117	Act
+Act
+11124	Act
+11131	Act
+Act
+11140	Act
+Act
+11148	Act
+11150	Act
+11157	Act
+Act
+11160	Act
+11162	Act
+11165	Act
+11170	Act
+11173	Act
+11178	Act
+Act
+Act
+11182	Act
+11184	Act
+11188	Act
+Act
+Act
+11193	Act
+11203	Act
+11211	Act
+11219	Act
+11224	Act
+11231	Act
+11233	Act
+11244	Act
+11251	Act
+11257	Act
+11260	Act
+11263	Act
+Act
+11267	Act
+11274	Act
+11277	Act
+11283	Act
+11289	Act
+11294	Act
+11297	Act
+11301	Act
+11303	Act
+11306	Act
+11310	Act
+11313	Act
+11317	Act
+11323	Act
+11326	Act
+11330	Act
+Act
+11335	Act
+11337	Act
+11339	Act
+11345	Act
+11350	Act
+11352	Act
+11356	Act
+11358	Act
+11361	Act
+11365	Act
+11370	Act
+11373	Act
+11377	Act
+11380	Act
+11391	Act
+11397	Act
+11399	Act
+11401	Act
+11405	Act
+11413	Act
+11415	Act
+11417	Act
+Pass
+11421	Act
+11425	Act
+11430	Act
+11434	Act
+11439	Act
+11442	Act
+11448	Act
+11450	Act
+11457	Act
+11462	Act
+Act
+11467	Act
+11471	Act
+11475	Act
+11477	Act
+11479	Act
+11487	Act
+11491	Act
+11493	Act
+11497	Act
+11503	Pass
+Act
+11507	Act
+11511	Act
+11517	Act
+11520	Act
+11526	Act
+11528	Act
+11530	Act
+11533	Act
+11540	Act
+11542	Act
+11544	Act
+11546	Act
+11556	Act
+11560	Act
+Act
+11565	Act
+11568	Act
+11576	Act
+11585	Act
+Pass
+11588	Act
+11590	Act
+11594	Act
+11597	Act
+11600	Act
+11605	Act
+Act
+11610	Act
+11613	Act
+11615	Act
+11619	Act
+11627	Act
+11632	Act
+11634	Act
+11637	Act
+11646	Act
+11650	Act
+11655	Act
+11658	Act
+11660	Act
+11662	Act
+11665	Act
+11671	Act
+11673	Act
+11678	Act
+11680	Act
+11687	Act
+11693	Act
+11697	Act
+11700	Act
+11702	Act
+11706	Act
+11709	Act
+11713	Act
+11719	Act
+11726	Act
+11730	Act
+11738	Act
+11741	Act
+11746	Act
+11751	Act
+11753	Act
+11759	Act
+11761	Act
+11768	Act
+11772	Act
+11774	Pass
+11776	Act
+11786	Act
+11788	Act
+11796	Act
+11798	Act
+11800	Act
+11809	Act
+11818	Act
+11820	Act
+11824	Act
+11827	Act
+Act
+11832	Act
+Act
+11836	Act
+11842	Act
+11848	Act
+11855	Act
+11857	Act
+11887	Act
+11897	Act
+11899	Act
+11908	Act
+11911	Act
+11913	Act
+11920	Act
+11940	Act
+11946	Act
+11954	Act
+11958	Act
+Act
+11964	Act
+11971	Act
+11973	Act
+11975	Act
+11977	Act
+Act
+11982	Act
+11988	Act
+11993	Act
+11997	Act
+12002	Act
+12008	Act
+12017	Act
+12024	Act
+12029	Act
+12033	Act
+12039	Act
+12049	Act
+12054	Act
+12057	Act
+12062	Act
+12071	Act
+12077	Act
+12083	Act
+12087	Act
+12092	Act
+12098	Pass
+12100	Act
+Act
+12109	Act
+12117	Act
+12119	Act
+12124	Act
+12129	Act
+12132	Act
+12135	Pass
+12138	Act
+12140	Act
+12152	Act
+12156	Act
+12162	Act
+Act
+12169	Pass
+12172	Act
+12175	Act
+12185	Act
+12189	Act
+12191	Pass
+12205	Act
+12213	Act
+12215	Act
+12217	Act
+12220	Act
+12226	Act
+12228	Act
+Act
+12232	Act
+12237	Act
+Pass
+Act
+12243	Act
+12251	Act
+12254	Act
+12258	Act
+Act
+12263	Act
+12267	Act
+12274	Act
+12279	Act
+Act
+12283	Act
+12288	Act
+12290	Act
+12292	Act
+Act
+Act
+12300	Act
+12304	Pass
+12312	Act
+12314	Pass
+12324	Act
+12329	Act
+12334	Act
+Act
+12337	Act
+12340	Act
+12342	Act
+12346	Act
+12354	Act
+Act
+12362	Act
+12364	Act
+Act
+12367	Act
+12370	Act
+12374	Act
+12378	Act
+12383	Act
+12388	Act
+Act
+12394	Act
+Act
+12400	Act
+12402	Act
+12409	Act
+12413	Act
+12416	Pass
+12420	Act
+12423	Act
+12427	Pass
+12433	Act
+12436	Act
+12438	Act
+Act
+12445	Act
+Act
+12467	Act
+12471	Act
+12475	Act
+12477	Act
+12479	Act
+Act
+12483	Act
+12486	Act
+12488	Act
+12491	Act
+12495	Act
+12499	Act
+12504	Act
+12510	Act
+12512	Act
+12514	Act
+12519	Act
+12525	Act
+12527	Act
+12533	Act
+12538	Act
+12542	Act
+12547	Act
+12550	Act
+12554	Act
+12557	Act
+12559	Act
+12565	Act
+12568	Pass
+12573	Act
+12579	Act
+12583	Act
+12587	Act
+12593	Act
+12607	Act
+12611	Act
+12618	Act
+Act
+12623	Act
+12635	Act
+12640	Act
+12644	Act
+12648	Act
+12656	Act
+12659	Act
+12661	Act
+12664	Act
+12667	Act
+Act
+12672	Act
+12682	Act
+12687	Act
+12691	Act
+12697	Act
+12699	Act
+12701	Act
+12707	Act
+12710	Act
+12714	Act
+12719	Act
+12722	Act
+12726	Act
+12734	Act
+12737	Act
+12739	Act
+12745	Act
+12748	Act
+12756	Act
+12759	Act
+12762	Act
+12765	Act
+12771	Act
+12775	Act
+12778	Act
+12781	Act
+12783	Act
+12788	Act
+12792	Act
+12795	Act
+12798	Act
+12802	Act
+12805	Act
+12810	Act
+12817	Act
+12819	Act
+12821	Act
+12824	Act
+12831	Act
+12834	Act
+Act
+12837	Act
+12839	Act
+12842	Act
+12844	Act
+12849	Act
+12852	Act
+12855	Act
+Act
+12858	Act
+12862	Act
+12866	Act
+12872	Act
+Act
+12879	Act
+12883	Act
+12888	Act
+12891	Act
+Pass
+12894	Pass
+12897	Act
+12901	Act
+12906	Act
+12908	Act
+12913	Act
+12918	Act
+Act
+12922	Act
+12925	Act
+12934	Act
+12947	Act
+12949	Act
+12954	Act
+12958	Act
+12963	Act
+Act
+12968	Act
+12970	Act
+12979	Act
+12981	Act
+12983	Act
+12991	Act
+12997	Act
+12999	Act
+13005	Act
+13010	Act
+Act
+13015	Pass
+13021	Act
+Pass
+13027	Act
+13029	Act
+13032	Act
+Act
+13036	Act
+13040	Act
+13042	Act
+Act
+13045	Act
+13050	Act
+13055	Act
+13064	Act
+13070	Act
+13075	Act
+Act
+13081	Act
+13083	Act
+13085	Act
+13091	Act
+Act
+13096	Act
+13102	Act
+13106	Act
+Act
+13111	Act
+13114	Act
+Act
+13121	Act
+Act
+13124	Pass
+Act
+13128	Act
+13133	Act
+13136	Act
+13140	Act
+13144	Act
+13149	Act
+13151	Act
+Act
+13158	Act
+13163	Act
+13166	Act
+13168	Act
+13172	Act
+13174	Act
+13179	Act
+13184	Act
+13187	Act
+13190	Act
+13195	Act
+13203	Act
+13207	Act
+13213	Act
+Pass
+13218	Act
+13220	Act
+13227	Act
+13229	Act
+13231	Act
+13234	Act
+13240	Act
+Act
+13247	Act
+13250	Act
+13254	Pass
+13261	Act
+13273	Act
+13275	Pass
+13277	Act
+13281	Pass
+Act
+13285	Act
+Act
+13288	Act
+13292	Act
+13295	Act
+13302	Act
+13304	Act
+13308	Act
+13317	Act
+13325	Act
+13327	Act
+13332	Act
+Act
+13339	Act
+13345	Act
+13347	Act
+13350	Pass
+13352	Act
+13356	Act
+13360	Act
+13370	Act
+13374	Act
+13385	Act
+13387	Act
+Pass
+13392	Act
+Act
+Act
+13397	Act
+Act
+13402	Act
+13405	Act
+13408	Act
+13410	Act
+Act
+13413	Act
+Act
+13417	Act
+13422	Act
+13425	Act
+13429	Act
+13435	Act
+13440	Act
+13446	Act
+Act
+Act
+13455	Act
+13457	Act
+13462	Act
+13465	Act
+13481	Act
+13485	Act
+13488	Act
+13494	Act
+13502	Pass
+13504	Act
+13507	Act
+13510	Act
+13517	Act
+13520	Act
+13523	Act
+Act
+13529	Act
+13535	Act
+13539	Act
+13541	Act
+13544	Act
+13549	Act
+13551	Act
+13555	Act
+13560	Act
+13563	Act
+13565	Act
+13569	Act
+13574	Act
+Pass
+13579	Act
+13592	Act
+13594	Pass
+Act
+13597	Act
+13609	Act
+13612	Act
+Act
+13621	Act
+13626	Act
+13629	Act
+13634	Act
+13643	Act
+Act
+13646	Pass
+Act
+13650	Act
+13655	Act
+13659	Act
+13661	Act
+13664	Pass
+13668	Act
+13670	Act
+13673	Act
+13676	Act
+13679	Pass
+Act
+13685	Act
+13688	Act
+Act
+13698	Act
+13704	Act
+13706	Act
+13709	Act
+13713	Act
+Act
+13723	Act
+13726	Act
+13729	Act
+13735	Act
+13743	Act
+13747	Act
+Act
+13752	Act
+Act
+13755	Act
+13758	Act
+13760	Act
+13762	Pass
+Act
+13767	Act
+13774	Pass
+Act
+13779	Act
+13784	Act
+Act
+13790	Act
+13794	Act
+13797	Act
+13799	Act
+13806	Act
+13808	Pass
+13810	Act
+13812	Act
+13815	Act
+13820	Act
+13828	Act
+Pass
+Act
+13834	Act
+Pass
+13839	Act
+13841	Act
+13846	Act
+13848	Act
+13851	Act
+13856	Act
+13860	Act
+13864	Act
+13867	Act
+13875	Act
+13878	Pass
+Act
+13883	Act
+13889	Act
+Act
+13899	Act
+13902	Act
+13908	Act
+13917	Act
+13921	Act
+Act
+13926	Pass
+13931	Act
+13939	Act
+13942	Act
+13949	Act
+13952	Act
+13956	Act
+13960	Pass
+Act
+13964	Act
+13986	Act
+13994	Act
+14004	Act
+14008	Act
+14016	Act
+Act
+14020	Pass
+14034	Act
+14036	Act
+Act
+14044	Act
+14046	Act
+14050	Act
+14057	Act
+14063	Act
+14065	Act
+14068	Act
+14070	Act
+14077	Act
+14087	Act
+Act
+14099	Act
+14103	Pass
+14113	Act
+14120	Act
+14129	Act
+14139	Act
+14142	Pass
+14144	Act
+14150	Act
+14154	Act
+14164	Act
+14167	Act
+14171	Act
+14174	Act
+14179	Pass
+Act
+Act
+14185	Act
+14190	Act
+Act
+14194	Act
+Act
+14200	Act
+14205	Act
+14209	Pass
+14214	Act
+14216	Act
+14219	Act
+14221	Act
+14226	Act
+14229	Act
+14232	Act
+14234	Act
+14237	Act
+14242	Act
+Act
+14246	Act
+14249	Act
+14251	Act
+14255	Act
+14265	Act
+14270	Act
+14274	Act
+14278	Act
+14283	Act
+Act
+14294	Pass
+Act
+14304	Pass
+14323	Act
+14329	Act
+Pass
+14334	Act
+14342	Act
+Act
+14348	Act
+14351	Act
+14355	Act
+14360	Act
+14367	Act
+14371	Act
+14374	Act
+14379	Act
+14384	Pass
+14386	Act
+14395	Act
+14405	Act
+14407	Act
+14414	Act
+14419	Act
+14421	Act
+14424	Act
+14429	Act
+14435	Act
+14441	Pass
+14443	Pass
+14462	Act
+14465	Pass
+14468	Act
+14473	Act
+14477	Act
+14485	Act
+14490	Act
+14496	Act
+14504	Act
+14509	Act
+14512	Act
+14514	Act
+14518	Act
+14524	Act
+14529	Act
+14533	Act
+Pass
+14539	Pass
+14548	Act
+14557	Act
+14564	Act
+14575	Act
+14577	Act
+14580	Pass
+14585	Act
+14587	Act
+14592	Act
+14600	Act
+14610	Act
+14615	Act
+14631	Act
+14633	Act
+14638	Act
+14643	Act
+14648	Act
+Pass
+14651	Act
+14654	Act
+Act
+14657	Act
+14661	Act
+14664	Act
+14674	Act
+14683	Act
+14690	Act
+14693	Act
+14695	Act
+14698	Act
+14704	Act
+14711	Act
+14714	Act
+14718	Act
+Act
+14723	Act
+14731	Act
+14735	Act
+14738	Pass
+14741	Act
+14747	Act
+14752	Pass
+14755	Act
+14761	Act
+Act
+14766	Act
+14768	Act
+Act
+14771	Act
+14775	Act
+14777	Act
+14786	Act
+Act
+14790	Act
+14795	Act
+14802	Pass
+Act
+14808	Act
+14811	Act
+14815	Act
+14817	Act
+14820	Act
+14825	Act
+14832	Act
+14836	Act
+14838	Act
+14844	Act
+14846	Act
+14851	Act
+14861	Act
+14871	Act
+14881	Act
+14883	Act
+14889	Act
+14895	Act
+14901	Act
+14908	Pass
+Act
+14926	Pass
+Act
+14932	Act
+14936	Act
+14946	Act
+14952	Act
+14957	Act
+14964	Act
+14966	Act
+14975	Act
+14977	Act
+14980	Act
+14989	Act
+14994	Act
+14999	Act
+15006	Act
+15008	Act
+15012	Act
+15015	Pass
+Act
+15021	Act
+15036	Pass
+15040	Act
+15045	Act
+15051	Act
+15054	Act
+15056	Act
+15060	Act
+15062	Act
+15065	Act
+15068	Act
+15074	Act
+15077	Act
+15083	Act
+15091	Act
+15096	Act
+15098	Act
+15107	Act
+15112	Act
+15115	Act
+15119	Act
+15125	Act
+15128	Act
+15133	Act
+15137	Pass
+Act
+15144	Act
+15154	Act
+15156	Pass
+15158	Pass
+15163	Act
+15170	Act
+15173	Act
+15187	Act
+15189	Act
+15201	Act
+15205	Act
+15210	Act
+15213	Pass
+15216	Act
+15219	Act
+Act
+15222	Act
+15229	Act
+15232	Act
+15234	Act
+15239	Pass
+Act
+15249	Act
+Act
+15253	Pass
+15262	Act
+15265	Act
+15270	Act
+15274	Act
+15276	Act
+15281	Act
+15283	Act
+15285	Pass
+Act
+15291	Act
+15295	Act
+15298	Pass
+Act
+15304	Pass
+15308	Pass
+Act
+15314	Act
+15321	Act
+15325	Act
+15329	Pass
+Act
+15337	Act
+15341	Pass
+15344	Act
+15349	Pass
+Act
+15361	Act
+15371	Act
+15375	Act
+15381	Act
+15385	Act
+15387	Pass
+15393	Act
+15396	Act
+15400	Act
+15408	Act
+15414	Act
+15422	Act
+15428	Act
+15431	Act
+15433	Act
+15443	Act
+15449	Act
+15464	Act
+15469	Act
+15473	Pass
+Act
+15478	Act
+15482	Act
+15489	Act
+15500	Pass
+15506	Act
+15509	Pass
+15515	Act
+15527	Act
+15545	Act
+15551	Act
+15559	Act
+Act
+15563	Act
+15568	Act
+15573	Act
+15578	Act
+15589	Act
+15591	Act
+15593	Act
+15599	Act
+15603	Act
+15616	Act
+15618	Act
+15627	Act
+15631	Act
+15634	Act
+15642	Act
+15647	Act
+15651	Act
+Act
+15656	Act
+15665	Act
+15667	Act
+15671	Act
+15674	Act
+15678	Act
+15682	Act
+15687	Act
+15690	Act
+15692	Act
+15696	Act
+15704	Act
+15706	Act
+15708	Act
+15716	Act
+15725	Act
+Act
+15729	Act
+15734	Act
+15737	Act
+15743	Act
+Act
+15748	Act
+15752	Act
+15756	Act
+15760	Act
+15764	Act
+Act
+15770	Act
+15779	Act
+15796	Act
+15826	Act
+15836	Act
+15841	Act
+15848	Pass
+Act
+15855	Act
+15857	Act
+15860	Act
+15864	Act
+15869	Pass
+15875	Pass
+15877	Act
+15888	Act
+15893	Act
+15897	Act
+15899	Act
+15905	Act
+15907	Act
+15912	Act
+15919	Act
+Act
+15924	Act
+15926	Act
+15930	Act
+15935	Act
+15945	Act
+15949	Act
+15952	Pass
+15956	Pass
+15958	Act
+15961	Act
+15964	Act
+Act
+15967	Act
+15971	Act
+15974	Act
+15976	Act
+15979	Act
+15982	Act
+Act
+15987	Act
+15989	Act
+15994	Act
+15996	Act
+16004	Act
+16006	Act
+Act
+16012	Act
+Act
+16017	Act
+16019	Act
+16024	Act
+16027	Act
+16029	Act
+16033	Act
+16038	Act
+16048	Act
+16050	Act
+16054	Act
+16059	Act
+16061	Act
+16067	Act
+16069	Act
+16075	Act
+16081	Act
+16087	Act
+16091	Act
+16098	Act
+16100	Act
+16106	Act
+Act
+16113	Pass
+16125	Act
+16128	Act
+16134	Act
+16138	Act
+16141	Act
+16147	Pass
+16149	Act
+Act
+16153	Act
+16167	Act
+Act
+16170	Act
+16178	Act
+16181	Act
+16191	Pass
+Act
+16349	Act
+16354	Pass
+Act
+16363	Pass
+16368	Act
+16375	Pass
+16380	Act
+16382	Act
+16388	Act
+16390	Act
+16394	Act
+16397	Act
+16401	Act
+Pass
+Act
+16409	Act
+16417	Act
+16423	Act
+16433	Act
+16439	Act
+16449	Pass
+Act
+16454	Act
+Act
+16460	Act
+16465	Act
+16469	Act
+16472	Act
+Pass
+Act
+16478	Act
+16482	Act
+16484	Act
+16489	Act
+16495	Act
+16500	Act
+16502	Act
+16506	Pass
+Act
+16512	Act
+16516	Act
+16523	Act
+16527	Act
+16533	Act
+Act
+16538	Pass
+Act
+16541	Act
+16546	Act
+16550	Act
+16556	Act
+16566	Act
+16570	Act
+16575	Act
+16579	Pass
+16583	Act
+16587	Act
+Pass
+16590	Act
+16601	Act
+Act
+16605	Pass
+Act
+16612	Act
+16615	Act
+16618	Act
+Pass
+16626	Pass
+16629	Act
+16631	Act
+16634	Act
+16636	Pass
+16638	Act
+Pass
+16644	Act
+16648	Act
+16653	Act
+16657	Act
+16659	Act
+16665	Act
+16667	Act
+16670	Act
+16672	Act
+16678	Act
+16687	Act
+16690	Act
+16696	Act
+16701	Act
+16704	Act
+16708	Act
+16712	Act
+16718	Act
+16723	Act
+Pass
+16727	Act
+16733	Act
+16737	Act
+16743	Act
+16750	Act
+16755	Act
+16762	Act
+16771	Act
+16782	Pass
+Act
+16795	Act
+16805	Pass
+Act
+16813	Act
+16819	Act
+16822	Act
+Act
+16829	Act
+16840	Pass
+Act
+16843	Act
+16848	Act
+16852	Act
+16854	Act
+16860	Act
+Act
+16866	Act
+16874	Act
+16881	Act
+16883	Act
+16888	Act
+Act
+Act
+16897	Act
+Act
+16900	Act
+16903	Act
+16908	Act
+16911	Act
+Act
+16914	Act
+16918	Act
+16924	Act
+16929	Act
+16932	Act
+Act
+16937	Act
+16941	Act
+16950	Act
+16955	Act
+16957	Act
+16967	Act
+16972	Act
+16980	Act
+Pass
+16985	Act
+16990	Act
+16993	Act
+16997	Act
+17001	Act
+Act
+17006	Act
+17012	Act
+17016	Act
+17025	Act
+Act
+17029	Act
+17032	Act
+17034	Act
+17036	Act
+17039	Pass
+Act
+17046	Act
+17048	Act
+17051	Act
+17057	Act
+17059	Act
+Act
+17066	Act
+17069	Act
+17073	Act
+17077	Act
+17082	Act
+17090	Act
+17092	Act
+17099	Act
+17101	Act
+Act
+17107	Act
+17110	Act
+17113	Act
+17119	Act
+Act
+17125	Act
+17128	Act
+17134	Act
+17137	Act
+17139	Act
+17146	Act
+17148	Act
+17150	Act
+17155	Act
+Act
+17163	Act
+Act
+Act
+17168	Act
+17172	Act
+17177	Act
+17179	Act
+17181	Act
+17187	Act
+17190	Act
+17195	Act
+17199	Act
+Act
+17206	Act
+17209	Act
+17212	Act
+17217	Act
+Act
+17221	Act
+17223	Act
+17228	Act
+Act
+17233	Act
+17237	Act
+Act
+17244	Act
+17248	Act
+17260	Act
+17271	Act
+17275	Act
+17283	Act
+17286	Act
+17291	Act
+17293	Act
+17297	Act
+17299	Act
+17310	Act
+17312	Act
+17315	Act
+17317	Act
+17320	Act
+Act
+17323	Act
+17325	Act
+17327	Act
+17329	Act
+17334	Act
+17337	Act
+Act
+17342	Act
+17347	Act
+17349	Act
+17351	Act
+17356	Act
+17363	Act
+17368	Act
+17376	Act
+17379	Act
+17381	Act
+17388	Act
+Act
+17393	Act
+17395	Act
+17401	Act
+Act
+17404	Act
+Act
+17410	Act
+Pass
+17423	Act
+17425	Act
+17430	Act
+17435	Act
+17438	Act
+17441	Act
+17443	Act
+17449	Act
+17451	Act
+17455	Act
+17460	Act
+17470	Act
+17473	Act
+17478	Pass
+17483	Act
+Act
+17489	Act
+17491	Act
+17494	Act
+17497	Act
+Act
+17503	Act
+17508	Act
+Act
+17513	Act
+17518	Act
+17520	Act
+Pass
+17525	Act
+Act
+17528	Act
+17531	Act
+17534	Act
+17540	Act
+17544	Act
+Act
+17547	Act
+17551	Act
+17555	Act
+17561	Act
+17565	Act
+17568	Act
+Act
+17573	Act
+17577	Act
+17580	Act
+17584	Act
+17586	Act
+17588	Act
+17595	Act
+17597	Act
+17601	Act
+17605	Act
+17608	Act
+17612	Act
+17614	Act
+Act
+17619	Act
+17628	Act
+17635	Act
+17638	Act
+17640	Act
+17648	Act
+17655	Act
+17657	Act
+17659	Act
+17661	Act
+17665	Act
+17672	Act
+Act
+17681	Act
+17687	Act
+17691	Act
+17699	Act
+17701	Act
+17703	Act
+17711	Act
+Act
+Act
+17715	Act
+17719	Pass
+17726	Act
+17730	Act
+17743	Act
+17751	Act
+17756	Act
+17764	Act
+17771	Act
+17779	Act
+17783	Act
+17790	Act
+17793	Pass
+17796	Act
+17800	Act
+17802	Act
+17807	Act
+17809	Act
+17814	Act
+17819	Act
+17824	Act
+Act
+17830	Act
+17834	Act
+17837	Pass
+Act
+Act
+17844	Act
+17848	Act
+17851	Act
+17853	Act
+17857	Act
+17863	Act
+17865	Act
+17872	Act
+17874	Act
+17876	Act
+17880	Act
+17883	Pass
+Act
+Act
+17890	Act
+17895	Act
+17904	Act
+17910	Act
+17915	Act
+17917	Act
+17925	Act
+17927	Act
+17938	Act
+17940	Act
+17943	Act
+17947	Act
+17952	Act
+17958	Act
+17960	Act
+17962	Act
+17967	Act
+Act
+Act
+17974	Act
+17977	Pass
+Act
+17982	Act
+17985	Act
+17987	Act
+17989	Act
+17991	Act
+17994	Act
+17997	Act
+18003	Act
+18005	Act
+18015	Act
+18018	Act
+18023	Act
+18027	Act
+18032	Act
+18036	Act
+18038	Act
+18040	Act
+18046	Act
+18048	Act
+18052	Act
+18059	Act
+18063	Act
+18084	Pass
+18093	Act
+Act
+18097	Act
+18101	Act
+18126	Act
+Act
+18130	Act
+18136	Pass
+18141	Pass
+Act
+18146	Act
+Act
+18153	Act
+18155	Act
+18159	Act
+18165	Act
+18172	Act
+18181	Act
+18184	Act
+18187	Pass
+18189	Act
+18191	Act
+18195	Act
+18198	Act
+18200	Act
+18208	Act
+18213	Act
+18224	Act
+18235	Act
+18245	Act
+18249	Act
+18252	Act
+18254	Act
+Act
+18260	Act
+18265	Act
+18271	Act
+18273	Act
+Act
+18276	Act
+18279	Act
+18281	Act
+18283	Act
+18285	Act
+18287	Act
+18290	Act
+18293	Act
+18297	Act
+18303	Act
+18310	Act
+18313	Act
+18315	Act
+18319	Act
+18322	Act
+18325	Act
+18327	Act
+18332	Act
+18337	Act
+18339	Act
+18344	Act
+18350	Act
+18352	Act
+18356	Act
+18359	Act
+18364	Act
+18371	Act
+18374	Act
+18377	Act
+Act
+18382	Act
+18387	Act
+18389	Act
+18392	Act
+18397	Act
+18399	Act
+18404	Act
+18409	Act
+18415	Act
+18420	Act
+Act
+18427	Act
+18430	Act
+18433	Pass
+18435	Act
+18438	Pass
+Act
+18441	Pass
+Act
+18444	Pass
+18451	Act
+Pass
+18459	Pass
+18461	Pass
+Pass
+18466	Act
+18472	Act
+18475	Act
+18480	Act
+Act
+18487	Pass
+18489	Act
+18495	Act
+18507	Act
+18510	Act
+Act
+18516	Act
+18518	Act
+18530	Act
+18532	Act
+18541	Act
+Act
+18551	Act
+18554	Act
+18561	Act
+18570	Pass
+Act
+18576	Act
+18582	Act
+18591	Act
+18600	Act
+18607	Act
+18613	Act
+18618	Act
+18620	Act
+18623	Act
+18627	Act
+18631	Act
+18633	Act
+18637	Act
+18639	Act
+18641	Act
+18644	Act
+18646	Act
+18648	Act
+18655	Pass
+Act
+18663	Act
+Act
+18666	Pass
+18668	Act
+18674	Act
+18677	Act
+18679	Act
+18681	Act
+18688	Act
+18691	Act
+18699	Act
+18702	Act
+18710	Act
+18717	Act
+18719	Act
+18721	Act
+18724	Act
+18728	Act
+18733	Act
+18736	Act
+18738	Act
+18744	Act
+18747	Act
+18750	Act
+18753	Act
+18755	Act
+18758	Act
+18764	Act
+18768	Act
+18776	Act
+18780	Act
+18786	Act
+18794	Act
+18797	Act
+18799	Act
+18802	Act
+18811	Act
+18814	Pass
+Act
+18821	Act
+18824	Act
+18826	Act
+18829	Act
+18832	Act
+18837	Act
+18840	Act
+Act
+18845	Act
+18848	Act
+18852	Act
+18855	Act
+18857	Act
+18864	Act
+18866	Act
+18869	Pass
+18872	Act
+18878	Act
+18882	Act
+18885	Pass
+18888	Act
+18899	Act
+18905	Pass
+Act
+18924	Act
+18927	Act
+18931	Act
+18935	Act
+18937	Act
+Act
+18942	Act
+Act
+18945	Act
+18949	Act
+Act
+18952	Act
+18956	Act
+Act
+18959	Act
+18963	Act
+18968	Act
+18970	Act
+18974	Act
+18979	Act
+18984	Act
+18997	Act
+19005	Act
+19010	Act
+19014	Act
+19017	Act
+19019	Act
+19023	Act
+Act
+19030	Act
+19034	Act
+19038	Act
+19041	Act
+19043	Act
+19047	Act
+19053	Act
+19065	Act
+19068	Act
+19070	Act
+19073	Act
+Act
+19077	Act
+19079	Act
+19082	Act
+19084	Act
+19086	Pass
+19088	Act
+19090	Act
+19092	Pass
+19095	Act
+19099	Pass
+19103	Act
+19108	Act
+Act
+19115	Act
+19118	Act
+19122	Pass
+19125	Act
+Act
+19131	Pass
+19139	Act
+19142	Act
+19145	Act
+Act
+19149	Act
+19155	Act
+19158	Pass
+Act
+19162	Act
+19169	Act
+19182	Act
+Act
+19193	Act
+19195	Act
+19199	Act
+19203	Act
+19205	Pass
+19214	Act
+19218	Pass
+19223	Act
+19230	Act
+19233	Act
+19238	Act
+19240	Act
+19244	Act
+Act
+19249	Act
+Act
+19254	Act
+Act
+19262	Act
+19265	Act
+19267	Act
+19269	Act
+Act
+19273	Act
+19275	Act
+19277	Act
+19288	Pass
+Act
+19295	Act
+19301	Act
+19305	Act
+19310	Act
+19318	Act
+19321	Act
+19323	Act
+19328	Act
+19332	Act
+19337	Act
+Act
+Act
+19347	Act
+19349	Act
+19353	Act
+19356	Act
+19361	Act
+19363	Act
+19366	Act
+19369	Act
+19371	Act
+19379	Act
+19383	Act
+19385	Act
+19387	Act
+19391	Act
+19394	Act
+19397	Act
+19399	Act
+19403	Act
+19407	Act
+19416	Act
+19420	Act
+19422	Act
+19426	Act
+19429	Act
+Act
+19433	Act
+19435	Act
+19438	Act
+19441	Act
+19445	Act
+19447	Act
+19452	Act
+19455	Act
+19458	Act
+19468	Act
+19473	Act
+19479	Act
+19481	Act
+19487	Act
+19489	Act
+Act
+19497	Act
+19501	Act
+19506	Act
+19508	Pass
+19514	Act
+19519	Pass
+19521	Act
+Act
+19527	Pass
+19532	Act
+19534	Act
+Act
+19541	Act
+19545	Act
+19548	Act
+19555	Act
+19557	Act
+19561	Act
+19566	Act
+19571	Act
+19573	Act
+19584	Act
+Pass
+19593	Pass
+Act
+19598	Act
+19613	Act
+19618	Pass
+19627	Act
+19630	Act
+19633	Act
+Act
+19636	Act
+19641	Act
+19643	Act
+19647	Pass
+Act
+19652	Act
+19656	Act
+19660	Pass
+Act
+19665	Act
+19669	Act
+19674	Act
+19677	Act
+19681	Act
+19686	Act
+19688	Act
+19693	Act
+Act
+19696	Act
+19699	Act
+Act
+Act
+19706	Act
+19708	Act
+19713	Act
+19715	Pass
+Act
+Act
+19727	Act
+19729	Act
+19731	Act
+19733	Act
+19736	Act
+19741	Act
+19748	Act
+19750	Act
+19752	Act
+19755	Act
+19762	Act
+19764	Act
+19772	Act
+19775	Act
+19782	Act
+19786	Act
+19791	Act
+19796	Act
+19798	Act
+19800	Act
+19810	Act
+Act
+19814	Act
+19822	Act
+19830	Act
+19833	Act
+19836	Act
+19843	Act
+Act
+19850	Act
+19854	Act
+19857	Act
+Act
+19862	Act
+19867	Act
+19872	Pass
+19876	Act
+Act
+19880	Act
+19883	Act
+Pass
+19889	Act
+19892	Act
+Act
+Pass
+19897	Act
+19907	Act
+Act
+19913	Pass
+Act
+19922	Act
+19924	Act
+19926	Act
+19929	Act
+Act
+19939	Act
+19943	Act
+19945	Act
+Act
+19951	Act
+Act
+19960	Act
+19967	Act
+19973	Act
+Act
+19976	Act
+19983	Act
+19986	Act
+Act
+19989	Act
+19991	Act
+19993	Act
+19996	Act
+Act
+20004	Act
+20006	Act
+20008	Act
+20013	Act
+20016	Act
+20018	Act
+Act
+20024	Act
+20029	Act
+20033	Act
+20036	Act
+20041	Act
+20044	Act
+20049	Act
+20056	Act
+20063	Pass
+Act
+20069	Act
+20073	Act
+20077	Act
+Act
+20084	Act
+20093	Act
+20096	Act
+20099	Act
+20103	Act
+20110	Act
+20113	Pass
+Act
+20118	Pass
+Act
+20121	Act
+20124	Pass
+Act
+20131	Act
+20135	Act
+20137	Act
+20141	Act
+20146	Act
+20150	Act
+20154	Act
+20158	Act
+Act
+20166	Pass
+20171	Act
+20174	Act
+20178	Act
+20180	Act
+20182	Act
+20190	Act
+20195	Act
+20204	Act
+Act
+20208	Act
+20210	Pass
+Act
+20213	Act
+20219	Act
+20221	Act
+20223	Pass
+20225	Act
+20229	Act
+Act
+20236	Act
+Pass
+20239	Act
+20244	Act
+Act
+20250	Act
+20252	Act
+20256	Act
+20262	Act
+20268	Pass
+Act
+20272	Act
+20275	Act
+20277	Act
+20286	Act
+20288	Act
+20291	Act
+20295	Act
+20297	Act
+20301	Act
+20304	Act
+20307	Act
+20310	Act
+20313	Act
+20316	Act
+20319	Act
+20323	Act
+20331	Act
+20333	Act
+20337	Act
+20339	Act
+20346	Act
+20353	Act
+20356	Act
+20359	Act
+20363	Act
+20372	Act
+20378	Pass
+Act
+20382	Act
+Act
+20386	Act
+20392	Act
+20398	Act
+20402	Act
+20404	Act
+20407	Act
+20415	Act
+20418	Act
+20420	Act
+20423	Act
+20427	Act
+Act
+20433	Act
+20435	Act
+20438	Act
+20444	Act
+Act
+Act
+20448	Act
+20453	Act
+20455	Act
+20463	Act
+20467	Act
+20472	Act
+20474	Act
+20478	Act
+20483	Act
+Act
+20491	Act
+20495	Act
+20500	Act
+Act
+20503	Act
+20505	Act
+20507	Act
+20509	Pass
+Act
+20515	Act
+20517	Act
+20531	Act
+20535	Act
+20538	Act
+20540	Act
+20543	Act
+20545	Act
+20547	Act
+20549	Act
+20551	Act
+20554	Act
+20558	Act
+20561	Act
+Act
+20564	Act
+20566	Act
+20570	Act
+20573	Act
+20575	Act
+20578	Act
+20583	Act
+20588	Act
+20590	Pass
+Act
+20596	Act
+20606	Act
+20608	Act
+20610	Act
+20614	Act
+20619	Act
+20624	Act
+20639	Act
+20644	Act
+20646	Act
+20649	Act
+20655	Act
+20657	Act
+20667	Act
+20672	Act
+20674	Act
+20677	Act
+20679	Act
+20682	Act
+20688	Pass
+20693	Act
+20695	Act
+20699	Act
+20704	Act
+20707	Act
+20717	Act
+20719	Act
+20724	Act
+20727	Act
+20732	Act
+20735	Act
+20737	Act
+20739	Act
+20742	Act
+20747	Act
+20749	Act
+20751	Act
+20757	Pass
+20762	Act
+Act
+20767	Act
+20769	Act
+20780	Act
+20784	Act
+Act
+Act
+20792	Act
+20795	Act
+20799	Act
+20806	Act
+20808	Act
+20816	Act
+20818	Act
+20821	Act
+20824	Act
+20827	Act
+20830	Act
+20843	Act
+Act
+20849	Act
+20855	Act
+20860	Act
+20862	Act
+20869	Act
+20872	Act
+Act
+20875	Act
+20883	Act
+20886	Act
+20889	Act
+20891	Act
+20894	Act
+20898	Act
+20901	Act
+20904	Pass
+Act
+20907	Act
+20913	Act
+20915	Act
+20917	Act
+20919	Act
+20924	Act
+20926	Act
+20929	Act
+Act
+20935	Act
+Act
+20950	Act
+Act
+20959	Act
+Act
+Act
+20964	Act
+20966	Act
+20973	Act
+20975	Act
+20979	Act
+20981	Act
+20983	Act
+20987	Act
+20989	Pass
+20992	Act
+20998	Act
+21002	Act
+Act
+21009	Act
+21012	Act
+Act
+21017	Act
+21023	Act
+21027	Act
+21030	Act
+Act
+21035	Act
+21040	Act
+21045	Act
+21048	Act
+21055	Act
+21057	Act
+21060	Act
+21069	Act
+21072	Act
+21082	Act
+21087	Act
+21091	Act
+21094	Act
+21097	Act
+21100	Act
+21108	Act
+21114	Act
+21117	Act
+21119	Act
+21121	Act
+21131	Act
+21136	Act
+21139	Act
+21144	Pass
+21147	Act
+21151	Act
+Act
+21161	Act
+Pass
+21164	Act
+21166	Act
+21174	Act
+21177	Act
+21179	Act
+21183	Act
+21189	Act
+21192	Act
+21194	Act
+21206	Act
+21208	Act
+21212	Act
+Act
+21216	Act
+21218	Act
+21223	Act
+21229	Act
+21233	Act
+21235	Act
+21241	Act
+21244	Act
+21247	Pass
+Act
+21253	Act
+21257	Act
+21264	Act
+Act
+21271	Act
+21275	Act
+21285	Act
+Act
+21288	Act
+21290	Act
+21297	Act
+21301	Act
+21306	Act
+21308	Act
+21314	Act
+21317	Act
+21320	Act
+21324	Act
+21328	Act
+Act
+21332	Act
+21335	Act
+21340	Act
+21344	Act
+21346	Act
+21353	Act
+21355	Act
+21360	Act
+Act
+21368	Act
+21372	Act
+21378	Act
+21387	Act
+21391	Act
+21393	Act
+21398	Act
+21408	Pass
+Act
+Pass
+21417	Act
+21421	Act
+Pass
+21427	Act
+21430	Act
+Act
+21436	Act
+21446	Act
+21449	Act
+21454	Act
+21456	Act
+21460	Act
+21465	Act
+21472	Act
+21477	Act
+Act
+21480	Act
+21485	Act
+21490	Act
+21492	Act
+21495	Act
+21497	Act
+21502	Act
+21505	Act
+21509	Act
+21513	Act
+21518	Act
+21521	Act
+21526	Act
+21530	Act
+21534	Act
+21539	Act
+21543	Act
+21551	Act
+21553	Act
+21557	Act
+21562	Act
+Act
+21568	Act
+21572	Act
+21577	Act
+Act
+21581	Act
+21588	Act
+21590	Act
+21593	Act
+21595	Act
+21599	Act
+21604	Act
+Act
+21607	Act
+21610	Act
+21614	Act
+21617	Act
+21622	Act
+21624	Act
+21626	Act
+21628	Act
+21632	Act
+21634	Act
+21638	Act
+21642	Act
+21646	Act
+21649	Act
+21655	Act
+21664	Act
+21667	Act
+Act
+21672	Act
+21676	Act
+21678	Act
+21680	Act
+21683	Act
+21686	Act
+21691	Act
+21694	Act
+21699	Act
+21701	Act
+21704	Act
+21708	Act
+21713	Act
+21715	Act
+21718	Act
+21722	Act
+21729	Act
+21735	Act
+21738	Act
+21746	Act
+21752	Act
+21765	Act
+21767	Act
+Act
+21778	Act
+21783	Act
+21789	Act
+21792	Act
+21800	Act
+21810	Act
+21814	Act
+21816	Act
+21822	Act
+21826	Act
+21837	Act
+21843	Act
+Act
+21846	Act
+21852	Act
+21857	Act
+21866	Act
+21868	Act
+21870	Act
+21872	Pass
+21875	Act
+21881	Act
+21884	Act
+21893	Act
+21896	Act
+21898	Act
+21902	Act
+21906	Act
+21915	Act
+21919	Act
+21921	Act
+21927	Act
+21935	Act
+21952	Act
+21955	Act
+21964	Act
+Act
+21971	Act
+21983	Pass
+21986	Pass
+21988	Act
+21991	Act
+21994	Act
+21997	Act
+22000	Act
+22002	Act
+22004	Act
+22006	Act
+22013	Act
+22017	Act
+22022	Act
+22026	Act
+22030	Act
+22034	Act
+22037	Act
+22052	Act
+22056	Act
+22061	Act
+22063	Act
+22068	Pass
+Act
+22076	Act
+22080	Act
+Act
+22089	Act
+22096	Act
+22103	Act
+Pass
+22109	Pass
+22113	Act
+22116	Pass
+Act
+22124	Act
+22126	Act
+22132	Act
+22138	Act
+22140	Act
+22142	Pass
+22147	Act
+22151	Act
+22154	Act
+Act
+22163	Act
+Act
+22167	Act
+22170	Act
+22172	Act
+22175	Act
+22178	Act
+22183	Act
+Act
+22187	Act
+22190	Act
+22194	Act
+22196	Act
+22202	Pass
+Act
+22205	Act
+22208	Act
+Act
+Act
+22240	Act
+22244	Act
+22246	Act
+22248	Act
+22251	Act
+22254	Act
+Act
+22260	Act
+22263	Act
+22266	Act
+22269	Act
+22277	Act
+22280	Act
+22284	Act
+22287	Act
+22291	Pass
+Act
+Act
+22300	Act
+22302	Act
+22304	Act
+22308	Act
+22311	Act
+22316	Act
+22321	Act
+22324	Pass
+22327	Act
+22330	Pass
+Act
+22336	Act
+22339	Act
+22344	Act
+22361	Act
+22364	Act
+22366	Pass
+22369	Act
+22371	Act
+22378	Act
+22382	Act
+Act
+22385	Pass
+22392	Act
+22396	Act
+22398	Act
+22403	Act
+22409	Act
+22414	Act
+22418	Act
+22421	Act
+22426	Act
+22428	Pass
+Act
+22433	Act
+22436	Act
+22438	Act
+22442	Act
+22444	Act
+22446	Act
+Act
+22449	Act
+22451	Act
+22453	Act
+22455	Pass
+22458	Act
+22461	Act
+22464	Act
+Act
+22467	Act
+22469	Act
+22471	Pass
+22474	Act
+22476	Act
+22480	Act
+Act
+22483	Act
+22486	Act
+22494	Act
+22498	Act
+22513	Act
+22516	Act
+22520	Act
+22522	Act
+22526	Act
+22528	Act
+22534	Act
+22540	Act
+Act
+22543	Act
+22546	Act
+22556	Pass
+Act
+22561	Act
+22567	Act
+22569	Act
+22574	Act
+22579	Act
+22599	Act
+22602	Act
+22606	Act
+22610	Act
+22614	Act
+Act
+22621	Act
+22623	Act
+22626	Act
+Act
+22629	Act
+22633	Act
+22637	Act
+22641	Act
+Act
+22645	Act
+Act
+Act
+22649	Act
+22653	Act
+Act
+22657	Act
+Act
+22662	Act
+Act
+22671	Act
+22673	Act
+Act
+22680	Act
+22686	Act
+22693	Act
+Act
+22696	Act
+22704	Act
+22709	Act
+Act
+22719	Act
+22721	Pass
+22729	Act
+22731	Act
+22734	Act
+22736	Act
+Act
+Act
+22742	Act
+22748	Act
+22751	Act
+22755	Act
+22759	Act
+22761	Act
+22763	Act
+22769	Act
+22773	Act
+22777	Act
+22781	Act
+22789	Act
+22792	Pass
+22794	Act
+22797	Act
+Act
+22802	Act
+22804	Act
+22807	Act
+22811	Act
+22814	Act
+22818	Act
+22822	Pass
+Act
+22828	Act
+22834	Act
+22843	Act
+22849	Act
+22852	Act
+22856	Act
+22859	Act
+22862	Act
+22865	Act
+22867	Act
+Act
+22872	Act
+Act
+22877	Act
+22880	Act
+22882	Act
+22885	Act
+22892	Act
+22894	Act
+22899	Act
+22903	Act
+22910	Act
+22913	Act
+22918	Act
+22927	Act
+22934	Act
+22938	Act
+22941	Act
+22945	Act
+22949	Act
+22951	Act
+22959	Act
+22961	Act
+22963	Act
+Act
+22971	Act
+22975	Act
+22978	Act
+22980	Act
+22983	Act
+22989	Act
+Act
+22994	Act
+23001	Act
+23006	Act
+Act
+Act
+23013	Act
+23017	Act
+23028	Act
+23031	Pass
+23034	Act
+23041	Act
+Act
+23049	Act
+Act
+23055	Act
+23057	Act
+Act
+23063	Act
+23066	Act
+23071	Act
+23081	Act
+23084	Pass
+23087	Act
+23095	Act
+23100	Act
+23103	Act
+23114	Act
+23117	Pass
+Act
+23120	Act
+Act
+23128	Act
+23130	Act
+23132	Pass
+Act
+23135	Pass
+Act
+23138	Act
+Act
+Act
+23150	Act
+Act
+23155	Act
+23160	Act
+23163	Act
+23166	Act
+23170	Act
+23176	Act
+23178	Act
+23183	Pass
+23187	Act
+23190	Act
+23193	Act
+Act
+23198	Act
+23200	Act
+23204	Act
+Act
+23212	Act
+23219	Act
+23224	Act
+23230	Act
+23237	Act
+23242	Act
+Act
+23247	Pass
+23249	Act
+23257	Act
+23263	Act
+23265	Act
+23267	Act
+Pass
+Act
+23274	Act
+23276	Act
+23278	Pass
+23280	Pass
+Act
+Act
+23290	Act
+23293	Act
+23297	Pass
+Act
+23302	Act
+23306	Act
+23308	Act
+23313	Act
+23316	Act
+23321	Act
+23326	Act
+Act
+23334	Act
+23338	Act
+23342	Act
+23344	Act
+23346	Act
+23351	Act
+23356	Act
+23360	Act
+23365	Act
+23368	Act
+23372	Act
+23374	Act
+23381	Act
+23386	Act
+23389	Act
+23394	Act
+23397	Act
+23401	Act
+23404	Act
+23412	Act
+23424	Act
+23428	Act
+Act
+23437	Act
+Act
+23445	Act
+23452	Act
+23462	Act
+23470	Act
+23475	Act
+23483	Act
+23488	Act
+23492	Act
+23495	Act
+23498	Act
+23501	Act
+23504	Act
+23507	Act
+23509	Act
+23511	Act
+23514	Act
+23522	Act
+23524	Act
+23527	Act
+23531	Act
+23534	Act
+23542	Act
+23562	Pass
+23567	Pass
+23570	Act
+23574	Act
+23579	Act
+23582	Act
+23586	Act
+23588	Act
+23592	Pass
+Act
+Act
+23598	Act
+23601	Pass
+Act
+23608	Act
+23615	Act
+23617	Pass
+23620	Pass
+Act
+23628	Act
+23630	Act
+23633	Act
+23641	Act
+Act
+23645	Act
+23647	Act
+23651	Act
+23657	Act
+23663	Pass
+Act
+23668	Act
+23671	Act
+23674	Act
+23685	Act
+23687	Act
+23690	Act
+23695	Act
+23697	Act
+23700	Act
+23704	Act
+23707	Act
+23711	Act
+23718	Act
+23722	Act
+23727	Act
+23732	Act
+23739	Act
+Act
+23742	Act
+23744	Act
+23747	Act
+23749	Act
+Act
+23754	Act
+23757	Act
+23761	Act
+23763	Pass
+Act
+23767	Act
+23769	Act
+23772	Act
+23774	Act
+23779	Act
+23783	Act
+23785	Pass
+Act
+23788	Act
+23793	Act
+23796	Pass
+23798	Act
+23802	Act
+23805	Act
+Act
+Act
+23809	Act
+23811	Act
+23817	Act
+23824	Act
+23829	Act
+23835	Act
+23839	Act
+23843	Act
+23845	Act
+23847	Act
+Act
+23851	Act
+Act
+23856	Act
+23858	Act
+Pass
+Act
+23865	Act
+23868	Act
+Act
+23874	Act
+23877	Act
+23883	Act
+23886	Act
+23888	Act
+23891	Act
+23895	Pass
+Act
+23902	Pass
+Act
+Act
+Act
+23912	Act
+23915	Act
+Act
+23919	Act
+23921	Pass
+23926	Act
+23929	Act
+23932	Act
+23934	Act
+23940	Act
+23952	Act
+Act
+23958	Act
+23961	Act
+23967	Act
+23970	Act
+23972	Act
+23980	Act
+23982	Act
+23986	Act
+23995	Act
+23997	Act
+24005	Act
+24007	Act
+24009	Pass
+24015	Act
+24020	Act
+24026	Act
+24028	Act
+Act
+24031	Pass
+Act
+24036	Act
+24041	Act
+24044	Act
+24049	Act
+24053	Act
+24055	Act
+Act
+24058	Act
+Act
+Act
+24064	Act
+24068	Act
+24075	Act
+24079	Act
+24085	Pass
+24090	Act
+24099	Act
+24101	Act
+24109	Act
+24112	Act
+24116	Act
+24119	Act
+Act
+24124	Act
+24128	Act
+24130	Act
+24136	Act
+24141	Pass
+24144	Pass
+24146	Act
+Act
+24150	Pass
+24153	Pass
+24155	Act
+Act
+24163	Act
+24168	Act
+24171	Act
+24180	Act
+Act
+24184	Act
+24186	Act
+24188	Act
+24195	Act
+24199	Act
+Act
+24210	Act
+24213	Act
+Act
+24221	Act
+24228	Act
+24236	Act
+24240	Act
+24244	Act
+24248	Act
+24253	Act
+Act
+24256	Act
+24259	Act
+24263	Act
+24267	Act
+24269	Pass
+24272	Act
+24279	Act
+Act
+24284	Act
+24287	Act
+24294	Act
+Act
+24300	Act
+24306	Act
+24309	Act
+24312	Act
+24319	Act
+24322	Act
+24330	Act
+24333	Act
+24335	Act
+24339	Act
+24352	Act
+24357	Act
+24362	Act
+24367	Act
+24369	Act
+24373	Act
+24377	Act
+24381	Act
+24384	Act
+24387	Act
+24389	Act
+24392	Pass
+24402	Act
+24405	Pass
+24408	Act
+24411	Pass
+Act
+24419	Act
+Act
+24423	Act
+24427	Act
+24429	Act
+Act
+24433	Act
+24438	Act
+24443	Act
+24447	Act
+24451	Act
+24457	Act
+24461	Act
+24465	Act
+24469	Act
+24473	Act
+Act
+24481	Act
+24491	Act
+24493	Act
+24495	Act
+24497	Act
+24500	Act
+Act
+24508	Act
+24512	Act
+24516	Act
+24520	Act
+24527	Act
+24530	Act
+Act
+24533	Act
+24536	Act
+24541	Act
+Act
+24546	Act
+24549	Act
+Act
+24554	Act
+24559	Pass
+Act
+24565	Act
+Act
+24572	Act
+24577	Act
+24583	Act
+Act
+24587	Act
+24590	Act
+Act
+24594	Act
+24600	Act
+24603	Act
+24608	Act
+24611	Act
+24615	Act
+24620	Act
+24625	Act
+24627	Act
+24642	Act
+24651	Act
+24654	Act
+24658	Act
+24662	Act
+24666	Pass
+24669	Pass
+24675	Pass
+24679	Pass
+24681	Pass
+24683	Pass
+24685	Act
+Act
+24691	Act
+24697	Act
+24699	Act
+24707	Act
+24709	Pass
+Act
+24714	Act
+24719	Act
+24723	Act
+Act
+24727	Act
+Act
+24730	Act
+24732	Act
+24738	Act
+24741	Act
+24743	Act
+24747	Act
+24751	Act
+Act
+24755	Act
+24761	Act
+24764	Act
+24766	Act
+24769	Act
+24771	Act
+24776	Act
+24779	Act
+24781	Act
+24784	Act
+24786	Act
+24789	Act
+24792	Act
+24795	Act
+24798	Act
+24801	Act
+24805	Act
+24807	Act
+24809	Act
+24814	Act
+Act
+24819	Act
+Act
+24826	Pass
+24829	Act
+24833	Act
+24836	Act
+Act
+24840	Act
+24843	Act
+24849	Act
+24851	Act
+24853	Act
+24857	Act
+24863	Act
+Act
+24867	Act
+24871	Act
+24874	Act
+24877	Act
+24881	Act
+24883	Act
+24890	Act
+24892	Act
+24894	Act
+Act
+24897	Act
+24899	Act
+24901	Act
+24903	Act
+Act
+24909	Act
+Act
+Act
+24914	Act
+24922	Act
+24928	Act
+24930	Act
+Act
+24942	Act
+24948	Act
+Act
+24953	Act
+24955	Act
+24957	Pass
+24959	Act
+24963	Act
+Act
+24970	Act
+24972	Act
+24976	Pass
+Act
+24980	Act
+Act
+24986	Act
+24988	Act
+24992	Act
+24994	Act
+24999	Act
+25004	Act
+25007	Act
+25010	Act
+25014	Act
+25017	Act
+25021	Act
+25023	Act
+25025	Act
+25029	Act
+25031	Act
+25034	Act
+25037	Act
+Act
+25044	Act
+25048	Act
+25051	Act
+Act
+25056	Act
+25060	Act
+25064	Act
+25073	Act
+25075	Act
+25077	Act
+25082	Act
+25084	Act
+25088	Act
+25091	Act
+25098	Act
+25104	Act
+Act
+25112	Act
+Pass
+25116	Act
+25119	Act
+25121	Act
+25124	Act
+25126	Act
+25132	Act
+25138	Act
+25143	Act
+Act
+25147	Act
+25149	Act
+25152	Act
+25156	Act
+25164	Act
+25167	Act
+25172	Act
+Act
+Act
+25180	Act
+25185	Act
+25187	Act
+25191	Act
+25194	Act
+25199	Act
+Pass
+25204	Act
+25207	Act
+Pass
+25218	Act
+25220	Act
+25223	Act
+25226	Act
+25230	Act
+25232	Act
+25234	Act
+25238	Act
+25241	Act
+25248	Pass
+25250	Act
+25254	Act
+Act
+25257	Act
+Act
+25265	Act
+Act
+25269	Pass
+25276	Act
+25281	Act
+25283	Act
+25285	Act
+25291	Act
+Act
+25295	Pass
+Act
+25298	Act
+25301	Act
+25306	Act
+25313	Act
+25318	Act
+25322	Act
+25324	Act
+25329	Act
+25335	Act
+25337	Act
+25340	Act
+25349	Act
+25356	Act
+25360	Act
+Act
+25368	Act
+25370	Act
+Pass
+25373	Act
+25391	Act
+25395	Act
+25400	Act
+Act
+25404	Act
+25409	Act
+25411	Act
+25415	Act
+Act
+25419	Act
+25422	Act
+25427	Act
+25432	Act
+25437	Act
+25443	Act
+25446	Act
+25450	Act
+25464	Act
+25472	Act
+25481	Act
+25487	Act
+25490	Act
+Act
+25493	Act
+25497	Act
+Act
+25501	Pass
+Act
+25507	Act
+25515	Act
+25517	Act
+Act
+25530	Act
+25532	Act
+25539	Act
+25541	Act
+25545	Act
+25547	Act
+25550	Act
+25556	Act
+25563	Act
+Act
+25573	Act
+25576	Act
+Act
+25583	Act
+25586	Act
+25588	Act
+25592	Act
+25594	Act
+25597	Act
+25604	Act
+25611	Act
+25618	Act
+25622	Act
+25625	Act
+25628	Act
+25632	Act
+25636	Act
+25643	Act
+25646	Act
+25651	Act
+25653	Act
+25656	Act
+25660	Act
+25665	Act
+25670	Act
+Act
+25675	Act
+25679	Act
+25682	Act
+25686	Act
+25692	Act
+25701	Act
+25706	Act
+25708	Act
+25711	Act
+Act
+25719	Act
+25721	Act
+Act
+25725	Act
+Act
+25732	Act
+Act
+Act
+25741	Act
+Act
+25749	Act
+Act
+Act
+25756	Act
+25760	Act
+Act
+25765	Act
+25769	Act
+25773	Act
+25779	Act
+25782	Act
+25787	Act
+25789	Act
+25793	Act
+25797	Act
+Act
+25801	Act
+25804	Act
+25807	Act
+25810	Act
+25812	Pass
+25815	Act
+25818	Act
+25824	Act
+25828	Pass
+25832	Act
+Act
+25836	Act
+25842	Act
+25850	Act
+25853	Act
+25860	Act
+25862	Act
+Act
+25868	Act
+25871	Act
+25873	Act
+25877	Act
+25884	Act
+25886	Act
+25888	Act
+25891	Act
+25893	Act
+25896	Act
+25903	Act
+Pass
+25906	Act
+25910	Act
+25913	Act
+25918	Act
+25923	Act
+Act
+25928	Act
+25932	Act
+25934	Act
+25938	Act
+25942	Act
+25953	Act
+Act
+25961	Act
+25964	Act
+25966	Act
+25971	Act
+25974	Act
+Act
+25977	Act
+25980	Act
+25985	Act
+Act
+25991	Act
+25993	Act
+25999	Act
+26006	Act
+26010	Act
+26012	Act
+26015	Act
+26021	Act
+26025	Act
+26035	Act
+26038	Act
+26041	Act
+26051	Act
+26056	Act
+26061	Act
+Act
+26070	Act
+26072	Pass
+26076	Act
+26079	Act
+26085	Act
+26087	Pass
+26090	Act
+26092	Act
+26096	Act
+26099	Act
+26103	Act
+26106	Act
+26110	Act
+26114	Act
+Act
+26127	Act
+26134	Act
+Act
+26140	Act
+26143	Act
+26147	Act
+Act
+26152	Act
+26157	Act
+26161	Act
+26165	Act
+26169	Act
+26174	Act
+26180	Act
+26189	Act
+26194	Act
+26196	Act
+26200	Act
+26204	Act
+26208	Act
+Act
+26214	Act
+26218	Act
+26220	Act
+26226	Act
+26230	Act
+Act
+26238	Act
+26244	Act
+26248	Act
+26251	Act
+26260	Act
+26265	Act
+26268	Act
+26271	Act
+26278	Act
+26282	Act
+26291	Act
+26295	Act
+26299	Act
+26302	Act
+26307	Act
+26310	Act
+26314	Act
+Act
+26319	Act
+26321	Act
+Act
+Act
+26332	Act
+26335	Act
+26338	Act
+26347	Act
+26352	Act
+26362	Act
+26368	Act
+Act
+26372	Act
+Act
+26382	Act
+26388	Act
+26395	Act
+Act
+26398	Act
+26406	Act
+26410	Act
+Act
+26415	Act
+26417	Act
+26422	Act
+26424	Act
+26426	Act
+26436	Act
+26438	Act
+26442	Act
+26444	Act
+26447	Act
+26450	Act
+26455	Act
+26461	Act
+26463	Act
+Act
+26466	Act
+26469	Act
+26473	Act
+26482	Act
+Act
+26489	Act
+26492	Act
+26501	Act
+26504	Act
+26513	Act
+Pass
+Act
+26517	Act
+26525	Act
+26527	Act
+26533	Act
+26535	Act
+26539	Act
+26542	Act
+26544	Act
+26546	Act
+26553	Act
+26559	Act
+26564	Act
+26567	Act
+26572	Act
+26578	Act
+26590	Act
+26594	Act
+26601	Act
+26605	Act
+26609	Act
+26613	Act
+26618	Act
+26622	Act
+26625	Act
+26628	Act
+26632	Act
+26639	Act
+Act
+26644	Act
+26647	Act
+26649	Act
+26653	Act
+26659	Act
+26664	Act
+Act
+26670	Pass
+26674	Act
+26681	Act
+26686	Act
+26689	Act
+26693	Act
+26695	Act
+26698	Act
+26701	Act
+26705	Act
+26709	Act
+26711	Act
+26713	Act
+26718	Act
+26722	Act
+26724	Act
+26727	Act
+26731	Act
+26735	Act
+Pass
+26740	Act
+26743	Act
+26745	Act
+26750	Act
+26754	Act
+26762	Act
+26773	Act
+26775	Act
+26779	Act
+26784	Act
+26789	Act
+26794	Act
+26799	Act
+26804	Act
+26808	Act
+26811	Act
+26815	Act
+26818	Act
+26821	Act
+26825	Act
+26828	Act
+26833	Act
+26836	Act
+26840	Act
+26843	Act
+26848	Act
+26854	Act
+26858	Act
+26861	Act
+26866	Act
+26870	Act
+26873	Act
+26877	Act
+26883	Act
+26889	Act
+26891	Act
+26894	Act
+26899	Act
+26906	Act
+26912	Act
+26917	Act
+26919	Act
+Act
+26924	Act
+26928	Act
+26934	Act
+Act
+26941	Act
+26943	Act
+26947	Act
+26953	Act
+Pass
+26958	Act
+26960	Pass
+26965	Act
+26969	Act
+Act
+26976	Act
+26980	Act
+26984	Act
+26988	Act
+26991	Act
+26994	Act
+26998	Act
+27004	Act
+27009	Act
+27011	Act
+27016	Act
+27020	Act
+27022	Act
+27024	Act
+27027	Act
+27031	Pass
+27034	Act
+27037	Act
+27046	Act
+27049	Act
+27052	Act
+27058	Act
+27063	Act
+27065	Act
+27069	Act
+27071	Act
+27073	Act
+27079	Act
+27082	Act
+27088	Act
+27092	Act
+27098	Act
+27102	Act
+27105	Act
+27110	Act
+27122	Act
+27130	Act
+27133	Act
+27137	Act
+27142	Act
+27148	Act
+27150	Act
+27154	Act
+27159	Act
+27163	Act
+27167	Act
+27172	Act
+27175	Act
+27180	Act
+27183	Act
+27186	Act
+27190	Act
+27193	Act
+27198	Act
+27202	Act
+27204	Act
+27208	Act
+27210	Act
+27212	Act
+27218	Act
+27223	Act
+27228	Act
+27231	Act
+27234	Act
+27236	Act
+27239	Act
+27241	Act
+Act
+27247	Act
+27250	Act
+27253	Act
+27257	Act
+27259	Act
+27266	Act
+27269	Act
+27272	Act
+27274	Act
+27277	Act
+27282	Act
+27284	Act
+27286	Act
+27291	Act
+Act
+27296	Act
+Pass
+27307	Act
+27316	Act
+27318	Act
+27326	Act
+Act
+27329	Act
+27336	Act
+27340	Act
+27343	Act
+27345	Act
+27348	Act
+27352	Act
+Act
+27360	Act
+27365	Act
+Act
+27375	Act
+27377	Act
+27379	Act
+27383	Act
+27391	Act
+27394	Act
+27396	Act
+27400	Act
+Act
+27410	Act
+27415	Act
+27418	Act
+27426	Act
+27431	Act
+27438	Act
+27440	Act
+27442	Pass
+Act
+27446	Act
+Act
+27457	Act
+27460	Act
+27467	Act
+27472	Act
+27475	Act
+27478	Act
+27482	Act
+27485	Act
+27492	Act
+27494	Act
+27502	Act
+27511	Pass
+Act
+27515	Act
+27518	Act
+27523	Act
+27530	Act
+27541	Act
+27547	Act
+27549	Act
+27556	Act
+27561	Act
+27564	Act
+27566	Act
+27569	Act
+27577	Act
+27588	Act
+27593	Act
+27595	Act
+27597	Act
+27601	Act
+Pass
+Act
+27607	Act
+27611	Act
+27615	Act
+27619	Act
+27622	Act
+Act
+27630	Act
+27637	Act
+27642	Act
+27645	Act
+27648	Act
+27651	Act
+27655	Act
+27660	Act
+27663	Act
+27670	Act
+27675	Act
+Act
+Act
+27681	Act
+27683	Act
+27686	Act
+Act
+Act
+27691	Act
+27696	Act
+27699	Act
+27702	Act
+27709	Act
+27716	Act
+27720	Act
+27726	Pass
+27732	Act
+27737	Act
+27741	Act
+27748	Act
+Act
+27757	Act
+27759	Act
+Act
+27767	Act
+27772	Act
+27777	Act
+27783	Act
+27786	Act
+27788	Act
+27792	Act
+27795	Act
+27797	Act
+Act
+27802	Act
+27805	Act
+27808	Act
+27810	Act
+27812	Act
+27818	Act
+27820	Act
+27823	Act
+27828	Act
+27831	Act
+27836	Act
+27840	Act
+Act
+27844	Act
+27848	Act
+27855	Act
+27862	Act
+27865	Act
+27869	Act
+27873	Act
+27876	Act
+Act
+27882	Act
+27886	Act
+27896	Act
+27899	Act
+27906	Act
+27909	Act
+27912	Act
+27914	Act
+27918	Act
+27921	Act
+27925	Act
+Act
+27928	Act
+27936	Act
+Act
+27941	Act
+27947	Act
+Act
+27950	Act
+27953	Act
+27957	Act
+Act
+27962	Act
+27965	Act
+27969	Act
+Act
+27978	Act
+27981	Act
+Act
+27985	Act
+Act
+27990	Act
+27992	Act
+27996	Act
+28002	Act
+28004	Act
+28007	Act
+28011	Act
+Act
+28014	Act
+28020	Act
+28030	Pass
+Act
+28036	Act
+28039	Act
+28041	Act
+28048	Act
+28050	Act
+28054	Act
+28060	Act
+28063	Act
+28073	Act
+28076	Act
+28082	Act
+28089	Act
+Act
+28095	Act
+28099	Act
+28110	Act
+28116	Act
+28118	Act
+28124	Act
+28129	Act
+28137	Pass
+Act
+28144	Act
+28153	Act
+28155	Pass
+Act
+Act
+28162	Act
+28168	Act
+28173	Act
+28177	Act
+28181	Act
+28183	Act
+Act
+28186	Act
+28194	Act
+Act
+28197	Act
+28203	Act
+28208	Act
+Act
+28212	Act
+28216	Act
+28219	Act
+28223	Act
+28227	Act
+28236	Act
+28240	Act
+28242	Act
+28245	Act
+28251	Act
+28256	Act
+28261	Act
+28263	Act
+28266	Act
+28270	Act
+28272	Act
+28275	Act
+28279	Act
+28283	Act
+28288	Act
+28293	Act
+28297	Act
+28302	Act
+28310	Pass
+Act
+28317	Act
+28319	Act
+28321	Act
+28326	Act
+28330	Act
+28333	Act
+28338	Act
+28342	Act
+28346	Act
+28352	Act
+28357	Act
+28360	Act
+28363	Act
+28369	Act
+28374	Act
+28378	Act
+28384	Act
+28386	Act
+28392	Act
+28395	Act
+28398	Act
+Act
+Act
+28404	Act
+28408	Act
+28411	Act
+28414	Act
+Act
+28417	Act
+28425	Act
+28431	Act
+28436	Act
+28440	Act
+28444	Act
+28448	Act
+28455	Act
+28458	Act
+Act
+28464	Act
+28469	Act
+28471	Act
+28478	Act
+28482	Act
+28485	Act
+28487	Act
+28490	Act
+28493	Act
+28497	Act
+28501	Act
+28506	Act
+28510	Act
+Act
+28518	Act
+28523	Act
+28526	Act
+28531	Act
+28536	Act
+28541	Act
+28544	Act
+28548	Act
+28550	Act
+28557	Act
+28559	Act
+28563	Act
+28565	Act
+28568	Act
+28572	Act
+28577	Act
+28585	Act
+28587	Act
+28594	Act
+Act
+28599	Act
+28603	Act
+28608	Act
+28611	Act
+Act
+28617	Act
+28622	Act
+28625	Act
+28631	Act
+28637	Act
+28645	Act
+28649	Act
+Act
+28654	Act
+28656	Act
+28658	Act
+28663	Act
+28668	Act
+28672	Act
+28676	Act
+28680	Act
+Act
+28683	Act
+28689	Act
+Act
+28696	Act
+28699	Act
+28702	Act
+28704	Act
+28709	Act
+28711	Act
+28717	Act
+28719	Act
+28724	Act
+28730	Act
+Pass
+28734	Act
+28736	Act
+28744	Act
+Act
+28752	Act
+28754	Act
+28762	Act
+28766	Act
+28771	Act
+28774	Act
+Act
+28782	Act
+28788	Act
+Act
+28792	Act
+28799	Act
+28801	Act
+28806	Act
+28810	Act
+28813	Act
+28821	Act
+28823	Act
+28827	Act
+28833	Act
+28836	Act
+28839	Act
+28844	Act
+28848	Act
+28853	Act
+Act
+28859	Act
+28864	Act
+28868	Act
+28872	Act
+Act
+28878	Act
+28880	Act
+28885	Act
+28889	Act
+28892	Act
+28894	Act
+28896	Act
+28899	Act
+28905	Act
+28908	Act
+28912	Act
+28918	Act
+28921	Act
+28923	Act
+28928	Act
+28933	Act
+28935	Act
+28942	Act
+28947	Act
+28950	Act
+28954	Act
+28956	Act
+28960	Act
+28968	Act
+Act
+28973	Act
+28977	Act
+28981	Act
+28984	Act
+28988	Act
+28992	Act
+28995	Act
+28997	Act
+29002	Act
+29007	Act
+29011	Act
+29013	Act
+29017	Act
+29019	Act
+29021	Act
+29031	Act
+29034	Act
+Act
+29040	Act
+29044	Act
+Act
+29048	Act
+29051	Act
+29057	Act
+29060	Act
+29063	Act
+29068	Act
+29071	Act
+Act
+29078	Act
+29082	Act
+29085	Act
+29093	Pass
+Act
+Act
+29099	Act
+29106	Act
+29112	Act
+Act
+29116	Act
+29120	Act
+Act
+29126	Act
+Act
+29132	Act
+29134	Act
+29138	Act
+Act
+29142	Act
+29148	Act
+29157	Act
+29160	Act
+Act
+29166	Pass
+Pass
+Act
+29170	Act
+29172	Act
+Act
+29178	Act
+29184	Act
+Act
+29188	Act
+29190	Act
+Act
+29194	Act
+29197	Act
+29203	Act
+29206	Act
+29209	Act
+29211	Act
+29215	Act
+29219	Act
+29222	Act
+29224	Pass
+29227	Act
+29229	Act
+29233	Act
+29235	Act
+Act
+29243	Act
+29245	Act
+Act
+Act
+29252	Act
+29256	Act
+29258	Act
+Act
+29265	Act
+29267	Act
+29274	Act
+29277	Act
+29282	Act
+29288	Act
+29291	Act
+29295	Act
+29300	Act
+29302	Act
+Act
+29310	Act
+29317	Act
+29320	Act
+29322	Act
+29327	Act
+29330	Act
+29333	Act
+29342	Act
+29346	Act
+29351	Act
+29355	Act
+29357	Act
+29365	Act
+29367	Act
+29369	Act
+29374	Act
+29376	Act
+29378	Act
+29381	Act
+29387	Act
+29390	Pass
+Act
+29394	Act
+Act
+29402	Act
+Act
+29406	Act
+29412	Pass
+Act
+29417	Act
+29419	Act
+29422	Act
+29428	Act
+29430	Pass
+Act
+29433	Act
+29437	Act
+29439	Act
+29444	Act
+29449	Act
+29456	Act
+29460	Act
+29465	Act
+29467	Pass
+Act
+29470	Act
+Act
+29478	Act
+29481	Act
+29484	Act
+29488	Act
+29493	Act
+29495	Act
+29499	Act
+29502	Act
+29505	Act
+29508	Act
+29511	Act
+29513	Act
+29518	Act
+29521	Act
+29524	Act
+29526	Act
+29531	Act
+29534	Act
+Act
+29539	Act
+29542	Act
+29544	Act
+29547	Act
+29549	Act
+29556	Act
+29558	Act
+29562	Act
+29567	Act
+29569	Act
+Act
+29574	Act
+29581	Act
+29585	Act
+29587	Act
+29589	Act
+29592	Act
+29599	Act
+29604	Act
+29608	Act
+29610	Act
+29614	Pass
+Act
+29617	Act
+29621	Pass
+29623	Act
+29628	Act
+Act
+29632	Act
+29634	Act
+29640	Pass
+Act
+29645	Act
+29648	Act
+29651	Act
+29654	Act
+29658	Act
+29660	Act
+29665	Act
+29670	Act
+29673	Act
+29676	Act
+29679	Act
+29682	Act
+29687	Act
+29691	Act
+29695	Act
+29698	Act
+29700	Act
+29703	Act
+29706	Act
+29714	Act
+29717	Act
+Act
+29721	Act
+29723	Act
+29725	Act
+29731	Act
+29735	Act
+29742	Act
+Act
+29748	Act
+29751	Act
+29756	Act
+29759	Act
+29761	Act
+29764	Act
+29769	Act
+29776	Act
+29780	Act
+29785	Act
+29789	Act
+29793	Act
+29799	Act
+29804	Act
+29808	Act
+29815	Act
+29818	Act
+29823	Act
+29825	Act
+29831	Act
+29833	Act
+29838	Act
+29844	Act
+29850	Act
+29852	Act
+29854	Act
+29858	Act
+29865	Act
+29869	Act
+29877	Act
+29879	Act
+29884	Act
+29889	Act
+29896	Act
+Act
+29899	Act
+29901	Act
+29904	Act
+29907	Act
+29910	Act
+29912	Act
+29914	Act
+29917	Act
+29920	Act
+29923	Act
+29925	Act
+29933	Act
+29940	Act
+29944	Act
+29947	Act
+29949	Act
+29951	Act
+29955	Act
+29959	Act
+29962	Act
+29968	Act
+29971	Act
+29975	Act
+29980	Act
+29985	Act
+29988	Act
+29993	Act
+29998	Act
+30003	Act
+30010	Act
+30013	Act
+30018	Act
+Act
+30023	Act
+30025	Act
+30033	Act
+30036	Act
+30041	Act
+30045	Act
+30051	Act
+30057	Act
+Act
+30062	Act
+30064	Act
+30068	Act
+30075	Act
+30081	Act
+30086	Act
+30088	Act
+30091	Act
+30094	Act
+30098	Act
+30100	Act
+30102	Act
+30106	Act
+Act
+30114	Act
+30116	Act
+30124	Act
+30128	Act
+30135	Act
+30138	Act
+30140	Act
+30143	Act
+30146	Act
+30150	Act
+30154	Act
+30160	Act
+30166	Act
+30169	Act
+30173	Act
+30179	Act
+30182	Act
+30185	Act
+30191	Act
+30195	Act
+30199	Act
+30208	Act
+30212	Act
+30217	Act
+Act
+30229	Act
+Act
+30236	Act
+30239	Act
+30245	Act
+30254	Act
+30256	Act
+30264	Act
+30273	Act
+Act
+30279	Act
+30283	Act
+Pass
+30289	Act
+30291	Act
+30294	Act
+30300	Act
+30303	Pass
+Act
+Act
+30307	Pass
+30310	Act
+30312	Act
+30317	Act
+30319	Act
+30321	Act
+30324	Act
+30326	Act
+30331	Act
+30335	Act
+30338	Act
+30341	Act
+30343	Act
+30345	Act
+30354	Act
+30357	Act
+30359	Act
+30364	Act
+30372	Act
+30375	Act
+30377	Act
+30381	Act
+30385	Act
+30388	Act
+30395	Act
+30400	Act
+30402	Act
+30407	Act
+30422	Act
+30427	Act
+30431	Act
+30440	Act
+Act
+30448	Act
+30452	Act
+30454	Act
+30457	Act
+Act
+30461	Act
+30469	Pass
+30474	Act
+30485	Act
+30488	Act
+30491	Act
+30494	Act
+30502	Act
+30505	Act
+30509	Act
+30516	Act
+30518	Act
+30523	Act
+30525	Act
+30529	Act
+30534	Act
+30538	Act
+30543	Act
+30547	Act
+30550	Act
+30553	Act
+30557	Act
+30561	Act
+30567	Act
+30569	Act
+30571	Act
+30574	Act
+30580	Act
+30582	Act
+Act
+30592	Act
+30597	Act
+30600	Act
+30606	Act
+30608	Act
+30612	Act
+30615	Act
+30618	Act
+30622	Act
+30625	Pass
+30630	Act
+30634	Act
+30637	Act
+30640	Act
+30645	Act
+30648	Act
+30661	Act
+30667	Act
+30676	Act
+30679	Act
+Act
+30686	Act
+30688	Act
+30694	Act
+30698	Act
+30704	Act
+30708	Act
+30710	Act
+30713	Act
+30716	Act
+30719	Act
+30723	Act
+30725	Act
+30732	Act
+30737	Act
+30743	Act
+30747	Act
+30749	Act
+30753	Act
+30755	Act
+30759	Act
+30761	Act
+30763	Act
+30768	Act
+30771	Act
+30779	Act
+30782	Act
+Act
+30785	Act
+30790	Act
+30792	Act
+30794	Act
+30799	Act
+Act
+30803	Act
+30809	Act
+30814	Act
+30820	Act
+30826	Act
+30831	Act
+30833	Act
+30837	Act
+30839	Act
+Act
+30844	Act
+30846	Act
+30850	Act
+30855	Act
+30857	Act
+30859	Act
+30861	Act
+30865	Act
+30870	Act
+30874	Act
+30880	Act
+30882	Act
+30886	Act
+30889	Act
+Act
+30893	Act
+30897	Act
+30899	Act
+30901	Act
+30905	Act
+30907	Act
+30909	Act
+30912	Act
+30917	Act
+30922	Act
+30924	Act
+30927	Act
+30931	Act
+30936	Act
+30940	Pass
+30944	Act
+30948	Act
+30954	Pass
+Act
+30957	Act
+30959	Act
+30962	Act
+30972	Act
+30975	Act
+Act
+30980	Act
+30984	Act
+Act
+30988	Act
+30993	Act
+30996	Act
+31001	Act
+31003	Act
+31006	Act
+31011	Act
+31015	Act
+31020	Act
+Act
+31023	Act
+31027	Act
+31030	Act
+31033	Act
+31035	Act
+31038	Act
+31041	Pass
+31050	Pass
+Act
+31055	Act
+31058	Act
+Act
+31065	Act
+31069	Act
+31071	Act
+Act
+31078	Act
+31082	Act
+31086	Act
+31088	Act
+31099	Act
+31104	Act
+31109	Act
+31115	Act
+31118	Act
+31121	Act
+31126	Act
+31133	Act
+31137	Act
+31146	Act
+31150	Act
+31161	Act
+31164	Act
+31170	Pass
+Act
+31176	Pass
+Act
+31182	Act
+31189	Act
+31193	Act
+31196	Act
+31199	Pass
+Act
+Act
+31204	Act
+31210	Act
+31216	Act
+31223	Act
+Act
+31232	Act
+31234	Act
+31243	Act
+31245	Act
+31248	Act
+31258	Act
+31263	Act
+31266	Act
+31273	Act
+31276	Act
+31278	Act
+31282	Act
+31286	Act
+Act
+31290	Act
+31292	Pass
+31294	Act
+31300	Act
+31305	Act
+31309	Act
+Pass
+31316	Act
+Act
+31325	Act
+31331	Pass
+Act
+31335	Act
+31338	Act
+31341	Pass
+31344	Act
+31346	Act
+31351	Act
+31356	Act
+31360	Act
+31365	Act
+Act
+31370	Act
+31372	Act
+31378	Act
+31382	Act
+31385	Act
+31392	Act
+Act
+31399	Act
+31401	Act
+31406	Act
+31414	Act
+31416	Act
+31418	Act
+31420	Act
+Act
+31424	Act
+31432	Act
+31437	Act
+31439	Act
+Act
+31443	Pass
+31448	Act
+31453	Act
+31456	Act
+31459	Act
+31462	Act
+31465	Act
+31467	Act
+31470	Act
+31474	Act
+31483	Act
+31488	Act
+31490	Act
+31493	Act
+31499	Act
+Act
+31505	Act
+Act
+31512	Act
+31515	Act
+31517	Act
+31524	Act
+31529	Act
+31532	Act
+31538	Act
+31541	Act
+31545	Act
+Act
+Act
+31549	Act
+31552	Act
+31556	Act
+Act
+31560	Act
+31566	Act
+31572	Act
+31580	Pass
+31585	Pass
+31589	Act
+31595	Act
+Act
+31599	Act
+Act
+Act
+31606	Act
+31611	Act
+31617	Act
+31619	Pass
+Act
+Act
+31626	Act
+31630	Act
+31641	Act
+Act
+31645	Act
+31650	Act
+31653	Act
+31657	Act
+31659	Act
+31662	Act
+Act
+31669	Act
+31671	Act
+31674	Act
+31676	Act
+31684	Act
+31689	Act
+31696	Act
+31698	Act
+31701	Act
+31708	Pass
+Act
+31712	Act
+Act
+31716	Act
+31718	Act
+31722	Act
+31727	Act
+31730	Act
+31733	Act
+31735	Act
+31738	Act
+31741	Act
+31745	Act
+31756	Act
+31763	Act
+31768	Pass
+Act
+Act
+31780	Act
+31782	Act
+31784	Act
+31788	Act
+31794	Act
+31798	Act
+31800	Act
+31802	Act
+31809	Act
+31813	Act
+31819	Act
+31824	Act
+31827	Act
+31830	Act
+31834	Act
+31836	Act
+31840	Act
+31843	Act
+31847	Act
+31850	Act
+31852	Act
+31856	Act
+31858	Act
+31869	Act
+31872	Act
+31878	Act
+Act
+31883	Act
+31886	Act
+31890	Act
+31893	Act
+31895	Act
+31898	Act
+31901	Act
+31904	Act
+31910	Act
+Act
+31916	Act
+31924	Act
+31927	Act
+31932	Act
+31937	Act
+31941	Act
+31944	Act
+31946	Act
+31955	Act
+31959	Act
+31961	Act
+31963	Act
+31969	Act
+31971	Act
+31973	Act
+31976	Pass
+Act
+31979	Pass
+31981	Act
+31985	Act
+31992	Act
+31995	Act
+31998	Act
+Act
+32002	Act
+32005	Act
+32008	Act
+32012	Act
+32014	Act
+32018	Act
+Act
+32021	Act
+32024	Act
+32026	Act
+32029	Act
+32031	Act
+32034	Act
+32039	Act
+32042	Act
+32048	Act
+32051	Act
+Act
+32055	Act
+32064	Act
+32066	Act
+32073	Act
+32075	Act
+32078	Act
+Act
+32086	Act
+32091	Act
+Act
+32095	Act
+32098	Act
+32101	Act
+32103	Act
+32106	Act
+32115	Act
+32119	Act
+32125	Act
+Act
+32132	Act
+32134	Act
+32136	Act
+32139	Act
+32143	Act
+32146	Act
+32149	Act
+32151	Act
+32159	Act
+32161	Act
+32166	Act
+32168	Act
+32173	Act
+32175	Act
+32179	Pass
+Act
+32185	Pass
+Act
+32192	Pass
+Act
+32198	Act
+32204	Act
+32212	Act
+Act
+32217	Act
+32223	Act
+32226	Act
+Act
+32230	Act
+32234	Act
+32237	Act
+32242	Act
+32247	Act
+32252	Act
+32257	Act
+32260	Act
+32265	Act
+32272	Act
+Act
+32275	Act
+32278	Act
+32280	Act
+32283	Act
+32286	Act
+32289	Act
+32295	Act
+32297	Act
+32303	Act
+Act
+32310	Act
+32313	Act
+32318	Act
+32322	Act
+Act
+32327	Act
+32330	Act
+32336	Act
+32343	Act
+32346	Act
+32348	Act
+32351	Act
+Act
+32358	Act
+Act
+32363	Act
+32365	Act
+32372	Act
+32375	Act
+32381	Act
+Act
+32386	Act
+32388	Act
+32393	Act
+32395	Act
+32398	Act
+32401	Act
+Act
+32406	Act
+32415	Act
+32422	Act
+32425	Act
+32433	Act
+32436	Act
+32440	Act
+32445	Act
+32450	Act
+32453	Act
+32460	Act
+32463	Act
+32467	Act
+32469	Act
+32471	Act
+32478	Act
+32480	Act
+32489	Act
+32494	Act
+32500	Act
+32506	Act
+32508	Act
+32511	Act
+32527	Act
+32531	Act
+32537	Act
+32539	Act
+32545	Act
+32548	Act
+32552	Act
+32556	Act
+32561	Act
+32563	Pass
+32569	Act
+32575	Act
+32578	Act
+32581	Act
+32584	Act
+32589	Act
+32592	Act
+32603	Act
+Act
+32607	Act
+32610	Act
+32614	Act
+32620	Act
+32624	Act
+32626	Act
+32629	Act
+32640	Act
+32643	Act
+32647	Act
+32650	Act
+32654	Act
+32670	Act
+32674	Act
+32677	Act
+32679	Act
+32684	Act
+32686	Pass
+32692	Act
+32695	Act
+32700	Act
+32708	Act
+32711	Act
+Act
+32719	Act
+32722	Act
+32728	Act
+32731	Act
+32735	Act
+32740	Act
+32745	Act
+32749	Act
+32755	Act
+32760	Act
+Act
+32765	Act
+32769	Act
+32773	Act
+32781	Act
+32788	Act
+32791	Act
+32795	Act
+32802	Act
+32804	Act
+32807	Act
+32811	Act
+32813	Act
+32817	Act
+32819	Act
+32822	Act
+32824	Act
+32826	Act
+32830	Act
+32834	Act
+32837	Act
+32845	Act
+32848	Act
+32851	Act
+32854	Act
+Act
+32859	Act
+32862	Act
+32866	Act
+32871	Act
+32875	Act
+32880	Act
+32885	Act
+32889	Act
+Act
+Act
+32894	Act
+32902	Act
+32907	Act
+32910	Act
+32915	Act
+Act
+32921	Act
+32925	Act
+32930	Act
+32933	Act
+32944	Act
+32946	Act
+32951	Act
+32960	Act
+32962	Act
+32969	Act
+32977	Act
+32984	Act
+Act
+32990	Act
+32993	Pass
+32998	Act
+33000	Pass
+33004	Act
+33006	Pass
+33009	Act
+33017	Act
+33020	Act
+Act
+33023	Act
+33027	Pass
+Act
+33034	Act
+33036	Act
+33040	Act
+33045	Act
+33047	Act
+33054	Act
+Act
+33064	Act
+33066	Act
+33071	Act
+33078	Act
+33082	Pass
+33084	Act
+33088	Act
+33093	Act
+33100	Act
+33105	Act
+33112	Act
+33114	Act
+33117	Act
+33122	Act
+33127	Act
+33129	Act
+33135	Act
+33140	Act
+33144	Act
+33149	Act
+33152	Act
+33155	Act
+33159	Act
+33162	Act
+33168	Act
+33172	Act
+33177	Act
+33180	Act
+33183	Act
+33190	Act
+Act
+33196	Act
+33200	Act
+33205	Act
+33212	Act
+33215	Act
+33221	Act
+33225	Act
+33230	Act
+33233	Act
+33240	Act
+33243	Act
+33247	Act
+33250	Act
+33254	Act
+33261	Act
+33263	Act
+33266	Act
+33268	Act
+33273	Act
+33278	Act
+33284	Act
+33288	Act
+33293	Act
+33300	Act
+33303	Act
+33307	Act
+33310	Act
+33318	Act
+33321	Pass
+33326	Act
+33331	Act
+33335	Act
+33344	Act
+33346	Act
+33352	Act
+33358	Act
+33360	Act
+33364	Pass
+33367	Act
+33370	Act
+33375	Act
+33377	Act
+33379	Act
+33383	Act
+33386	Act
+33392	Act
+33396	Act
+33400	Act
+33404	Act
+33412	Act
+33416	Act
+33419	Act
+33422	Act
+33429	Act
+33432	Act
+33436	Act
+33439	Act
+33446	Act
+33448	Act
+33452	Act
+33457	Act
+33460	Act
+33465	Act
+Act
+33471	Act
+33473	Act
+33489	Act
+33499	Act
+33503	Act
+33513	Pass
+Act
+33517	Act
+Act
+33522	Act
+Act
+33527	Act
+33531	Act
+33538	Act
+33546	Act
+Act
+33551	Act
+33555	Act
+33559	Act
+33561	Act
+33565	Act
+33568	Act
+33570	Act
+33574	Act
+33576	Act
+33582	Act
+33588	Act
+33592	Act
+33596	Act
+33604	Act
+33608	Act
+33610	Act
+33613	Act
+33615	Act
+33618	Act
+33621	Act
+33623	Act
+33625	Act
+33629	Act
+33634	Act
+33638	Act
+33644	Act
+33648	Act
+33651	Act
+33653	Act
+33657	Act
+33659	Act
+Act
+33667	Act
+33670	Act
+33672	Act
+33674	Act
+33679	Pass
+Act
+33685	Act
+33691	Pass
+Act
+33702	Act
+33705	Act
+33708	Act
+33717	Act
+33726	Act
+33730	Act
+33735	Act
+33740	Act
+33745	Act
+33751	Act
+33753	Act
+33757	Act
+Pass
+33762	Act
+33765	Act
+33773	Act
+33778	Act
+33786	Act
+33789	Act
+33793	Act
+33800	Act
+33805	Act
+33807	Act
+33812	Act
+Act
+33818	Act
+33823	Act
+33827	Act
+33831	Act
+33838	Act
+33843	Act
+33845	Act
+33848	Act
+33852	Act
+33856	Act
+33859	Act
+33864	Act
+Act
+33869	Act
+33871	Act
+33875	Act
+33877	Pass
+33884	Act
+33887	Act
+33893	Act
+33895	Act
+33901	Act
+33906	Act
+33908	Act
+33912	Act
+33914	Act
+33921	Act
+33923	Act
+33925	Act
+33931	Act
+33934	Act
+33942	Act
+33944	Act
+33950	Act
+33955	Act
+33962	Act
+33967	Act
+33971	Act
+33973	Act
+33976	Act
+33979	Act
+33989	Act
+33995	Act
+Act
+34001	Act
+34007	Act
+34010	Act
+34016	Act
+34018	Act
+34022	Act
+34026	Act
+34031	Act
+34033	Act
+34037	Act
+34043	Act
+34045	Act
+34049	Act
+34053	Act
+34058	Act
+34063	Act
+34067	Act
+34072	Act
+34077	Pass
+Act
+34083	Act
+34092	Act
+34097	Act
+34100	Act
+34106	Act
+34109	Act
+34114	Act
+34121	Act
+34127	Act
+34129	Act
+34135	Act
+34142	Pass
+Pass
+Act
+34149	Act
+34152	Act
+34156	Act
+34159	Pass
+34163	Act
+34170	Act
+34174	Act
+34184	Act
+34186	Act
+34188	Act
+34195	Act
+34204	Act
+34211	Act
+Act
+34219	Act
+34222	Act
+34227	Act
+34236	Act
+34240	Act
+34250	Act
+34256	Act
+34265	Act
+34281	Act
+34285	Act
+34289	Act
+34294	Act
+34296	Act
+34299	Act
+34304	Act
+34313	Act
+Pass
+34318	Act
+34324	Act
+34326	Act
+34330	Act
+34333	Act
+34335	Act
+34338	Act
+34342	Act
+34346	Act
+34350	Act
+34353	Act
+34365	Act
+34369	Act
+34372	Act
+34376	Act
+34378	Act
+34383	Act
+34387	Act
+34391	Act
+34397	Act
+34399	Act
+34408	Act
+34412	Act
+34417	Act
+34423	Act
+34429	Act
+34437	Act
+34445	Act
+34456	Act
+34459	Act
+34462	Act
+34464	Act
+34467	Act
+Act
+34470	Act
+34475	Act
+34479	Act
+Act
+34486	Act
+34492	Act
+34496	Act
+Act
+34500	Act
+34506	Act
+34508	Act
+34511	Act
+34515	Act
+34520	Act
+Act
+34523	Act
+Act
+34528	Act
+34530	Act
+34534	Act
+34537	Act
+34540	Act
+34546	Act
+34548	Act
+34551	Act
+34557	Act
+34563	Pass
+Act
+34568	Act
+34572	Act
+34579	Act
+34583	Act
+34593	Act
+34596	Act
+34599	Act
+34605	Act
+34610	Act
+34615	Act
+34620	Pass
+34624	Act
+34627	Act
+34631	Act
+34641	Act
+34646	Act
+34655	Act
+34660	Act
+34666	Act
+34671	Act
+34674	Act
+34678	Act
+34690	Act
+34695	Act
+34697	Act
+34699	Act
+34704	Act
+34707	Act
+34709	Act
+34713	Act
+34717	Act
+34719	Act
+34725	Act
+34734	Act
+34739	Act
+34743	Act
+34752	Act
+34756	Act
+34760	Act
+Act
+34763	Act
+34765	Act
+34770	Act
+34772	Act
+34776	Act
+34780	Act
+Act
+34785	Act
+34789	Act
+34793	Act
+34798	Act
+Act
+34808	Act
+34810	Act
+34813	Pass
+34822	Act
+Act
+34825	Act
+34828	Act
+34837	Act
+34840	Act
+34842	Act
+34845	Act
+34848	Act
+34854	Act
+34863	Act
+34865	Act
+34870	Act
+34875	Act
+34878	Act
+34885	Act
+34890	Act
+34895	Act
+34897	Act
+34900	Act
+34906	Act
+34909	Act
+34913	Act
+34915	Act
+34919	Act
+34925	Act
+34929	Act
+34932	Act
+34939	Act
+34943	Act
+34950	Pass
+Act
+Act
+34958	Act
+34960	Act
+Act
+34964	Act
+Act
+34967	Act
+34973	Act
+34975	Act
+34979	Act
+34982	Act
+34990	Act
+34994	Act
+34997	Act
+35002	Act
+35008	Act
+35012	Act
+Act
+35017	Act
+35025	Act
+35031	Act
+35034	Pass
+Act
+35041	Act
+35044	Act
+35050	Act
+35052	Act
+35054	Act
+35056	Act
+35059	Act
+35064	Pass
+Act
+35069	Act
+35074	Act
+35078	Act
+35080	Act
+35084	Act
+35088	Act
+35093	Act
+35095	Act
+35100	Act
+35106	Act
+35110	Act
+35116	Act
+35119	Act
+35123	Act
+35130	Act
+35133	Act
+35140	Act
+35146	Act
+35150	Act
+35154	Act
+35159	Act
+35166	Act
+35169	Act
+35174	Act
+35178	Act
+35183	Act
+35186	Act
+35191	Act
+35198	Act
+35200	Act
+35203	Act
+35212	Act
+35216	Act
+35221	Act
+35228	Act
+Act
+Act
+35233	Act
+35237	Act
+35244	Act
+Act
+Act
+35248	Act
+35253	Act
+35259	Act
+Act
+35266	Act
+35268	Act
+35273	Act
+35276	Act
+35281	Act
+35285	Act
+35291	Act
+35294	Act
+35300	Act
+35302	Act
+35305	Act
+Act
+35310	Act
+Act
+35313	Act
+35316	Act
+35322	Act
+35324	Pass
+35328	Act
+35333	Act
+35337	Act
+35339	Act
+35343	Act
+Act
+35347	Act
+35349	Act
+35357	Act
+Act
+35362	Act
+35381	Act
+35383	Act
+35386	Act
+35389	Act
+35395	Act
+35401	Act
+35403	Pass
+Act
+35408	Act
+35410	Pass
+35418	Act
+35420	Pass
+Act
+35423	Act
+35428	Act
+35431	Act
+35436	Act
+Act
+Pass
+35447	Pass
+Act
+35454	Act
+35459	Act
+35462	Act
+35466	Act
+35474	Act
+35480	Act
+35485	Pass
+Act
+35489	Act
+35492	Pass
+Act
+35495	Act
+35505	Act
+35508	Act
+35510	Act
+35514	Act
+35521	Act
+35524	Act
+35526	Act
+35529	Act
+35533	Act
+35542	Act
+35547	Act
+35552	Act
+35555	Act
+35558	Act
+35560	Pass
+Act
+35565	Act
+35568	Act
+35574	Act
+35577	Act
+35582	Act
+35598	Act
+35602	Act
+35606	Pass
+Act
+35613	Act
+35616	Act
+35622	Act
+35627	Act
+35631	Act
+Pass
+35636	Act
+35638	Act
+35642	Act
+Act
+35646	Act
+35648	Act
+35653	Act
+35655	Act
+35657	Act
+35666	Act
+35670	Act
+35674	Act
+35678	Act
+35682	Act
+35688	Act
+Act
+35692	Act
+35698	Act
+Act
+35704	Act
+35707	Act
+35712	Act
+35715	Act
+35719	Act
+35723	Act
+35727	Act
+35730	Act
+35733	Act
+35736	Act
+35739	Act
+35748	Act
+35754	Act
+35759	Act
+35765	Act
+35774	Act
+35780	Act
+35791	Act
+35809	Act
+35820	Act
+35833	Act
+35839	Act
+35847	Act
+35854	Pass
+35861	Act
+35869	Act
+35873	Act
+Act
+35901	Act
+35904	Act
+35909	Act
+35911	Act
+35913	Act
+35917	Act
+35927	Act
+35936	Act
+35938	Act
+35948	Act
+35954	Act
+35959	Act
+35977	Pass
+Act
+35982	Pass
+35985	Pass
+Act
+35994	Act
+35997	Act
+35999	Act
+36023	Act
+36025	Act
+36035	Act
+36038	Act
+36051	Act
+36054	Act
+36076	Act
+36080	Pass
+36087	Act
+36097	Act
+36101	Act
+36109	Pass
+36113	Act
+36123	Pass
+36130	Act
+36134	Act
+36136	Act
+36148	Act
+36155	Pass
+Act
+36158	Act
+36168	Act
+36175	Act
+Pass
+Act
+36182	Act
+36186	Pass
+36189	Act
+36191	Pass
+Act
+36195	Act
+36201	Act
+36205	Act
+Act
+36208	Act
+36210	Act
+36212	Act
+36216	Act
+36218	Act
+36220	Act
+36222	Act
+36225	Pass
+36232	Act
+36235	Act
+36241	Pass
+36251	Act
+Act
+36255	Act
+Act
+Act
+36263	Pass
+36268	Act
+36275	Act
+36277	Act
+36280	Act
+36284	Act
+36287	Act
+36291	Act
+36299	Act
+36311	Act
+36313	Act
+36316	Act
+36319	Act
+Act
+36327	Pass
+36331	Act
+36339	Act
+36344	Act
+36354	Act
+36369	Act
+36371	Act
+36376	Pass
+36383	Pass
+36386	Act
+36389	Act
+36393	Act
+36401	Act
+36404	Act
+36406	Act
+36411	Pass
+Act
+36418	Act
+36423	Act
+36429	Act
+36435	Act
+36438	Act
+36443	Act
+36445	Act
+36454	Act
+36461	Act
+36471	Act
+36476	Act
+36486	Act
+36490	Pass
+36492	Pass
+Act
+36508	Act
+36514	Act
+36519	Act
+36526	Act
+Act
+36531	Act
+36540	Act
+36543	Act
+36550	Act
+36553	Act
+36562	Act
+36564	Act
+36569	Act
+36573	Act
+36576	Act
+36579	Act
+36583	Act
+36588	Act
+36591	Act
+36596	Act
+36605	Act
+36609	Act
+36612	Act
+36619	Act
+36626	Act
+36629	Act
+36632	Act
+36637	Pass
+36640	Act
+36643	Pass
+36646	Act
+36650	Pass
+36653	Act
+36667	Act
+36672	Act
+36676	Act
+36679	Act
+36683	Act
+36686	Act
+36689	Act
+36692	Act
+36694	Act
+36697	Act
+36699	Pass
+36701	Pass
+Act
+36707	Act
+36710	Act
+36715	Act
+36719	Act
+36722	Act
+36735	Act
+36738	Act
+36743	Act
+36753	Act
+36757	Act
+36760	Act
+36765	Act
+36770	Act
+36774	Act
+36777	Act
+36779	Act
+Pass
+Act
+36785	Act
+36787	Act
+36791	Act
+36795	Act
+36798	Act
+36804	Act
+36806	Act
+Act
+36810	Act
+36815	Act
+36820	Act
+36822	Act
+36824	Act
+36834	Act
+36853	Act
+36859	Act
+36864	Act
+36869	Act
+36873	Act
+36906	Act
+36911	Act
+Pass
+Act
+36923	Act
+36925	Act
+36931	Act
+36936	Act
+36941	Act
+36943	Act
+36947	Pass
+36950	Act
+36954	Act
+36956	Act
+36959	Act
+36967	Act
+36972	Act
+36983	Act
+36990	Act
+36996	Pass
+36999	Act
+37002	Act
+37007	Act
+37011	Pass
+37017	Pass
+37023	Act
+Pass
+Act
+37035	Pass
+37041	Act
+37049	Act
+37059	Act
+37064	Act
+37069	Act
+Act
+37074	Act
+37076	Act
+37081	Pass
+Act
+37090	Act
+37096	Act
+37107	Act
+37118	Act
+37122	Pass
+Act
+37132	Act
+37138	Pass
+Act
+37147	Act
+37154	Act
+37161	Act
+37166	Act
+37168	Pass
+37186	Act
+37193	Act
+37200	Pass
+37205	Act
+37211	Pass
+Act
+37215	Act
+37220	Act
+37222	Act
+Act
+37225	Act
+37228	Act
+37232	Act
+37242	Act
+37252	Act
+37257	Act
+37266	Act
+37270	Act
+37274	Act
+37279	Act
+37281	Act
+37291	Act
+37296	Act
+37298	Act
+37300	Act
+37302	Act
+37304	Act
+37307	Act
+37309	Act
+Act
+37312	Act
+37314	Act
+37317	Act
+Act
+37320	Act
+Act
+37323	Act
+37329	Act
+37332	Act
+37336	Act
+37338	Act
+37348	Act
+Act
+37363	Act
+Act
+37371	Act
+37375	Act
+37378	Act
+37381	Pass
+Act
+37386	Pass
+Act
+37390	Act
+37392	Act
+37396	Act
+37400	Act
+Act
+37405	Act
+37408	Act
+37413	Pass
+37417	Act
+37423	Act
+Act
+37426	Act
+37433	Act
+37436	Pass
+Act
+37440	Act
+37444	Act
+37447	Act
+37451	Act
+37456	Act
+37463	Act
+37466	Act
+37469	Act
+37471	Act
+37478	Act
+37485	Act
+Act
+37492	Act
+37496	Act
+Act
+37502	Act
+37504	Act
+37519	Act
+37523	Act
+37527	Act
+Act
+37531	Pass
+37548	Act
+37553	Act
+37556	Act
+37559	Act
+37563	Act
+37565	Act
+37567	Act
+37569	Act
+37575	Act
+37579	Pass
+37581	Act
+37591	Act
+37595	Act
+37599	Act
+37604	Act
+37609	Act
+37612	Act
+37615	Act
+Act
+37621	Act
+37628	Act
+37642	Act
+37651	Act
+37657	Act
+37664	Act
+Act
+37670	Act
+37672	Act
+37674	Act
+37677	Act
+37679	Act
+37683	Act
+37685	Act
+37687	Act
+37691	Act
+37694	Act
+37696	Act
+37701	Act
+37703	Act
+37705	Act
+37708	Act
+37710	Act
+37714	Act
+37722	Act
+37726	Act
+37733	Act
+37738	Pass
+37742	Pass
+Act
+37745	Act
+37747	Act
+37753	Act
+37755	Act
+37766	Act
+37773	Act
+37776	Act
+37780	Act
+37787	Act
+37794	Pass
+37799	Act
+37805	Act
+37809	Act
+37811	Pass
+37814	Act
+37834	Act
+37837	Act
+37840	Pass
+Act
+37847	Act
+Act
+37852	Act
+37860	Act
+37864	Act
+37866	Act
+37873	Pass
+Act
+37878	Pass
+Act
+37887	Act
+37893	Act
+37897	Act
+37908	Act
+37918	Act
+37924	Act
+37929	Act
+37934	Pass
+37940	Act
+37947	Act
+37950	Act
+37958	Act
+37960	Pass
+Act
+37964	Act
+Act
+37972	Act
+Act
+37978	Act
+37985	Act
+Act
+37991	Act
+Act
+37997	Act
+38001	Act
+38014	Act
+38019	Act
+38024	Act
+38032	Act
+38052	Act
+38055	Pass
+Act
+38060	Act
+38071	Pass
+Act
+38076	Pass
+Act
+38084	Pass
+Act
+Act
+38092	Act
+38100	Act
+38105	Act
+38107	Act
+38116	Act
+38119	Act
+38122	Act
+38125	Act
+38127	Act
+38134	Pass
+38142	Act
+38144	Act
+38147	Act
+38150	Act
+Pass
+Act
+38154	Act
+38162	Act
+38173	Act
+38184	Act
+38190	Act
+38197	Act
+38199	Act
+38203	Act
+38207	Act
+38210	Act
+38212	Pass
+38220	Pass
+38239	Pass
+38244	Act
+38248	Pass
+38257	Act
+38263	Act
+38268	Pass
+Act
+38272	Act
+38275	Act
+38282	Act
+38284	Act
+38288	Act
+38292	Act
+38298	Act
+38305	Act
+38315	Act
+38319	Pass
+Act
+Act
+38328	Pass
+38330	Act
+38334	Act
+38338	Act
+38341	Act
+38344	Act
+38346	Act
+38349	Act
+38352	Act
+38355	Act
+38360	Act
+38363	Act
+38366	Act
+Act
+38374	Act
+38379	Act
+38414	Pass
+38416	Pass
+38420	Pass
+38425	Act
+38431	Act
+38439	Act
+38450	Pass
+38459	Act
+38470	Act
+38476	Act
+Act
+38482	Act
+38486	Act
+Pass
+38492	Pass
+Act
+38498	Act
+38516	Act
+38533	Act
+38535	Act
+38540	Act
+38543	Act
+38546	Act
+38550	Pass
+Act
+38557	Act
+38567	Act
+38573	Act
+38578	Act
+38583	Act
+Act
+38590	Act
+38596	Act
+Act
+38613	Act
+Act
+38616	Act
+38620	Act
+38623	Act
+38632	Act
+Act
+38638	Act
+38641	Act
+38649	Act
+38658	Act
+38660	Pass
+38664	Act
+38667	Act
+38673	Act
+38675	Act
+38677	Act
+38679	Act
+38681	Act
+38686	Act
+38695	Act
+38698	Act
+Act
+Pass
+38706	Act
+38711	Act
+38716	Act
+38723	Act
+Act
+38728	Act
+Act
+38733	Act
+38739	Act
+38741	Act
+38745	Act
+Act
+38750	Act
+38753	Pass
+Act
+38757	Act
+38761	Pass
+Act
+38765	Act
+38772	Act
+38776	Act
+38780	Act
+Act
+38783	Act
+Act
+Pass
+38795	Act
+38800	Act
+38805	Act
+38808	Act
+38813	Act
+38819	Act
+Pass
+Pass
+Act
+38826	Pass
+Act
+38830	Act
+38832	Act
+38837	Act
+38843	Act
+38852	Pass
+Act
+38856	Act
+38859	Act
+38861	Act
+38863	Act
+38865	Pass
+Act
+38868	Act
+38873	Pass
+Act
+38878	Act
+38882	Pass
+38884	Act
+38888	Pass
+Act
+38891	Act
+38897	Pass
+Act
+38902	Act
+38911	Act
+38914	Act
+38916	Pass
+38921	Act
+Act
+38926	Act
+38933	Act
+38936	Act
+Pass
+Act
+38941	Act
+Act
+Pass
+Act
+38947	Act
+38951	Act
+38954	Act
+38957	Pass
+38960	Act
+38964	Act
+38970	Act
+Act
+38977	Act
+38980	Act
+38985	Act
+38990	Act
+Pass
+38994	Pass
+Act
+Act
+39007	Act
+39011	Act
+39014	Act
+39020	Act
+39024	Act
+39027	Act
+39032	Act
+39036	Act
+39039	Act
+39046	Act
+39051	Act
+39057	Act
+39061	Act
+39067	Act
+39073	Act
+39075	Act
+39078	Act
+39080	Act
+39082	Act
+39085	Act
+39089	Act
+39106	Act
+39110	Act
+39112	Act
+39117	Act
+39123	Act
+39125	Act
+39132	Act
+39137	Act
+39143	Act
+39148	Pass
+Act
+39151	Act
+39153	Act
+39161	Act
+39163	Act
+39169	Act
+39177	Act
+39188	Act
+39194	Act
+39202	Act
+39204	Act
+39211	Act
+39213	Act
+39218	Act
+39222	Act
+39228	Act
+39230	Act
+39235	Act
+39237	Act
+39240	Act
+39243	Act
+39245	Act
+39249	Act
+Act
+39253	Act
+39259	Act
+39267	Act
+39273	Act
+39277	Act
+39281	Act
+39283	Act
+39286	Act
+39288	Pass
+Act
+39291	Act
+39301	Act
+39305	Act
+39310	Pass
+Act
+39323	Act
+39330	Act
+39332	Act
+Act
+39336	Act
+39340	Act
+39345	Act
+39348	Act
+39353	Act
+39361	Act
+39370	Act
+Act
+39377	Act
+39379	Act
+39381	Act
+39384	Act
+39389	Act
+39393	Pass
+39395	Act
+39398	Act
+39401	Act
+39406	Act
+39411	Act
+39413	Act
+39416	Act
+39421	Act
+39424	Act
+39429	Act
+39434	Act
+39436	Act
+39440	Act
+39443	Pass
+Act
+39448	Act
+39452	Act
+39460	Pass
+Act
+39464	Act
+39468	Act
+39477	Act
+39480	Act
+39482	Act
+Act
+39486	Pass
+39488	Act
+39491	Act
+39497	Act
+39500	Pass
+Act
+39503	Act
+39507	Act
+39511	Act
+39520	Act
+39529	Pass
+39531	Act
+39536	Act
+39538	Pass
+39542	Act
+39545	Act
+39547	Act
+39550	Act
+39555	Act
+Act
+Act
+39569	Act
+39571	Act
+39575	Act
+39581	Act
+Act
+39584	Act
+39588	Act
+39596	Act
+Act
+39600	Act
+39603	Act
+Act
+39608	Act
+39614	Act
+39625	Act
+39627	Act
+Pass
+39630	Act
+39636	Act
+39638	Act
+Pass
+39641	Act
+39646	Act
+39651	Pass
+39655	Act
+39658	Pass
+39662	Act
+39665	Act
+39667	Act
+Act
+39670	Act
+39672	Act
+39680	Pass
+Act
+39686	Act
+39688	Act
+39690	Act
+39694	Act
+39696	Act
+39698	Act
+39700	Act
+39702	Act
+39707	Act
+39710	Act
+39715	Act
+39723	Pass
+Act
+Act
+39728	Act
+Act
+39731	Act
+39733	Act
+39737	Act
+Act
+39740	Act
+39746	Pass
+39753	Act
+39759	Act
+39764	Act
+39768	Act
+39776	Act
+39782	Act
+39785	Act
+39787	Act
+39791	Act
+39795	Act
+39802	Act
+39808	Act
+39816	Act
+39820	Act
+39823	Act
+39825	Act
+39830	Act
+39832	Act
+39834	Act
+39845	Act
+39851	Act
+39862	Act
+39868	Act
+39872	Act
+39877	Act
+39880	Act
+39892	Act
+39894	Act
+39909	Pass
+Act
+39923	Pass
+Act
+39928	Act
+39934	Act
+39938	Act
+39941	Act
+39948	Act
+39953	Act
+39957	Act
+39960	Act
+39967	Act
+39985	Act
+39992	Act
+39994	Act
+40010	Act
+40012	Act
+40017	Act
+40025	Act
+40030	Act
+40034	Act
+40036	Act
+40039	Act
+40042	Act
+40045	Act
+40052	Act
+40057	Act
+40061	Act
+40064	Act
+40067	Act
+40073	Act
+40077	Pass
+40081	Act
+40086	Act
+40089	Act
+40092	Act
+40094	Act
+40097	Act
+40099	Pass
+40101	Act
+40103	Act
+40107	Pass
+40109	Act
+40111	Act
+40114	Act
+40117	Act
+40119	Act
+40121	Act
+40123	Act
+40127	Act
+40131	Pass
+40134	Act
+40137	Act
+40139	Act
+40142	Act
+40144	Act
+40146	Pass
+Act
+Act
+40152	Act
+40155	Act
+40159	Act
+40161	Act
+40164	Act
+40167	Act
+40170	Act
+Act
+40183	Act
+40188	Act
+40190	Act
+40194	Act
+40197	Pass
+Act
+40206	Act
+40212	Act
+40214	Act
+40221	Act
+40224	Act
+40227	Act
+40232	Act
+40235	Act
+40237	Act
+40242	Act
+40245	Act
+40252	Act
+40254	Act
+40256	Act
+40260	Act
+40262	Act
+40264	Act
+40267	Pass
+40270	Pass
+40274	Act
+40277	Act
+40279	Act
+40286	Act
+40292	Act
+40295	Act
+40299	Act
+40303	Act
+40307	Act
+40309	Act
+40311	Act
+40313	Act
+40315	Act
+40319	Act
+40327	Act
+40333	Act
+40337	Act
+40341	Act
+40345	Act
+40349	Act
+40351	Act
+Act
+40355	Act
+Act
+40362	Act
+40365	Act
+40373	Pass
+Act
+40377	Act
+40384	Pass
+Act
+40393	Pass
+Act
+40404	Act
+40410	Act
+40413	Act
+40425	Act
+40431	Act
+40437	Act
+40440	Pass
+40444	Act
+40450	Act
+40452	Act
+40461	Act
+40466	Act
+40481	Act
+40484	Act
+40488	Pass
+40490	Act
+40494	Act
+40501	Act
+40506	Act
+40509	Act
+40514	Act
+40526	Pass
+40532	Act
+40536	Act
+40540	Act
+40546	Act
+40549	Act
+40554	Act
+40560	Act
+40563	Act
+40570	Act
+40573	Act
+40580	Act
+Act
+40584	Act
+40590	Act
+40594	Act
+Pass
+40611	Act
+40616	Act
+40635	Act
+40641	Act
+40648	Act
+40651	Act
+40654	Act
+40664	Act
+40670	Pass
+40674	Act
+40676	Pass
+Act
+40683	Act
+40691	Act
+40700	Act
+40704	Act
+40710	Act
+40717	Act
+40719	Act
+40726	Act
+40729	Act
+40736	Act
+40741	Act
+40747	Act
+40758	Act
+40767	Act
+Act
+40770	Act
+40774	Act
+40776	Pass
+Act
+40785	Act
+40789	Act
+40791	Act
+40794	Act
+40825	Act
+40829	Act
+40836	Act
+40844	Act
+40846	Act
+40851	Act
+40855	Act
+40859	Act
+40862	Pass
+40870	Act
+40874	Act
+40878	Pass
+Pass
+40881	Act
+40884	Act
+40888	Pass
+Act
+40894	Pass
+Pass
+40898	Act
+40901	Pass
+Pass
+Act
+40908	Act
+40913	Act
+40929	Act
+40943	Act
+Pass
+Act
+40950	Act
+40954	Act
+40965	Act
+40971	Act
+40979	Act
+Act
+40982	Act
+40986	Act
+40989	Act
+40992	Act
+40994	Act
+40998	Act
+Act
+41007	Act
+41010	Act
+Act
+41015	Act
+41020	Act
+41023	Act
+41028	Act
+41032	Act
+41036	Act
+41040	Act
+41042	Act
+41046	Act
+Act
+41049	Act
+41053	Act
+41058	Act
+Act
+41069	Act
+41078	Act
+41080	Act
+41082	Act
+Act
+41089	Act
+41096	Act
+41102	Act
+41107	Act
+41110	Act
+41118	Act
+41122	Act
+41124	Act
+41127	Act
+Act
+41133	Act
+Pass
+Act
+41140	Act
+Act
+41144	Act
+41148	Act
+41156	Act
+41162	Act
+41170	Act
+41172	Act
+41184	Act
+Act
+41192	Act
+41196	Act
+41200	Act
+41215	Act
+Act
+41220	Act
+41233	Act
+41237	Act
+41258	Act
+41262	Pass
+Act
+41267	Act
+41271	Act
+41276	Pass
+Act
+41283	Act
+41297	Act
+41305	Act
+41321	Pass
+41336	Act
+41343	Act
+41345	Act
+41354	Pass
+Act
+41362	Act
+41373	Act
+41379	Pass
+41395	Act
+41399	Pass
+41403	Pass
+41409	Act
+41414	Act
+41417	Act
+41419	Pass
+Act
+41422	Act
+41430	Act
+41433	Act
+Act
+41442	Act
+41449	Act
+41451	Act
+41454	Act
+41456	Act
+41458	Act
+41474	Pass
+41481	Act
+41499	Act
+41510	Act
+41514	Act
+41517	Act
+41519	Act
+41523	Act
+41525	Act
+41532	Act
+41544	Act
+41546	Act
+41552	Act
+41556	Act
+41563	Act
+41569	Act
+41577	Act
+41581	Act
+41584	Act
+41587	Act
+41589	Act
+41609	Act
+41623	Pass
+41631	Act
+41639	Act
+41660	Act
+41667	Act
+41671	Act
+41674	Act
+41684	Act
+41689	Act
+41693	Act
+41698	Act
+41703	Act
+41708	Act
+41710	Act
+41720	Act
+41726	Act
+41730	Act
+41732	Act
+41736	Pass
+41742	Act
+41745	Act
+41748	Act
+41751	Act
+Act
+Act
+41762	Act
+41770	Act
+41777	Act
+41781	Act
+41783	Act
+41790	Act
+41793	Act
+41800	Act
+41803	Act
+41815	Act
+41817	Act
+41822	Act
+41828	Act
+41830	Act
+41835	Act
+41837	Act
+41840	Act
+41844	Act
+41848	Act
+41856	Act
+Act
+41865	Pass
+41870	Act
+Act
+41875	Act
+41885	Pass
+41889	Act
+41896	Act
+41901	Act
+41903	Act
+41911	Act
+41920	Act
+41929	Act
+41934	Act
+41938	Act
+41960	Act
+41963	Act
+41978	Act
+Act
+41983	Act
+41986	Act
+42000	Act
+Pass
+42005	Pass
+42007	Pass
+42013	Act
+42016	Pass
+42020	Pass
+42026	Act
+42039	Act
+42047	Act
+Act
+42059	Act
+42063	Act
+42074	Act
+42077	Act
+42084	Pass
+42087	Act
+42091	Act
+42094	Act
+42103	Act
+42109	Act
+42120	Act
+42127	Act
+42140	Act
+42147	Act
+42150	Act
+42156	Act
+42161	Act
+42168	Act
+42174	Act
+42176	Act
+42191	Act
+Pass
+42196	Pass
+42202	Pass
+42205	Act
+42211	Act
+42214	Pass
+42220	Act
+42227	Act
+42231	Pass
+42235	Act
+42239	Pass
+42249	Act
+42253	Pass
+Act
+42256	Act
+42259	Act
+42264	Act
+42269	Act
+42275	Act
+42287	Act
+Pass
+42293	Act
+Act
+Pass
+42301	Act
+42304	Act
+42307	Act
+42314	Act
+42321	Act
+42335	Act
+42339	Act
+42342	Act
+42356	Act
+42364	Act
+42373	Pass
+42376	Pass
+Pass
+42380	Pass
+Pass
+42384	Pass
+Pass
+42388	Pass
+42398	Act
+42401	Pass
+42409	Act
+42419	Act
+42424	Act
+42432	Pass
+Act
+42437	Act
+42440	Act
+42444	Act
+Act
+42448	Act
+42455	Act
+42457	Act
+42467	Act
+42471	Act
+42479	Act
+42487	Pass
+42491	Pass
+42508	Pass
+42511	Act
+42513	Pass
+42516	Pass
+42519	Pass
+42521	Act
+42524	Pass
+42528	Act
+42538	Act
+42544	Act
+Act
+42548	Pass
+42551	Pass
+42554	Act
+42558	Act
+Pass
+42563	Act
+Act
+42566	Act
+42568	Pass
+42570	Pass
+42576	Act
+42583	Act
+42587	Act
+42591	Act
+42593	Act
+42598	Act
+42604	Act
+42609	Act
+42611	Act
+42613	Act
+42619	Act
+42625	Act
+42631	Act
+42636	Act
+Pass
+Act
+42643	Act
+42650	Act
+42655	Act
+42660	Act
+42664	Act
+42666	Act
+42672	Act
+42679	Act
+42683	Act
+42689	Act
+42694	Act
+42701	Act
+42704	Act
+42709	Act
+42711	Act
+42717	Act
+42720	Act
+42724	Act
+42727	Act
+42732	Act
+42737	Act
+42739	Act
+42747	Act
+42752	Act
+42761	Act
+42771	Act
+42773	Act
+42781	Act
+42787	Act
+42794	Act
+42798	Act
+42801	Act
+42806	Act
+42814	Act
+42818	Act
+42821	Act
+42824	Act
+42830	Act
+42834	Act
+42838	Act
+42846	Act
+42851	Act
+42855	Act
+42857	Act
+42863	Act
+42878	Act
+42882	Pass
+42888	Act
+42950	Act
+42956	Pass
+42958	Act
+42961	Act
+42963	Pass
+42966	Pass
+42968	Act
+42971	Act
+42976	Act
+42980	Act
+42983	Act
+42986	Act
+42992	Act
+42994	Pass
+42999	Pass
+43009	Act
+Act
+43014	Act
+43016	Act
+43039	Act
+43041	Act
+43054	Act
+Act
+Act
+43060	Act
+43065	Act
+43067	Act
+43072	Act
+43077	Act
+43080	Act
+43086	Act
+43092	Act
+43095	Act
+43100	Act
+43103	Act
+43106	Act
+43110	Act
+Act
+43117	Act
+43119	Act
+43122	Act
+43133	Pass
+Act
+43136	Pass
+Act
+43146	Act
+43152	Act
+43159	Pass
+43166	Act
+Pass
+Act
+43185	Pass
+Act
+43189	Act
+43202	Act
+Act
+Act
+43211	Pass
+43221	Pass
+Pass
+43228	Act
+Act
+43235	Act
+43238	Act
+43255	Act
+43258	Act
+43263	Act
+43267	Act
+43271	Pass
+43274	Act
+43280	Act
+43289	Pass
+Act
+43297	Act
+43302	Pass
+Act
+43315	Act
+43317	Pass
+Act
+43325	Act
+43334	Act
+43341	Act
+Act
+43352	Act
+43354	Act
+43359	Act
+43363	Act
+43369	Pass
+43386	Act
+43394	Act
+43399	Act
+43403	Act
+43405	Act
+43417	Act
+43421	Act
+43431	Act
+43436	Act
+43438	Act
+43449	Act
+43472	Act
+43475	Act
+Act
+43487	Act
+43489	Act
+43498	Act
+43501	Act
+43508	Act
+43513	Act
+43518	Act
+43522	Act
+43525	Act
+Act
+43534	Act
+Act
+43538	Act
+43541	Act
+43545	Act
+43548	Act
+43554	Act
+43556	Act
+43559	Act
+43563	Act
+43589	Act
+43594	Act
+43597	Pass
+Act
+43613	Act
+43625	Act
+43628	Act
+43630	Act
+Act
+43634	Act
+43652	Pass
+43661	Pass
+43670	Act
+43675	Act
+43679	Pass
+43682	Act
+43695	Act
+43702	Act
+43707	Act
+43735	Act
+43743	Pass
+43748	Act
+43750	Act
+43753	Act
+43759	Act
+43764	Pass
+Act
+43774	Act
+43778	Act
+43787	Act
+43794	Act
+Pass
+Act
+43799	Act
+43804	Act
+43807	Pass
+43811	Act
+43819	Act
+Act
+43823	Act
+43827	Act
+43829	Pass
+43834	Act
+43845	Act
+43851	Act
+43854	Act
+43860	Act
+43863	Act
+43873	Act
+43877	Act
+43886	Act
+Act
+43894	Act
+43897	Act
+Act
+43901	Pass
+Act
+43905	Act
+43908	Act
+43913	Act
+43915	Act
+43919	Act
+Act
+43926	Act
+43931	Act
+43942	Act
+Act
+43949	Act
+43958	Act
+43981	Act
+43993	Pass
+44000	Act
+44012	Act
+44017	Act
+Act
+44022	Act
+44026	Act
+44029	Act
+Act
+44034	Act
+44039	Act
+44043	Act
+44047	Act
+44061	Act
+44065	Pass
+44070	Act
+44077	Act
+44080	Act
+44082	Act
+44086	Pass
+44092	Act
+44095	Act
+44099	Act
+44101	Act
+44118	Act
+44123	Act
+44134	Pass
+44137	Act
+44139	Act
+44147	Act
+44149	Act
+44158	Pass
+44160	Act
+44165	Act
+44170	Act
+44177	Act
+Act
+44182	Act
+44188	Act
+44196	Act
+44198	Act
+44205	Act
+44211	Act
+44217	Act
+44221	Act
+44229	Act
+44233	Act
+44239	Act
+44246	Act
+44252	Act
+44254	Act
+44259	Act
+44268	Act
+44275	Act
+44278	Act
+44281	Act
+44287	Act
+44289	Act
+Pass
+44294	Act
+44297	Act
+44304	Act
+44307	Act
+44311	Act
+44319	Act
+44322	Act
+44328	Act
+44332	Act
+44345	Act
+44348	Act
+44352	Act
+44356	Act
+44359	Act
+44365	Act
+44367	Act
+Act
+44374	Act
+44378	Act
+44382	Act
+44390	Pass
+44398	Act
+44401	Act
+44404	Pass
+44409	Act
+44413	Pass
+Act
+44420	Act
+44427	Act
+44431	Act
+44433	Act
+44443	Act
+44445	Act
+Act
+44455	Pass
+44465	Act
+44468	Act
+44471	Act
+44473	Act
+Act
+44476	Act
+44479	Act
+44484	Act
+Pass
+44495	Act
+44501	Act
+44506	Act
+44510	Act
+44515	Act
+44522	Act
+44527	Act
+44531	Act
+44538	Act
+44545	Act
+44547	Act
+44549	Act
+44563	Act
+44568	Act
+44571	Act
+44575	Act
+Act
+44580	Act
+44583	Act
+44586	Act
+44591	Act
+44597	Act
+44600	Act
+44605	Act
+44611	Act
+44614	Act
+Act
+44619	Act
+44623	Act
+44628	Act
+44645	Act
+44648	Act
+44659	Act
+44663	Pass
+Act
+44667	Pass
+Act
+44672	Act
+44680	Act
+44735	Act
+44738	Act
+44740	Pass
+44744	Act
+44746	Act
+Pass
+Act
+44752	Act
+44758	Act
+44765	Act
+44772	Act
+44775	Act
+44777	Act
+44783	Pass
+Act
+44788	Act
+44793	Act
+44804	Act
+44809	Act
+44811	Act
+Pass
+44819	Act
+44830	Act
+44832	Act
+44834	Pass
+Act
+44839	Act
+44844	Pass
+Act
+44847	Act
+44851	Act
+44858	Act
+44865	Act
+Act
+44868	Act
+44872	Act
+44874	Act
+44880	Act
+44883	Act
+44885	Act
+44895	Act
+Pass
+Act
+44906	Act
+44909	Act
+44915	Act
+44917	Act
+44921	Act
+44923	Act
+44931	Pass
+44936	Act
+44941	Act
+44949	Act
+44964	Act
+44967	Act
+44970	Pass
+Act
+44974	Act
+44979	Act
+44988	Act
+Act
+44991	Act
+44994	Act
+44999	Pass
+Act
+45013	Act
+45016	Act
+45025	Act
+45027	Act
+45035	Act
+Act
+45041	Act
+45045	Act
+45052	Act
+45055	Act
+45062	Act
+45064	Pass
+45072	Act
+45074	Pass
+45076	Act
+45080	Act
+45083	Act
+45088	Act
+45093	Act
+45096	Act
+45098	Act
+45101	Act
+45106	Act
+45113	Act
+45119	Act
+45122	Act
+45131	Act
+45141	Act
+45144	Act
+45148	Act
+Act
+45153	Pass
+45158	Act
+45172	Act
+45175	Act
+45179	Act
+45183	Act
+45186	Act
+45190	Act
+45196	Act
+45205	Act
+45208	Act
+45211	Act
+45219	Act
+45222	Act
+45228	Act
+45231	Act
+45234	Act
+45238	Act
+45242	Act
+45247	Act
+45253	Pass
+Act
+45258	Act
+45265	Act
+45269	Act
+45279	Act
+45282	Pass
+Act
+45285	Act
+Act
+45292	Act
+45299	Act
+45301	Act
+45303	Act
+45307	Act
+Pass
+45310	Act
+45317	Act
+45321	Pass
+Act
+45328	Act
+45332	Pass
+Act
+45336	Act
+45344	Act
+45347	Act
+45351	Act
+45355	Act
+45361	Act
+45366	Act
+45371	Act
+45382	Act
+Pass
+Act
+Pass
+Act
+45388	Act
+45390	Act
+Act
+45397	Act
+45400	Act
+45406	Act
+45429	Act
+45433	Pass
+Act
+45440	Act
+45457	Act
+45482	Act
+45489	Act
+45507	Act
+45511	Pass
+45514	Act
+45523	Act
+45527	Act
+45529	Act
+45532	Act
+Act
+45538	Act
+45546	Act
+45548	Act
+45562	Act
+Act
+45566	Act
+45570	Act
+45574	Act
+45578	Act
+45584	Act
+45590	Act
+45595	Act
+45601	Act
+45605	Act
+45611	Act
+45614	Act
+45616	Act
+45624	Act
+Pass
+Act
+Act
+45631	Act
+45634	Act
+Act
+45639	Act
+45645	Act
+45649	Act
+45654	Act
+45660	Act
+45663	Act
+45667	Act
+Act
+45672	Act
+45677	Act
+45682	Act
+45686	Act
+45688	Pass
+Act
+45699	Act
+45705	Act
+45711	Act
+45718	Act
+45720	Act
+45723	Act
+45726	Act
+45733	Act
+45735	Pass
+Act
+45739	Act
+45745	Act
+45748	Act
+Act
+45751	Act
+45753	Act
+45758	Act
+45765	Pass
+Act
+45773	Act
+45777	Act
+45781	Act
+45789	Act
+45791	Act
+45797	Act
+Act
+45803	Act
+45810	Act
+45813	Act
+45829	Act
+45832	Act
+45844	Act
+45851	Act
+45854	Pass
+45857	Pass
+Act
+45867	Act
+45871	Act
+45874	Act
+Act
+45878	Act
+45884	Act
+45887	Act
+45889	Pass
+Act
+45892	Act
+45898	Act
+45905	Act
+45910	Act
+45914	Act
+45917	Act
+45923	Act
+45935	Act
+45941	Act
+45944	Act
+45950	Pass
+Act
+45954	Pass
+45957	Act
+Act
+45966	Act
+45974	Act
+Act
+45979	Act
+45982	Act
+45989	Act
+45993	Act
+46009	Act
+46017	Pass
+Act
+46020	Pass
+Act
+46026	Act
+46030	Act
+46034	Act
+46038	Act
+46049	Act
+46055	Act
+46061	Act
+46066	Act
+46070	Act
+46074	Act
+46084	Act
+46090	Act
+Act
+46094	Act
+46097	Act
+46101	Pass
+46104	Pass
+46111	Act
+46115	Act
+46118	Act
+46122	Act
+46130	Act
+46136	Act
+46152	Act
+46158	Act
+46160	Act
+46162	Act
+46169	Act
+46173	Act
+46177	Act
+46188	Act
+46190	Act
+46192	Act
+46197	Act
+46207	Act
+46209	Act
+46214	Act
+46220	Act
+46224	Act
+46230	Act
+46233	Act
+Act
+46241	Act
+46243	Act
+46245	Act
+46250	Act
+46252	Act
+46255	Act
+46258	Act
+Act
+46269	Act
+46277	Act
+46279	Pass
+46284	Act
+Act
+46290	Act
+46294	Pass
+Act
+46298	Act
+46303	Act
+Act
+46308	Act
+Pass
+Act
+46315	Act
+46332	Act
+Pass
+46336	Act
+46346	Act
+46348	Act
+46352	Act
+46355	Act
+46360	Act
+46369	Act
+46371	Act
+46374	Pass
+Act
+46377	Act
+46380	Act
+Act
+46383	Act
+46386	Act
+46395	Act
+46404	Act
+46411	Pass
+Act
+46421	Act
+46423	Pass
+Act
+46433	Act
+46444	Act
+46454	Act
+Act
+46462	Act
+46466	Act
+46470	Act
+46473	Act
+46477	Act
+46480	Pass
+46483	Act
+46486	Act
+46488	Act
+46495	Act
+46499	Act
+46507	Act
+46515	Act
+46523	Act
+46527	Act
+46530	Act
+46536	Act
+46538	Act
+46543	Act
+46545	Act
+46554	Act
+46557	Act
+46560	Act
+46565	Act
+46571	Act
+46574	Pass
+46576	Pass
+Act
+46582	Pass
+46584	Act
+46590	Pass
+Act
+46600	Act
+46605	Act
+46616	Pass
+46619	Act
+46629	Act
+46631	Act
+Act
+46637	Pass
+46639	Act
+46642	Act
+46647	Act
+46656	Act
+46661	Act
+46663	Act
+46667	Pass
+46669	Act
+46674	Act
+46678	Act
+46702	Act
+46706	Act
+46711	Act
+46716	Act
+46720	Act
+46734	Act
+46738	Act
+46742	Act
+46748	Act
+46752	Act
+46754	Act
+46758	Act
+46762	Act
+46765	Pass
+46773	Act
+46779	Act
+46785	Pass
+46789	Act
+46792	Act
+46797	Act
+46800	Act
+46803	Act
+46807	Act
+46812	Act
+46820	Act
+46829	Act
+46831	Act
+46833	Pass
+46836	Act
+46842	Act
+46846	Pass
+46850	Act
+46853	Act
+46856	Act
+46864	Act
+46868	Act
+46874	Act
+46880	Act
+46882	Act
+46888	Act
+46890	Pass
+46895	Act
+Act
+46907	Act
+46914	Act
+Act
+46920	Act
+46922	Act
+46929	Act
+46935	Pass
+Act
+46938	Act
+46940	Act
+46942	Act
+46947	Act
+46951	Act
+Act
+46967	Pass
+Act
+46976	Act
+46989	Act
+47004	Act
+47012	Act
+47025	Act
+47028	Pass
+Act
+47036	Act
+47047	Act
+47067	Pass
+47076	Act
+47087	Act
+47095	Act
+47109	Pass
+Act
+Pass
+47119	Act
+47125	Act
+47132	Act
+47139	Act
+47146	Act
+Pass
+Act
+47154	Act
+47168	Act
+47181	Act
+Act
+47186	Act
+47198	Act
+47207	Pass
+47212	Act
+47215	Act
+47236	Act
+47243	Act
+47246	Act
+47251	Act
+47269	Pass
+47282	Act
+47288	Act
+47294	Act
+47302	Act
+47305	Act
+47314	Act
+47327	Act
+47336	Act
+47342	Act
+47348	Act
+47359	Act
+47367	Act
+47370	Act
+47374	Act
+47378	Act
+Pass
+47381	Act
+47383	Act
+47390	Act
+47394	Act
+47408	Act
+Pass
+47420	Act
+47427	Act
+47430	Act
+47432	Pass
+47440	Act
+47445	Act
+47447	Act
+47452	Act
+47456	Pass
+Pass
+47460	Pass
+47466	Act
+47482	Act
+47496	Act
+47498	Act
+47505	Act
+47509	Act
+47517	Act
+47525	Act
+47529	Act
+47537	Act
+47540	Act
+47549	Act
+47555	Act
+Act
+47569	Act
+47580	Act
+47585	Act
+47592	Pass
+47597	Pass
+Act
+47608	Pass
+Act
+47628	Act
+47633	Pass
+Act
+47641	Pass
+Act
+47647	Act
+47652	Act
+Act
+Act
+47665	Act
+47670	Pass
+Act
+47680	Act
+47695	Act
+47703	Pass
+47715	Pass
+Act
+47721	Act
+47723	Pass
+47730	Act
+47732	Pass
+Act
+47751	Act
+47759	Act
+47770	Act
+47772	Act
+47780	Act
+47785	Act
+47803	Pass
+47805	Act
+47812	Act
+47819	Act
+47829	Pass
+47831	Pass
+Act
+Act
+47839	Act
+47847	Act
+47856	Act
+47866	Act
+47869	Act
+47871	Act
+47875	Act
+47891	Act
+47899	Act
+47903	Pass
+Act
+47912	Act
+47917	Act
+Act
+47930	Pass
+Act
+47961	Pass
+Act
+47970	Act
+Act
+47974	Act
+47977	Act
+47984	Act
+47986	Act
+47990	Act
+47996	Act
+47998	Act
+48001	Act
+48006	Act
+48010	Act
+48038	Act
+48058	Act
+48060	Pass
+48062	Pass
+48076	Act
+48079	Act
+48085	Act
+48092	Pass
+48094	Pass
+48108	Act
+48116	Act
+48118	Act
+48124	Act
+48129	Act
+48136	Act
+48143	Act
+48152	Pass
+48155	Act
+48167	Act
+48172	Act
+48176	Pass
+Act
+48179	Act
+48184	Act
+48197	Act
+48204	Act
+48211	Pass
+48219	Act
+48221	Act
+48228	Act
+48235	Act
+48238	Act
+48241	Act
+48246	Act
+48250	Act
+48253	Act
+48256	Act
+Act
+48262	Act
+Act
+Act
+48272	Act
+48276	Act
+48281	Act
+48283	Act
+48286	Act
+48293	Pass
+Act
+48308	Pass
+48314	Act
+48321	Act
+48328	Act
+48330	Act
+48332	Act
+48338	Act
+48344	Act
+48347	Act
+48367	Pass
+48378	Act
+48384	Act
+Act
+48394	Act
+48398	Act
+48408	Act
+48413	Act
+48420	Act
+48424	Act
+48436	Act
+48440	Act
+48448	Act
+48450	Act
+48452	Pass
+48456	Act
+48461	Act
+48464	Act
+48466	Act
+48472	Act
+48477	Act
+48487	Act
+48493	Act
+48503	Act
+48509	Act
+48514	Act
+48519	Act
+Act
+48526	Act
+48532	Act
+48541	Act
+48548	Act
+Act
+48558	Act
+48561	Act
+48568	Act
+48570	Act
+48573	Act
+48578	Act
+48581	Act
+48588	Act
+48591	Act
+48598	Act
+48603	Act
+48607	Act
+48622	Act
+48633	Act
+48637	Act
+Act
+48646	Act
+Act
+Act
+48650	Pass
+48655	Pass
+48667	Act
+48671	Act
+48677	Act
+48681	Act
+48686	Act
+48694	Act
+48703	Act
+48717	Pass
+48720	Act
+48726	Act
+48728	Act
+Act
+48734	Act
+48738	Act
+48741	Act
+Act
+48755	Act
+48760	Act
+48764	Act
+48766	Act
+48786	Act
+48796	Act
+48801	Act
+48805	Act
+Act
+48809	Act
+48823	Act
+48828	Act
+48833	Pass
+Act
+48840	Act
+48843	Act
+48846	Act
+48859	Pass
+48863	Act
+48866	Act
+Act
+48869	Act
+48873	Act
+48893	Pass
+Act
+48903	Pass
+48916	Act
+48918	Act
+48920	Act
+48924	Act
+48931	Act
+48934	Act
+48936	Act
+48938	Pass
+Act
+48945	Act
+Act
+48950	Act
+48955	Act
+48958	Act
+48967	Act
+48969	Act
+48971	Act
+48985	Act
+49001	Act
+49004	Act
+49006	Act
+49010	Act
+49014	Act
+49021	Act
+49028	Pass
+49033	Act
+49045	Pass
+Act
+49053	Act
+49059	Act
+49063	Act
+49065	Act
+49070	Act
+49092	Act
+49098	Act
+49102	Act
+49119	Act
+49126	Act
+49134	Pass
+49145	Act
+49148	Act
+Act
+49156	Act
+49159	Act
+49163	Pass
+49166	Pass
+49169	Act
+49172	Pass
+Act
+49180	Act
+49186	Act
+Act
+49189	Act
+49193	Act
+49196	Act
+49203	Act
+49206	Act
+49221	Act
+49226	Act
+49228	Act
+49232	Act
+49238	Act
+49251	Act
+49254	Act
+49257	Act
+49260	Act
+49264	Act
+Act
+49277	Act
+49284	Act
+Act
+49289	Act
+49299	Act
+49305	Act
+49313	Act
+49316	Act
+49320	Act
+49322	Pass
+49325	Act
+49330	Act
+49332	Act
+49340	Act
+49344	Act
+49352	Act
+Act
+49373	Act
+49381	Act
+Act
+49386	Act
+49390	Act
+49394	Act
+49398	Act
+49400	Act
+49411	Pass
+Act
+49414	Act
+49416	Act
+49422	Act
+49424	Pass
+49428	Act
+49443	Act
+49448	Act
+49458	Pass
+Act
+49464	Act
+49472	Act
+49476	Pass
+Act
+49479	Act
+49481	Act
+49484	Pass
+Act
+49494	Act
+Act
+49501	Act
+49507	Act
+49509	Act
+49512	Act
+49526	Act
+49529	Act
+49534	Act
+49539	Act
+49544	Act
+49547	Act
+49549	Act
+49553	Act
+49556	Act
+49561	Act
+Act
+49569	Act
+49574	Act
+49582	Act
+49588	Act
+49592	Act
+49597	Act
+49609	Act
+49611	Act
+49626	Act
+49630	Act
+49633	Act
+49636	Act
+49643	Act
+49645	Act
+49648	Act
+49660	Act
+49666	Act
+49671	Act
+Act
+49675	Pass
+Act
+49681	Act
+49684	Act
+49695	Pass
+Act
+49702	Act
+49705	Act
+49718	Act
+49742	Act
+49744	Act
+49751	Act
+49755	Act
+49759	Act
+49761	Pass
+Act
+49768	Pass
+Act
+49772	Act
+49777	Act
+49780	Act
+Act
+49784	Act
+49786	Act
+49789	Act
+49795	Act
+49797	Act
+49801	Act
+49810	Act
+49817	Act
+49837	Act
+49840	Act
+49843	Act
+49848	Act
+49856	Act
+49865	Act
+49878	Act
+49880	Act
+49883	Act
+49885	Act
+49887	Act
+49902	Act
+49908	Act
+49910	Act
+49917	Pass
+49929	Act
+49932	Act
+49941	Act
+49947	Act
+49955	Act
+49960	Act
+49963	Pass
+49970	Pass
+Act
+49979	Pass
+49982	Pass
+49997	Pass
+Act
+50001	Act
+50008	Pass
+Act
+50012	Act
+50017	Act
+50023	Act
+50028	Act
+50032	Act
+50035	Act
+50039	Act
+50044	Act
+50062	Act
+Pass
+50072	Pass
+50080	Act
+50091	Act
+50094	Pass
+50096	Pass
+50099	Pass
+50104	Act
+50106	Act
+Act
+50115	Act
+50120	Act
+50123	Act
+50127	Act
+50138	Act
+50141	Act
+50148	Pass
+Act
+50154	Act
+50160	Act
+50168	Pass
+Act
+50174	Act
+50176	Act
+50184	Act
+50192	Act
+Act
+50197	Act
+50204	Act
+50213	Act
+Act
+50219	Act
+50229	Pass
+Pass
+50237	Act
+50243	Act
+50250	Act
+50256	Act
+50259	Act
+50263	Act
+50271	Act
+50276	Act
+50279	Act
+50283	Act
+50289	Act
+50291	Act
+50300	Act
+50316	Act
+50326	Act
+Act
+50335	Act
+Act
+50339	Pass
+50346	Act
+50356	Act
+50358	Act
+Act
+50372	Act
+50374	Act
+50376	Act
+50378	Act
+50380	Act
+50387	Pass
+50394	Act
+50397	Act
+50416	Act
+50420	Act
+Act
+50424	Act
+50428	Act
+50431	Act
+Act
+50438	Act
+50440	Act
+50445	Act
+50453	Act
+50460	Act
+50465	Act
+50471	Act
+50482	Act
+50487	Act
+50497	Act
+50500	Act
+50505	Act
+50520	Act
+50542	Act
+50547	Act
+50554	Act
+50560	Act
+50567	Pass
+Act
+50573	Act
+Act
+50577	Act
+50587	Act
+50589	Act
+50598	Act
+50606	Act
+50617	Act
+50624	Act
+50628	Act
+50632	Act
+50637	Act
+50642	Act
+50649	Pass
+Act
+50656	Act
+50663	Act
+50667	Act
+50677	Act
+50680	Act
+50685	Act
+50689	Act
+50692	Act
+50697	Act
+50701	Act
+50707	Act
+50711	Act
+50713	Act
+50715	Act
+50725	Act
+Act
+50728	Act
+50734	Act
+50741	Act
+50746	Act
+50752	Pass
+Act
+50756	Act
+Act
+50760	Act
+50765	Act
+50772	Pass
+Act
+50775	Act
+50777	Act
+50779	Act
+50783	Act
+50785	Act
+50799	Act
+50804	Act
+50808	Act
+50810	Act
+50821	Act
+50827	Act
+50830	Act
+Act
+50835	Pass
+50843	Act
+50847	Act
+50850	Act
+50855	Pass
+50858	Act
+50864	Act
+50868	Act
+50872	Act
+50883	Act
+50889	Act
+50897	Act
+50901	Act
+50910	Act
+Act
+50917	Act
+50931	Pass
+50936	Act
+50942	Pass
+50945	Act
+50949	Act
+50951	Act
+50953	Act
+50957	Act
+50962	Act
+50967	Act
+50976	Act
+50987	Act
+Act
+50990	Act
+50997	Act
+51000	Act
+51002	Act
+51004	Act
+51009	Act
+51019	Act
+51021	Act
+51023	Act
+51029	Act
+51036	Act
+51042	Act
+51046	Act
+51049	Act
+Act
+51055	Act
+51064	Act
+51078	Act
+51085	Act
+51089	Act
+51094	Act
+Act
+51099	Act
+51101	Act
+51104	Act
+51109	Act
+51119	Pass
+51129	Act
+51132	Act
+51137	Act
+Act
+51150	Act
+51155	Act
+51176	Act
+51185	Act
+51187	Act
+51190	Pass
+Act
+51196	Act
+51208	Act
+51210	Act
+51217	Pass
+51223	Act
+51227	Pass
+Act
+51232	Act
+51235	Act
+51239	Act
+51242	Act
+51246	Act
+51248	Act
+51254	Act
+Act
+51257	Act
+51262	Act
+51265	Act
+51268	Act
+51274	Act
+51281	Act
+51291	Act
+51294	Act
+51296	Act
+51304	Pass
+Act
+51320	Act
+51323	Act
+51329	Act
+Act
+51338	Act
+51348	Act
+51350	Act
+51354	Act
+51369	Act
+51377	Act
+51379	Act
+Act
+51393	Act
+51418	Act
+51422	Act
+51428	Act
+51432	Act
+Act
+51435	Act
+51439	Act
+51441	Act
+51443	Act
+51447	Act
+51455	Act
+51468	Act
+51471	Act
+51475	Act
+51484	Act
+Act
+51492	Pass
+Act
+51495	Act
+51500	Act
+51509	Act
+51512	Act
+51515	Act
+51518	Act
+51521	Act
+51527	Act
+51529	Act
+51535	Act
+51540	Act
+51543	Act
+51549	Act
+51552	Act
+51558	Act
+51562	Act
+51565	Act
+51567	Act
+51573	Act
+51576	Act
+51583	Act
+51590	Act
+51592	Pass
+51597	Act
+51600	Act
+51614	Act
+51622	Act
+51628	Act
+51630	Act
+51634	Pass
+51638	Act
+51647	Act
+51650	Act
+51664	Act
+51667	Act
+51671	Act
+51680	Act
+51682	Act
+51689	Act
+51696	Act
+51701	Act
+51710	Act
+51716	Act
+51721	Act
+51728	Act
+51733	Act
+51736	Act
+51739	Act
+51741	Act
+51744	Pass
+Act
+51747	Pass
+Act
+51752	Act
+51754	Act
+Pass
+51766	Act
+51781	Act
+51786	Act
+51788	Act
+51792	Act
+51796	Act
+51800	Act
+51806	Act
+51808	Act
+51811	Act
+51813	Act
+51822	Act
+51825	Act
+51835	Act
+51838	Act
+51843	Act
+51846	Act
+51849	Act
+51853	Act
+51856	Act
+51863	Act
+51867	Act
+51875	Act
+51878	Act
+Act
+51882	Act
+51885	Act
+51895	Act
+51898	Act
+51901	Act
+51904	Act
+Act
+51910	Act
+51928	Pass
+51931	Act
+51935	Act
+51937	Act
+51943	Act
+51949	Act
+51954	Pass
+51972	Act
+51978	Act
+52006	Act
+Act
+52015	Act
+52017	Act
+52021	Act
+52034	Act
+52050	Act
+52057	Act
+52064	Act
+52068	Act
+52071	Act
+52073	Act
+52078	Act
+52096	Act
+52099	Act
+52103	Act
+52111	Act
+52123	Act
+Act
+52130	Act
+52134	Act
+52136	Pass
+Act
+52148	Act
+52155	Act
+52161	Act
+52172	Act
+52194	Act
+52211	Act
+52216	Act
+52231	Act
+52237	Act
+52242	Act
+52246	Pass
+Act
+52253	Act
+52255	Act
+52259	Pass
+52268	Act
+52282	Act
+52285	Act
+52293	Act
+52297	Act
+52306	Act
+52314	Act
+52316	Pass
+52323	Pass
+52325	Pass
+52331	Act
+52338	Act
+52341	Act
+52347	Act
+52354	Act
+52357	Act
+52359	Act
+Act
+52363	Act
+52373	Act
+Act
+52378	Pass
+Act
+52385	Act
+52389	Act
+52395	Act
+52398	Act
+52404	Act
+52412	Act
+52415	Act
+52420	Act
+52425	Act
+52430	Act
+Act
+52433	Act
+Act
+52437	Act
+52443	Act
+52445	Act
+52449	Act
+52451	Act
+52459	Act
+52462	Act
+52467	Act
+52470	Act
+52475	Act
+52482	Act
+52488	Act
+52490	Act
+52497	Act
+52514	Act
+52521	Act
+52534	Act
+52538	Act
+52570	Act
+52572	Act
+52575	Act
+52578	Act
+52583	Act
+52586	Act
+52593	Act
+52599	Act
+52604	Act
+52619	Pass
+Act
+52623	Act
+Act
+52627	Act
+52630	Act
+52634	Act
+52636	Act
+52639	Act
+52645	Act
+Act
+52649	Act
+52651	Pass
+52665	Act
+52670	Act
+52680	Act
+52682	Act
+52690	Pass
+Act
+52694	Act
+52696	Act
+52705	Act
+Act
+52711	Act
+Act
+52716	Act
+52718	Pass
+Act
+52721	Act
+Act
+52726	Pass
+Act
+52748	Act
+52753	Act
+52756	Act
+52760	Pass
+Act
+52766	Act
+52776	Act
+52778	Act
+52787	Pass
+52799	Act
+52804	Act
+52810	Act
+52817	Act
+52821	Act
+52823	Act
+52828	Act
+52831	Pass
+52833	Act
+Act
+52838	Act
+52854	Act
+52856	Act
+52860	Act
+52869	Act
+52881	Act
+Act
+52887	Act
+52901	Act
+52913	Pass
+Act
+52920	Act
+52924	Act
+52931	Act
+52934	Act
+52938	Act
+52955	Act
+52970	Act
+52972	Act
+52974	Act
+52981	Act
+52987	Act
+52990	Act
+52992	Act
+52996	Act
+53002	Pass
+Act
+53009	Act
+Pass
+53013	Pass
+53016	Act
+53018	Act
+53023	Act
+53038	Act
+53041	Act
+Act
+53045	Act
+Act
+53068	Act
+53070	Act
+Act
+53080	Act
+53082	Act
+53086	Act
+53088	Act
+53091	Pass
+53094	Act
+53096	Act
+53101	Act
+53107	Act
+53122	Act
+53125	Act
+53134	Pass
+53138	Act
+Pass
+Act
+53151	Act
+53157	Act
+53164	Act
+53168	Act
+53180	Act
+Act
+Act
+53188	Act
+53190	Act
+53192	Pass
+Act
+53197	Act
+53199	Act
+53202	Act
+53210	Act
+53214	Pass
+Act
+53219	Pass
+Act
+53223	Pass
+Act
+53227	Pass
+Act
+53231	Pass
+Act
+53235	Pass
+Act
+53242	Act
+53247	Act
+53250	Act
+53260	Pass
+Act
+53264	Act
+53266	Act
+53270	Act
+53272	Act
+53275	Act
+53277	Act
+53291	Pass
+Pass
+53300	Act
+53303	Act
+53307	Act
+53314	Act
+53319	Pass
+53321	Act
+53323	Act
+53333	Act
+53339	Act
+53342	Act
+53358	Act
+53360	Pass
+53362	Act
+53365	Act
+53367	Act
+53372	Act
+Act
+53376	Act
+53381	Act
+53384	Act
+53386	Act
+53398	Act
+Act
+53405	Act
+53412	Pass
+Act
+53423	Act
+53427	Act
+53429	Act
+53431	Act
+53439	Act
+53444	Act
+53446	Act
+53462	Act
+53466	Act
+53468	Act
+53473	Act
+53476	Act
+53480	Act
+53490	Act
+53493	Act
+53497	Act
+53505	Act
+53509	Act
+53511	Act
+53514	Act
+53516	Pass
+Act
+53525	Act
+53527	Act
+53529	Act
+Act
+53533	Pass
+53540	Act
+53548	Act
+53551	Act
+53554	Act
+53558	Act
+53561	Act
+Act
+53567	Act
+53571	Act
+53574	Act
+53577	Act
+Act
+Act
+53585	Act
+53590	Act
+53592	Act
+53602	Act
+Act
+53606	Pass
+Act
+Act
+53611	Act
+53613	Act
+53615	Act
+53617	Act
+53621	Pass
+53632	Act
+53636	Act
+53639	Act
+53650	Act
+53660	Pass
+53664	Act
+53670	Act
+Act
+53682	Pass
+53686	Act
+53691	Act
+53697	Act
+53702	Act
+53705	Act
+53710	Act
+53716	Act
+53729	Act
+Act
+53737	Act
+53744	Act
+53749	Act
+Act
+53752	Pass
+Act
+53757	Act
+53766	Act
+53773	Pass
+53776	Act
+Act
+53780	Act
+53783	Act
+53786	Act
+53788	Act
+Act
+53795	Act
+53797	Act
+53799	Act
+53803	Act
+53806	Act
+53824	Act
+53826	Act
+53833	Act
+53840	Pass
+53845	Pass
+Act
+53848	Act
+53850	Act
+53852	Act
+53857	Act
+53866	Act
+53874	Act
+53876	Act
+53878	Act
+53884	Pass
+Act
+53888	Act
+53890	Act
+Act
+53904	Act
+53913	Act
+53917	Act
+Pass
+Act
+53925	Act
+53934	Act
+53936	Act
+53943	Act
+53948	Act
+53953	Pass
+Act
+53956	Act
+53963	Act
+53970	Act
+53978	Act
+53981	Act
+53984	Act
+53988	Act
+53991	Act
+53996	Act
+Act
+54012	Act
+54030	Act
+54034	Act
+54041	Act
+Act
+54052	Act
+54054	Act
+Act
+54060	Act
+54062	Act
+54065	Act
+54071	Act
+54081	Act
+54091	Act
+54093	Act
+54097	Act
+54106	Act
+54122	Act
+54124	Act
+54130	Act
+54141	Act
+54146	Act
+54149	Act
+54151	Act
+54157	Act
+54161	Act
+54165	Act
+54173	Act
+54178	Act
+54181	Act
+54185	Act
+54188	Act
+Act
+54192	Act
+54204	Act
+54208	Act
+54211	Act
+54219	Act
+54221	Act
+54227	Act
+54229	Act
+54233	Act
+54236	Pass
+54239	Act
+Act
+54243	Act
+54246	Act
+Act
+54249	Act
+Act
+54257	Act
+54260	Pass
+54271	Act
+54279	Act
+Pass
+54284	Act
+54287	Pass
+54292	Act
+54294	Act
+54305	Act
+54307	Act
+54309	Act
+54311	Act
+54313	Act
+54316	Act
+54320	Act
+54323	Act
+Act
+54328	Act
+54330	Act
+Act
+54336	Act
+54340	Act
+54344	Act
+Act
+54348	Pass
+Act
+54354	Act
+54362	Act
+54365	Act
+54373	Act
+54375	Act
+54383	Act
+Act
+54387	Pass
+54391	Act
+54396	Act
+Act
+54400	Act
+54404	Act
+54407	Act
+54412	Act
+54420	Act
+54430	Pass
+54444	Pass
+54448	Act
+54450	Act
+54458	Act
+54469	Act
+Act
+54472	Act
+54478	Act
+Act
+54482	Act
+54486	Act
+54489	Act
+54491	Act
+54494	Act
+54502	Pass
+54508	Pass
+Pass
+54515	Act
+54520	Act
+54524	Act
+54527	Act
+54531	Act
+54538	Act
+Act
+54543	Act
+54545	Pass
+Act
+54552	Act
+54558	Act
+54561	Act
+54565	Act
+54567	Act
+54571	Pass
+Act
+54574	Pass
+54577	Pass
+54582	Act
+54591	Act
+54600	Act
+54605	Act
+54608	Pass
+54610	Pass
+54615	Act
+54622	Act
+54627	Act
+54631	Act
+54644	Act
+54653	Act
+54658	Act
+54664	Act
+54666	Act
+54671	Act
+54677	Act
+54682	Act
+54700	Pass
+Act
+54708	Pass
+Act
+54718	Act
+Act
+54729	Act
+54731	Act
+54734	Act
+Act
+Act
+54742	Act
+54748	Act
+54753	Act
+54756	Act
+54762	Act
+54766	Act
+54771	Act
+54774	Act
+54776	Act
+54780	Act
+54784	Pass
+54789	Act
+54793	Act
+54795	Act
+54797	Act
+54799	Pass
+Act
+54805	Act
+54822	Act
+54825	Act
+Act
+54833	Act
+Act
+54839	Act
+54849	Act
+54854	Act
+Act
+54860	Act
+54867	Act
+54872	Act
+54877	Act
+Act
+54888	Act
+Act
+54898	Act
+54901	Act
+54911	Act
+54915	Act
+54917	Pass
+54921	Act
+54931	Pass
+54939	Act
+54945	Act
+Act
+54952	Act
+54960	Pass
+Act
+54988	Act
+54996	Act
+54998	Act
+55005	Act
+55008	Act
+Act
+55014	Act
+55022	Act
+55026	Pass
+Act
+55052	Act
+55054	Act
+55060	Act
+Act
+Act
+55067	Act
+55073	Act
+Act
+55078	Act
+Act
+55082	Pass
+Act
+55086	Act
+55101	Act
+55107	Act
+55112	Act
+55116	Act
+55122	Act
+55130	Pass
+55132	Act
+55137	Pass
+Act
+55145	Act
+Act
+55149	Act
+55151	Act
+55153	Act
+55159	Pass
+55162	Act
+55165	Act
+55176	Act
+55181	Act
+55184	Act
+55187	Act
+55190	Act
+55195	Act
+55205	Act
+Act
+55214	Act
+55221	Act
+55228	Act
+55254	Act
+55257	Act
+55264	Act
+55268	Act
+55271	Act
+55274	Act
+55278	Act
+55281	Act
+55289	Act
+55294	Act
+55297	Act
+55302	Act
+55305	Act
+55307	Act
+55312	Act
+Act
+Act
+55317	Act
+55320	Act
+55326	Pass
+55328	Act
+55332	Pass
