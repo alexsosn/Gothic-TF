@@ -53,6 +53,12 @@ def build(directory, output):
         if source == "tokens" and tag == "token":
             inherited = slot("word",(e.findtext("form") or "")+" ")
             typ = "word"
+        elif source == "edition" and tag == "w":
+            key = e.get("{http://www.w3.org/XML/1998/namespace}id")
+            matches = by_id.get(("tokens",key),[])
+            if len(matches) != 1:
+                raise ValueError(f"Unresolved TEI word: {key}")
+            inherited, = records[matches[0]][1]
         elif source == "lemmas" and parent is not None and records[parent][0] == "lemmas_lemmas" and tag == "lemma":
             inherited = slot("lexical_record")
             typ = "lex"
@@ -71,7 +77,7 @@ def build(directory, output):
         if typ == "word":
             attrs["word_form"] = e.findtext("form") or ""
         records.append([typ,set(),attrs,parent])
-        key = e.get("id")
+        key = e.get("id") or e.get("{http://www.w3.org/XML/1998/namespace}id")
         if key:
             by_id.setdefault((source,key),[]).append(idx)
         slots = {inherited} if inherited else set()
@@ -82,7 +88,7 @@ def build(directory, output):
         records[idx][1] = slots
         return slots
 
-    for source in ("tokens","lemmas","grammar","dictionary"):
+    for source in ("tokens","lemmas","grammar","dictionary","edition"):
         # Root parent index is not necessarily zero in later documents.
         root = roots[source+".xml"]
         root_idx = len(records)
@@ -107,6 +113,18 @@ def build(directory, output):
         n = node_ids[i]
         if parent is not None:
             ef["xml_parent"][n] = {node_ids[parent]}
+        if typ in ("edition_w","edition_ab","edition_seg") and "attr_xml_id" in attrs:
+            targets = by_id.get(("tokens",attrs["attr_xml_id"]),[])
+            if len(targets)==1:
+                ef["tei_correspondence"][n] = {node_ids[targets[0]]}
+        if typ == "edition_rdg" and "attr_wit" in attrs:
+            for ref in attrs["attr_wit"].split():
+                targets = by_id.get(("edition",ref.lstrip("#")),[])
+                if len(targets)==1 and records[targets[0]][0]=="edition_witness":
+                    ef["reading_witness"].setdefault(n,set()).add(node_ids[targets[0]])
+                else:
+                    # Preserve original attribute and report unresolved references.
+                    nf["unresolved_witness"][n] = attrs["attr_wit"]
         if typ == "tokens_lemma" and "attr_ref" in attrs:
             targets = by_id.get(("lemmas",attrs["attr_ref"]),[])
             if len(targets)==1:
@@ -129,6 +147,14 @@ def build(directory, output):
     assert len(api.F.otype.s("lex"))==3655
     assert len(api.F.otype.s("tokens_analysis"))==66728
     assert len(api.F.otype.s("dictionary_entry"))==3593
+    assert len(api.F.otype.s("edition_w"))==67404
+    assert len(api.F.otype.s("edition_app"))==3801
+    assert len(api.F.otype.s("edition_rdg"))==4426
+    assert len(api.F.otype.s("edition_pb"))==376
+    assert len(api.F.otype.s("edition_witness"))==15
+    assert sum(api.F.otype.v(n)=="edition_w" for n in ef["tei_correspondence"])==67404
+    print("TEI witness links:",sum(map(len,ef["reading_witness"].values())))
+    print("Unresolved witness attributes:",len(nf.get("unresolved_witness",{})))
     for f,values in nf.items():
         assert dict(api.Fs(f).items()) == values, f
     for f,values in ef.items():
