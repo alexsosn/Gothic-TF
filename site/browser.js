@@ -157,7 +157,37 @@ function tree(s,t) {
   for(const root of byHead.get(0)||[])branch(root,ul,new Set());
 }
 let manuscriptPromise=null;
+let lexicalPromise=null;
+function showWulfilaLexical(t,id){
+ const panel=$("wulfila-lexical");panel.replaceChildren();
+ if(!lexicalPromise)lexicalPromise=fetch("wulfila-lexical-local.json").then(r=>r.ok?r.json():null).catch(()=>null);
+ lexicalPromise.then(data=>{
+ if(selectedToken!==t.id)return;
+ if(!data){panel.textContent="Local lexical data unavailable.";return;}
+ const record=data.analyses[id];
+ if(!record){panel.textContent="No analysis record.";return;}
+ function sourceText(n){return (n.text||"")+n.children.map(c=>sourceText(c)+(c.tail||"")).join("");}
+ for(const [i,g] of record.groups.entries()){
+  const group=element("section","",panel);
+  element("h3","Analysis "+(i+1)+" · verified: "+(g.verified??"unspecified"),group);
+  for(const l of g.options){
+   const lex=data.lexemes[l.lexeme];
+   const block=element("details","",group);
+   element("summary",(l.ref||"Unresolved lemma")+" · "+l.tags.flatMap(t=>t.labels.length?t.labels:[t.ref]).join(", "),block);
+   if(l.subtoken!==null)element("p","Subtoken: "+l.subtoken,block);
+   if(!lex){element("p","Unresolved source reference",block);continue;}
+   element("p",lex.pos.join(", "),block);
+   element("p",sourceText(lex.record),block);
+   for(const d of lex.dictionary)element("p",sourceText(d),block);
+  }
+  if(!g.options.length)element("p","No lemma candidate in this analysis.",group);
+ }
+ if(!record.groups.length)panel.textContent="No source analysis.";
+ for(const s of record.subtokens)element("p","Subtokens: "+sourceText(s),panel);
+ });
+}
 function showManuscript(t){
+ $("wulfila-lexical").replaceChildren();
  const panel=$("manuscript-detail");panel.replaceChildren();
  if(!manuscriptPromise)manuscriptPromise=fetch("manuscript-local.json").then(r=>r.ok?r.json():null).catch(()=>null);
  manuscriptPromise.then(data=>{
@@ -166,6 +196,7 @@ function showManuscript(t){
  const item=data.links[String(t.id)];
  if(!item){element("p","No exact source identifier bridge to Wulfila.",panel);return;}
  element("p",item.word+" · "+item.form+" · "+item.match,panel);
+ showWulfilaLexical(t,item.word);
  for(const p of item.pages){
  const row=element("p",p.witness+" · "+p.label+" (derived page membership)",panel);
  for(const url of p.facsimiles){const a=element("a"," View facsimile",row);a.href=url;a.target="_blank";a.rel="noopener noreferrer";}
