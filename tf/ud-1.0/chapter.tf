@@ -4,7 +4,7 @@
 @source=https://raw.githubusercontent.com/UniversalDependencies/UD_Gothic-PROIEL/c51bc78b73ecea95bd4569a904544ce660636446/
 @valueType=int
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-27T20:55:20+00:00Z
+@dateWritten=2026-12-27T21:01:34+00:00Z
 
 58887	5
 6
