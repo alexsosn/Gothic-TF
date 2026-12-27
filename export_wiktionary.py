@@ -28,6 +28,23 @@ def export(source, output):
     assert any("word" in g.lower() for e in entries[norm("waurd")] for s in e["senses"] for g in s["glosses"])
     payload=dict(source="https://kaikki.org/dictionary/Gothic/", attribution="English Wiktionary contributors; extracted by Wiktextract / Kaikki.org",license="CC-BY-SA-4.0",license_url="https://creativecommons.org/licenses/by-sa/4.0/",sha256=hashlib.sha256(source.read_bytes()).hexdigest(),method="Gothic lexical senses only; form-of and alt-of senses excluded; normalized spelling index, distinct entries retained",entries=entries)
     output.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    compact={key:[{k:e[k] for k in ("word","pos","etymology_number","senses") if k in e} for e in rows] for key,rows in entries.items()}
+    for rows in compact.values():
+        for e in rows:
+            e["senses"]=[{"glosses":s["glosses"]} for s in e["senses"]]
+    short=output.with_name("wiktionary-glosses.json")
+    short.write_text(json.dumps(dict(payload,entries=compact),ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    print("Compact English gloss index bytes:",short.stat().st_size)
+    # Audit coverage by source, not by total dictionary size.
+    import xml.etree.ElementTree as ET
+    lemmas=ET.parse(output.parent/"wulfila-source/lemmas.xml").getroot()
+    heads=[" ".join("".join(c.itertext()).strip() for c in n if c.tag.rsplit("}",1)[-1]=="form") for n in lemmas if n.tag.rsplit("}",1)[-1]=="lemma"]
+    corpus=json.loads((output.parent/"corpus.json").read_text(encoding="utf-8"))
+    tokens=[t for s in corpus for t in s["tokens"] if t.get("lemma")]
+    ud_keys={t["lemma"] for t in tokens}
+    coverage={"wulfila":{"matched":sum(norm(h) in entries for h in heads),"total":len(heads)},"ud_lemmas":{"matched":sum(norm(h) in entries for h in ud_keys),"total":len(ud_keys)},"ud_tokens":{"matched":sum(norm(t["lemma"]) in entries for t in tokens),"total":len(tokens)}}
+    print("English spelling coverage:",json.dumps(coverage))
+    output.with_name("wiktionary-coverage.json").write_text(json.dumps(coverage,indent=2),encoding="utf-8")
     print("Wiktionary lexical headwords:",len(entries),"entries:",sum(map(len,entries.values())),"bytes:",output.stat().st_size)
 
 if __name__=="__main__":
