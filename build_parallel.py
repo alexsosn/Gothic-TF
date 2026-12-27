@@ -52,6 +52,24 @@ def build(source, target, output, lemma_recovery=False):
         add("gothic_token",t.get("id"),proiel_features(t,gothic,"got_"),reference(t.get("citation-part")))
     for t in greek.iter("token"):
         add("tischendorf_token",t.get("id"),proiel_features(t,greek,"grc_"),reference(t.get("citation-part")))
+    # Keep sentence and division membership independently for each edition.
+    for root,kind,prefix in ((gothic,"gothic_token","got"),(greek,"tischendorf_token","grc")):
+        for source in root.findall("source"):
+            source_slots = set()
+            for div in source.findall("div"):
+                div_slots = set()
+                for sentence in div.findall("sentence"):
+                    key = (source.get("id"),div.get("id"),sentence.get("id"))
+                    slots = {ids[kind,t.get("id")] for t in sentence.findall("token")}
+                    assert slots and (prefix+"_sentence",key) not in groups
+                    groups[prefix+"_sentence",key] = slots
+                    div_slots.update(slots)
+                key = (source.get("id"),div.get("id"))
+                assert div_slots and (prefix+"_division",key) not in groups
+                groups[prefix+"_division",key] = div_slots
+                source_slots.update(div_slots)
+            if source_slots:
+                groups[prefix+"_source",source.get("id")] = source_slots
     for w in api.F.otype.s("morph_word"):
         attrs = {f:api.Fs(f).v(w) for f in ("morph_word_form","morph_lemma","morph_pos","morph_tense","morph_mood")}
         attrs["sblgnt_node"] = w
@@ -64,11 +82,27 @@ def build(source, target, output, lemma_recovery=False):
         ef["oslots"][n] = slots
         if typ in ("book","chapter","verse"):
             nf[typ][n] = key[-1]
-        else:
+        elif (typ,key) in ids:
             slot = ids[typ,key]
             for f in list(nf):
                 if f != "otype" and slot in nf[f]:
                     nf[f][n] = nf[f][slot]
+    # Preserve dependency, secondary dependency and antecedent edges in each
+    # source graph. The original source attributes remain on token nodes.
+    for root,kind,prefix in ((gothic,"gothic_token","got"),(greek,"tischendorf_token","grc")):
+        for t in root.iter("token"):
+            node = nodes[kind,t.get("id")]
+            relations = []
+            if t.get("head-id"):
+                relations.append(("dependency",t.get("head-id"),t.attrib["relation"]))
+            if t.get("antecedent-id"):
+                relations.append(("antecedent",t.get("antecedent-id"),"antecedent"))
+            relations.extend(("slash",s.attrib["target-id"],s.attrib["relation"]) for s in t.findall("slash"))
+            for feature,target,label in relations:
+                dest = nodes[kind,target]
+                targets = ef[prefix+"_"+feature].setdefault(node,{})
+                assert dest not in targets or targets[dest]==label
+                targets[dest] = label
     for g,t in links:
         ef["proiel_alignment"][nodes["gothic_token",g.get("id")]] = {nodes["tischendorf_token",t.get("id")]:"source"}
     for key, pairs in mapping.items():
@@ -83,17 +117,27 @@ def build(source, target, output, lemma_recovery=False):
           "oslots":{"valueType":"int","edgeValues":False}}
     for f in nf:
         md[f] = {"valueType":"int" if f in ("chapter","verse","sblgnt_node") else "str"}
-    for f in ("proiel_alignment","edition_alignment"):
+    for f in ef:
+        if f == "oslots":
+            continue
         md[f] = {"valueType":"str","edgeValues":True}
     output.mkdir(parents=True,exist_ok=False)
     if not Fabric(locations=str(output)).save(nodeFeatures=dict(nf),edgeFeatures=dict(ef),metaData=md):
         raise RuntimeError("Save failed")
-    loaded = Fabric(locations=str(output)).load("got_lemma morph_lemma proiel_alignment edition_alignment")
+    loaded = Fabric(locations=str(output)).loadAll()
     assert loaded
-    for f in ("proiel_alignment","edition_alignment"):
+    for f in ef:
+        if f == "oslots":
+            continue
         assert {k:dict(v) for k,v in loaded.Es(f).items()} == ef[f], f
     assert len(loaded.F.otype.s("gothic_token")) == 57211
     assert len(loaded.F.otype.s("sblgnt_word")) == 137554
+    assert len(loaded.F.otype.s("got_sentence")) == 5457
+    assert sum(map(len,ef["got_slash"].values())) == 5385
+    for prefix in ("got","grc"):
+        for feature in ("dependency","slash","antecedent"):
+            print("Syntax",prefix,feature,sum(map(len,ef.get(prefix+"_"+feature,{}).values())))
+        assert ef[prefix+"_dependency"]
     result = loaded.S.search("gothic_token\n-proiel_alignment> tischendorf_token\n-edition_alignment=mandatory_lcs> sblgnt_word",limit=10)
     assert result
     print("Validated bilingual graph:",n,"nodes; bilingual query returned",len(result),"bounded matches")
