@@ -53,10 +53,10 @@ def build(directory, output):
         if source == "tokens" and tag == "token":
             inherited = slot("word",(e.findtext("form") or "")+" ")
             typ = "word"
-        elif source == "lemmas" and parent == 0 and tag == "lemma":
+        elif source == "lemmas" and parent is not None and records[parent][0] == "lemmas_lemmas" and tag == "lemma":
             inherited = slot("lexical_record")
             typ = "lex"
-        elif source == "dictionary" and parent == 0 and tag == "entry":
+        elif source == "dictionary" and parent is not None and records[parent][0] == "dictionary_dictionary" and tag == "entry":
             inherited = slot("dictionary_record")
             typ = "dictionary_entry"
         idx = len(records)
