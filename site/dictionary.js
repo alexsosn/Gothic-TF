@@ -2,7 +2,15 @@
 const WulfilaDictionary=(()=>{
  let data=null,entries=[],matches=[],offset=0,index=null,ranking=null,entryGeneration=0,loading=null,englishRanking=null;
  const occurrenceCache=new Map(),contextCache=new Map();
- let concordanceIndex;
+ let concordanceIndex, searchGeneration=0;
+ const routeFields=['dict-query','dict-field','dict-method','dict-pos','dict-letter'];
+ function writeRoute(id,replace=false){
+  if(mode!=='dictionary')return;
+  const p=new URLSearchParams({mode:'dictionary'});
+  for(const key of routeFields)if($(key).value)p.set(key,$(key).value);
+  if(id)p.set('entry',id);
+  GothicRouter.write('?'+p,{replace});
+ }
  const normalize=s=>String(s??"").normalize("NFC").toLocaleLowerCase();
  const text=n=>(n.text||"")+n.children.map(c=>text(c)+(c.tail||"")).join("");
  const head=n=>n.children.find(c=>["form","headword","orth","lemma"].includes(c.tag));
@@ -40,12 +48,13 @@ const WulfilaDictionary=(()=>{
   }
   offset+=30;$("dict-more").hidden=offset>=matches.length;
  }
- async function open(id){
+ async function open(id,{replace=false}={}){
   const generation=++entryGeneration;
   try{
    await load();
    const e=entries.find(x=>x.id===id);if(!e)return;
-   if(generation!==entryGeneration)return;
+   if(generation!==entryGeneration||mode!=='dictionary')return;
+   writeRoute(id,replace);
    const panel=$("dict-entry");panel.replaceChildren();
    element("h3",bothScripts(e.head)+" · "+e.id,panel);
    element("p",e.l.pos.join(", "),panel);
@@ -96,9 +105,14 @@ const WulfilaDictionary=(()=>{
    }
   }catch(e){$("dict-status").textContent=e.message;}
  }
- async function search(){
+ async function search({replace=false,entry=null}={}){
+  const serial=++searchGeneration;
+  ++entryGeneration;
   try{
    await load();
+   if(serial!==searchGeneration||mode!=='dictionary')return;
+   writeRoute(entry,replace);
+   $('dict-entry').replaceChildren();
    const q=normalize($("dict-query").value.trim()),where=$("dict-field").value,pos=$("dict-pos").value,letter=$("dict-letter").value;
    const method=$("dict-method").value,raw=$("dict-query").value.trim();
    const base=entries.filter(e=>(!pos||e.l.pos.includes(pos))&&(!letter||normalize(e.head).startsWith(letter)));
@@ -110,6 +124,7 @@ const WulfilaDictionary=(()=>{
     const pattern=new RegExp(raw,"iu");matches=base.filter(e=>field(e).some(v=>pattern.test(v)));
    }else matches=base.filter(e=>!q||field(e).some(v=>method==="exact"?normalize(v)===q:normalize(v).includes(q)));
    $("dict-status").textContent=matches.length+" lexemes";$("dict-results").replaceChildren();offset=0;render();
+   if(entry)await open(entry,{replace:true});
   }catch(e){$("dict-status").textContent=e.message;}
  }
  function syncMethod(){const ranked=$("dict-method").querySelector('option[value="ranked"]');ranked.disabled=!["gloss","english"].includes($("dict-field").value);if(ranked.disabled&&$("dict-method").value==="ranked")$("dict-method").value="exact";}
@@ -117,5 +132,12 @@ const WulfilaDictionary=(()=>{
  $("dict-form").addEventListener("submit",e=>{e.preventDefault();search();});
  $("dict-more").onclick=render;
  $("dict-random").onclick=async()=>{try{await load();if(entries.length)open(entries[Math.floor(Math.random()*entries.length)].id);}catch(e){$("dict-status").textContent=e.message;}};
- return {search,open};
+ async function restore(){
+  const p=new URLSearchParams(location.search);
+  await load();
+  for(const key of routeFields)if(p.has(key))$(key).value=p.get(key);
+  syncMethod();
+  await search({replace:true,entry:p.get('entry')});
+ }
+ return {search,open,restore};
 })();
