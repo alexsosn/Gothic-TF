@@ -385,7 +385,7 @@ fetchJSON("corpus-books.json").then(async manifest=>{
  $("query-field").value=p.get("query-field")==="word"?"word":"lemma";
  $("query-match").value=p.get("query-match")==="contains"?"contains":"exact";
  $("gothic").checked=p.get("script")!=="latin";
- if(mode==="dictionary")WulfilaDictionary.search();
+ if(mode==="dictionary")await WulfilaDictionary.restore();
  else if(mode==="reverse")ReverseSearch.restore();
  else{
   await search({replace:true});
