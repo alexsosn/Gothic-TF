@@ -134,8 +134,8 @@ function setMode(next, refresh=true) {
   $('filters').hidden=mode==='reverse'||mode==='dictionary';
   $('results').hidden=mode==='reverse'||mode==='dictionary';
   $('lexemeSummary').hidden=mode==='reverse'||mode==='dictionary';
-  if(mode==='dictionary'){$('more').hidden=true;$('status').textContent='Local dictionary workspace';history.replaceState(null,'',location.pathname+'?mode=dictionary');if(refresh)WulfilaDictionary.search();}
-  else if(mode==='reverse'){$('more').hidden=true;$('status').textContent='Greek to Gothic research workspace';const p=new URLSearchParams(location.search);p.set('mode','reverse');history.replaceState(null,'',location.pathname+'?'+p);}
+  if(mode==='dictionary'){$('more').hidden=true;$('status').textContent='Local dictionary workspace';if(refresh){GothicRouter.write('?mode=dictionary');WulfilaDictionary.search();}}
+  else if(mode==='reverse'){$('more').hidden=true;$('status').textContent='Greek to Gothic research workspace';if(refresh)GothicRouter.write('?mode=reverse');}
   else if(refresh) search();
 }
 
@@ -324,7 +324,7 @@ function render() {
   offset+=pageSize;
   $("more").hidden=offset>=matches.length;
 }
-async function search() {
+async function search({replace=false}={}) {
  const generation=++searchGeneration,book=$("book").value;
  try{
   if(loadedScope!=="all"&&loadedScope!==book){$("status").textContent="Loading "+(book||"full corpus")+"…";$("more").hidden=true;}
@@ -360,7 +360,7 @@ async function search() {
   if(mode!=='reader')p.set('mode',mode);
   const slot=new URLSearchParams(location.search).get("slot");
   if(mode==="parallel"&&slot&&matches.some(s=>s.tokens.some(t=>String(t.id)===slot&&predicate(t))))p.set("slot",slot);
-  history.replaceState(null,"",location.pathname+(p.size?"?"+p:""));
+  GothicRouter.write(location.pathname+(p.size?"?"+p:""),{replace});
   render();
  }catch(e){if(generation===searchGeneration)$("status").textContent="Unable to load corpus: "+e.message;}
 }
@@ -388,7 +388,7 @@ fetchJSON("corpus-books.json").then(async manifest=>{
  if(mode==="dictionary")WulfilaDictionary.search();
  else if(mode==="reverse")ReverseSearch.restore();
  else{
-  await search();
+  await search({replace:true});
   const slot=p.get("slot");
   if(slot&&mode==="parallel"){
    const b=document.querySelector(`.gothic-token[data-slot="${CSS.escape(slot)}"]`);
