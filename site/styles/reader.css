@@ -1,0 +1,32 @@
+/* Reader presentation; preserve annotation and search semantics. */
+body[data-workspace="read"] #mode-help { display:none; }
+body[data-workspace="read"] #filters { align-items:end; gap:.5rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; }
+#chapter-navigation { display:flex; gap:.25rem; align-items:center; }
+#chapter-navigation button { min-width:44px; min-height:44px; }
+body[data-workspace="read"] #results { line-height:1.75; }
+body[data-workspace="read"] #results article { padding:.85rem 0; border:0; border-top:1px solid var(--line); }
+body[data-workspace="read"] #results article:first-child { border-top:0; }
+body[data-workspace="read"] #results .token { font-size:1.25rem; font-family:"Noto Sans Gothic","Segoe UI Historic",system-ui,sans-serif; }
+body[data-workspace="read"] #results .greek-token { font-family:"Noto Serif",Georgia,serif; }
+body[data-workspace="read"] .verse-pair { margin:0; }
+body[data-workspace="read"] .verse-pair h3 { font-size:.85rem; font-weight:600; color:var(--muted); }
+body[data-workspace="read"] .verse-columns h4 { font-weight:500; color:var(--muted); }
+body[data-workspace="read"] .pair-notice { margin:.25rem 0 0; color:var(--muted); }
+body[data-workspace="read"] #results .parallel-selected { outline:2px solid #2464a1; outline-offset:1px; }
+#inspector-expand { display:none; }
+@media(max-width:850px) {
+ body[data-workspace="read"] #filters { gap:.25rem; }
+ body[data-workspace="read"] #filters label { flex:1 1 28%; }
+ body[data-workspace="read"] #results .token { font-size:1.15rem; }
+ #inspector.is-open:not(.is-expanded) { max-height:150px; max-height:min(150px,40dvh); }
+ #inspector.is-open:not(.is-expanded) > details, #inspector.is-open:not(.is-expanded) > #lexemeLink { display:none; }
+ #inspector.is-open:not(.is-expanded) #word-overview > section { display:none; }
+ #inspector.is-open:not(.is-expanded) #word-overview { padding:.25rem 0; }
+ #inspector.is-open:not(.is-expanded) #word-overview strong { font-size:1.1rem; }
+ #inspector.is-open:not(.is-expanded) #word-overview p { margin:.15rem 0; }
+ #inspector.is-open:not(.is-expanded) #word-overview small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+ #inspector-expand { display:block; min-height:44px; }
+ #inspector.is-expanded { max-height:85dvh; }
+ body.inspector-open:not(.inspector-expanded) { padding-bottom:150px; }
+ body.inspector-expanded { padding-bottom:85dvh; }
+}
