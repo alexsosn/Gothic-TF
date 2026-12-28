@@ -56,7 +56,8 @@ const fs=require("node:fs/promises");
  await reader.goBack();
  await reader.waitForFunction(()=>new URL(location.href).searchParams.get("mode")==="lexicon"&&document.querySelector('[data-workspace="search"]').getAttribute("aria-pressed")==="true");
  await reader.goForward();
- await reader.waitForFunction(()=>new URL(location.href).searchParams.get("mode")==="parallel"&&document.querySelector(".gothic-token"));
+ // Firefox may expose the new URL before popstate-triggered reload and async initialization finish.
+ await reader.waitForFunction(chapter=>new URL(location.href).searchParams.get("mode")==="parallel"&&document.querySelector('[data-workspace="read"]').getAttribute("aria-pressed")==="true"&&document.querySelector("#book").value==="JOHN"&&document.querySelector("#chapter").value===chapter&&document.querySelector(".gothic-token")&&document.querySelector("#status").textContent.includes("verse pairs"),johnChapter);
  assert.equal(await reader.locator("#book").inputValue(),"JOHN");
  await reader.close();
  const cold=await browser.newPage({viewport:{width:390,height:844}});
