@@ -117,6 +117,37 @@ function parallel(article,s){
  }).catch(e=>{panel.textContent="Greek layer unavailable: "+e.message;});
 }
 
+const workspaceGroup={reader:"read",parallel:"read",lexicon:"search",lab:"search",dictionary:"dictionary",reverse:"research"};
+const workspaceStates=new Map();
+const corpusRouteFields=["book","chapter","verse","query","query-field","query-match","search-context","pos","feature","value"];
+function rememberWorkspace(){
+ const group=workspaceGroup[mode];
+ const p=new URLSearchParams(location.search);
+ const state={mode,scroll:window.scrollY,route:p.toString()};
+ if(group==="read"||group==="search"){
+  state.fields=Object.fromEntries(corpusRouteFields.map(id=>[id,$(id).value]));
+  state.gothic=$("gothic").checked;state.lexeme=selectedLexeme;
+ }
+ workspaceStates.set(group,state);
+}
+async function switchWorkspace(group){
+ if(group===workspaceGroup[mode])return;
+ rememberWorkspace();
+ const state=workspaceStates.get(group);
+ const next=state?.mode||{read:"reader",search:"lexicon",dictionary:"dictionary",research:"reverse"}[group];
+ setMode(next,false);
+ if(state?.fields){
+  $("book").value=state.fields.book;chapters();
+  for(const id of corpusRouteFields)$(id).value=state.fields[id];
+  $("gothic").checked=state.gothic;selectedLexeme=state.lexeme;
+ }
+ if(group==="dictionary"||group==="research"){
+  GothicRouter.write("?"+(state?.route||new URLSearchParams({mode:next})));
+  if(group==="dictionary")await WulfilaDictionary.restore();
+  else await ReverseSearch.restore();
+ }else await search();
+ if(state&&workspaceGroup[mode]===group)window.scrollTo(0,state.scroll);
+}
 function setMode(next, refresh=true) {
   ++searchGeneration;
   mode = ['reader','lexicon','lab','parallel','reverse','dictionary'].includes(next) ? next : 'reader';
@@ -365,7 +396,7 @@ async function search({replace=false}={}) {
  }catch(e){if(generation===searchGeneration)$("status").textContent="Unable to load corpus: "+e.message;}
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
-document.querySelectorAll("[data-workspace]").forEach(b=>b.addEventListener("click",()=>setMode({read:"reader",search:"lexicon",dictionary:"dictionary",research:"reverse"}[b.dataset.workspace])));
+document.querySelectorAll("[data-workspace]").forEach(b=>b.addEventListener("click",()=>switchWorkspace(b.dataset.workspace).catch(e=>{$("status").textContent=e.message;})));
 $("filters").addEventListener("submit",e=>{e.preventDefault();selectedLexeme=null;search();});
 $("book").addEventListener("change",chapters);
 $("more").addEventListener("click",render);
