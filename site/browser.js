@@ -143,7 +143,7 @@ async function switchWorkspace(group){
   $("gothic").checked=state.gothic;selectedLexeme=state.lexeme;
  }
  selectedToken=null;
- $("inspector").classList.remove("is-open");document.body.classList.remove("inspector-open");
+ closeInspector(false);
  if(group==="dictionary"||group==="research"){
   GothicRouter.write("?"+(state?.route||new URLSearchParams({mode:next})));
   if(group==="dictionary")await WulfilaDictionary.restore();
@@ -159,7 +159,11 @@ async function switchWorkspace(group){
 function setMode(next, refresh=true) {
   ++searchGeneration;
   mode = ['reader','lexicon','lab','parallel','reverse','dictionary'].includes(next) ? next : 'reader';
-  const group={reader:"read",parallel:"read",lexicon:"search",lab:"search",dictionary:"dictionary",reverse:"research"}[mode];
+  const group=workspaceGroup[mode];
+  document.body.dataset.workspace=group;
+  $("chapter-navigation").hidden=group!=="read";
+  $("corpus-submit").textContent=group==="read"?"Go to passage":"Search";
+  updateChapterNavigation();
   document.querySelectorAll('[data-workspace]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.workspace===group)));
   document.querySelectorAll('[data-mode]').forEach(b=>{b.hidden=b.dataset.group!==group;b.setAttribute('aria-pressed',String(b.dataset.mode===mode));});
   $("modes").hidden=group==="dictionary"||group==="research";
@@ -190,11 +194,29 @@ function ref(t) {
   const m = /^(.*?)_(.*?)\.(.*)$/.exec(t.ref || "");
   return m ? m.slice(1) : ["","",""];
 }
+function chapterSequence(){
+ return Object.entries(bookManifest||{}).flatMap(([book,info])=>(info.chapters||[]).map(chapter=>({book,chapter:String(chapter)})));
+}
+function updateChapterNavigation(){
+ const sequence=chapterSequence(),i=sequence.findIndex(x=>x.book===$("book").value&&x.chapter===$("chapter").value);
+ $("previous-chapter").disabled=i<=0;
+ $("next-chapter").disabled=i<0||i>=sequence.length-1;
+}
+function stepChapter(delta){
+ const sequence=chapterSequence(),i=sequence.findIndex(x=>x.book===$("book").value&&x.chapter===$("chapter").value);
+ const next=i<0?null:sequence[i+delta];if(!next)return;
+ $("book").value=next.book;chapters();$("chapter").value=next.chapter;$("verse").value="";
+ closeInspector(false);selectedToken=null;updateChapterNavigation();search();
+}
+$("previous-chapter").onclick=()=>stepChapter(-1);
+$("next-chapter").onclick=()=>stepChapter(1);
+$("chapter").addEventListener("change",updateChapterNavigation);
 function chapters() {
  const selected=$("book").value;
  const values=selected?bookManifest?.[selected]?.chapters||[]:unique(Object.values(bookManifest||{}).flatMap(x=>x.chapters));
  options("chapter",values);
  if(selected&&!$("chapter").value&&(mode==="reader"||mode==="parallel"))$("chapter").value=values.find(v=>/^\d+$/.test(v))||values[0]||"";
+ updateChapterNavigation();
 }
 function element(tag, value, parent) {
   const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;
@@ -299,7 +321,19 @@ function openInspector(form,lemma,features){
  inspectorTrigger=document.activeElement;
  $("inspector").classList.add("is-open");document.body.classList.add("inspector-open");
 }
-$("inspector-close").onclick=()=>{$("inspector").classList.remove("is-open");document.body.classList.remove("inspector-open");if(inspectorTrigger?.isConnected)inspectorTrigger.focus({preventScroll:true});};
+function setInspectorExpanded(expanded){
+ $("inspector").classList.toggle("is-expanded",expanded);
+ document.body.classList.toggle("inspector-expanded",expanded);
+ $("inspector-expand").setAttribute("aria-expanded",String(expanded));
+ $("inspector-expand").textContent=expanded?"Compact view":"Full analysis";
+}
+function closeInspector(restoreFocus=true){
+ $("inspector").classList.remove("is-open");document.body.classList.remove("inspector-open");
+ setInspectorExpanded(false);
+ if(restoreFocus&&inspectorTrigger?.isConnected)inspectorTrigger.focus({preventScroll:true});
+}
+$("inspector-expand").onclick=()=>setInspectorExpanded(!$("inspector").classList.contains("is-expanded"));
+$("inspector-close").onclick=()=>closeInspector();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("inspector").classList.contains("is-open"))$("inspector-close").click();});
 function inspect(t,s) {
   openInspector(bothScripts(t.word,t.g_word_utf8),bothScripts(t.lemma,t.lex_utf8),[t.upos,...Object.entries(t).filter(([k])=>k.startsWith("morph_")).map(([k,v])=>k.slice(6)+": "+v)]);
@@ -401,6 +435,7 @@ async function search({replace=false}={}) {
   const slot=new URLSearchParams(location.search).get("slot");
   if(mode==="parallel"&&slot&&matches.some(s=>s.tokens.some(t=>String(t.id)===slot&&predicate(t))))p.set("slot",slot);
   GothicRouter.write(location.pathname+(p.size?"?"+p:""),{replace});
+  updateChapterNavigation();
   render();
  }catch(e){if(generation===searchGeneration)$("status").textContent="Unable to load corpus: "+e.message;}
 }
