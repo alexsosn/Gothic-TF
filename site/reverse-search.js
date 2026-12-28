@@ -59,20 +59,20 @@ const ReverseSearch=(()=>{
   }
   shown=Math.min(shown+40,active.length);$("reverse-more").hidden=shown>=active.length;
  }
- async function search(){
+ async function search({replace=false}={}){
   const serial=++request;
   viewRows=null;
   $('reverse-drill').textContent='';$('reverse-clear-drill').hidden=true;
   $('reverse-export').disabled=true;
   $("reverse-status").textContent="Preparing verse-local alignment…";
   try{
-   const records=await prepare();if(serial!==request)return;
+   const records=await prepare();if(serial!==request||mode!=="reverse")return;
    const lemma=norm($("gr-lemma").value.trim()),filters=fields.map(f=>[f,$("gr-"+f).value]).filter(x=>x[1]);
    const allowed=$("gr-confidence").value;
    const gotFilters=Object.entries(gotFields).map(([k,f])=>[f,$("gr-"+k).value]).filter(x=>x[1]);
    const url=new URL(location.href);url.searchParams.set('mode','reverse');
    for(const k of keys){const v=$('gr-'+k).value.trim();if(v)url.searchParams.set('gr-'+k,v);else url.searchParams.delete('gr-'+k);}
-   history.replaceState(null,'',url);
+   GothicRouter.write(url,{replace});
    if(!lemma&&!filters.length&&!gotFilters.length){$("reverse-status").textContent="Specify a Greek or Gothic lexical or grammatical constraint.";rows=[];$("reverse-results").replaceChildren();$("reverse-summary").replaceChildren();$("reverse-more").hidden=true;return;}
    rows=records.filter(r=>(!lemma||norm(r.w.lemma)===lemma)&&filters.every(([f,v])=>r.w["morph_"+f]===v)).map(r=>({...r,links:r.links.filter(l=>(allowed==="all"||l.status===allowed)&&gotFilters.every(([f,v])=>l.t[f]===v))}));
    const counts=new Map(),statuses=new Map();
@@ -142,7 +142,7 @@ const ReverseSearch=(()=>{
  async function restore(){
  const p=new URLSearchParams(location.search);
  if(p.get("mode")!=="reverse"||!keys.some(k=>!["confidence","gaxis","graxis"].includes(k)&&p.has("gr-"+k)))return;
- try{await prepare();for(const k of keys)if(p.has("gr-"+k))$("gr-"+k).value=p.get("gr-"+k);$("reverse-load").hidden=true;await search();}
+ try{await prepare();for(const k of keys)if(p.has("gr-"+k))$("gr-"+k).value=p.get("gr-"+k);$("reverse-load").hidden=true;await search({replace:true});}
  catch(e){$("reverse-status").textContent=e.message;}
  }
  return {search,restore};
