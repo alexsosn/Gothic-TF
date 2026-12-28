@@ -127,6 +127,7 @@ function rememberWorkspace(){
  if(group==="read"||group==="search"){
   state.fields=Object.fromEntries(corpusRouteFields.map(id=>[id,$(id).value]));
   state.gothic=$("gothic").checked;state.lexeme=selectedLexeme;
+  state.slot=selectedToken;state.offset=offset;state.inspector=$("inspector").classList.contains("is-open");
  }
  workspaceStates.set(group,state);
 }
@@ -141,11 +142,18 @@ async function switchWorkspace(group){
   for(const id of corpusRouteFields)$(id).value=state.fields[id];
   $("gothic").checked=state.gothic;selectedLexeme=state.lexeme;
  }
+ selectedToken=null;
+ $("inspector").classList.remove("is-open");document.body.classList.remove("inspector-open");
  if(group==="dictionary"||group==="research"){
   GothicRouter.write("?"+(state?.route||new URLSearchParams({mode:next})));
   if(group==="dictionary")await WulfilaDictionary.restore();
   else await ReverseSearch.restore();
- }else await search();
+ }else {
+  await search();
+  if(workspaceGroup[mode]!==group)return;
+  while(state?.offset>offset&&!$("more").hidden)render();
+  if(state?.slot!=null&&state.inspector){const token=$("results").querySelector(`[data-slot="${CSS.escape(String(state.slot))}"]`);if(token)token.click();}
+ }
  if(state&&workspaceGroup[mode]===group)window.scrollTo(0,state.scroll);
 }
 function setMode(next, refresh=true) {
@@ -198,6 +206,7 @@ function bothScripts(latin,unicode){const a=String(latin??""),b=unicode||gothicF
 function script(t) { return $("gothic").checked ? t.g_word_utf8 : t.word; }
 function lexKey(t) { return JSON.stringify([t.lemma,t.upos]); }
 function showLexeme(t) {
+  if(workspaceGroup[mode]!=="search")rememberWorkspace();
   setMode('lexicon',false);
   selectedLexeme=lexKey(t);
   $("book").value="";chapters();
@@ -342,7 +351,7 @@ function render() {
     article.append(label,document.createElement("br"));
     for (const t of s.tokens) {
       const button=document.createElement("button");
-      button.type="button";button.className="token";
+      button.type="button";button.className="token";button.dataset.slot=t.id;
       if (predicate(t)&&(selectedLexeme||$("query").value||$("pos").value||$("feature").value)) button.classList.add("hit");
       button.textContent=$("gothic").checked?t.g_word_utf8:t.word;
       button.title=t.lemma||"";
