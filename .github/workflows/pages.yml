@@ -1,6 +1,12 @@
 name: Deploy corpus browser
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - site/**
+      - tests/**
+      - .github/workflows/pages.yml
   push:
     branches: [main]
     paths:
@@ -23,7 +29,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -83,6 +89,7 @@ jobs:
           PY
       - run: python export_manuscript_web.py
       - run: node --check site/wulfila-source.js
+      - run: node --check site/router.js
       - run: node --check site/browser.js
       - run: node --check site/parallel-reader.js
       - run: node --check site/dictionary.js
@@ -132,11 +139,14 @@ jobs:
           name: ux-screenshots
           path: ux-screenshots/
           if-no-files-found: warn
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

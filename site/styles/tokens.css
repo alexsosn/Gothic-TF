@@ -1,0 +1,17 @@
+/* Shared semantic tokens; preserve the existing palette during extraction. */
+:root {
+  color-scheme: light;
+  --page-bg: #faf9f6;
+  --text: #20242a;
+  --accent: #23436a;
+  --muted: #555;
+  --line: #8797aa;
+  --focus: #3475b5;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --page-bg: #17191d; --text: #e5e7eb; --accent: #a5c9f5; --muted: #b7bec7; }
+}

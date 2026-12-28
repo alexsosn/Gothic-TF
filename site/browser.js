@@ -117,6 +117,45 @@ function parallel(article,s){
  }).catch(e=>{panel.textContent="Greek layer unavailable: "+e.message;});
 }
 
+const workspaceGroup={reader:"read",parallel:"read",lexicon:"search",lab:"search",dictionary:"dictionary",reverse:"research"};
+const workspaceStates=new Map();
+const corpusRouteFields=["book","chapter","verse","query","query-field","query-match","search-context","pos","feature","value"];
+function rememberWorkspace(){
+ const group=workspaceGroup[mode];
+ const p=new URLSearchParams(location.search);
+ const state={mode,scroll:window.scrollY,route:p.toString()};
+ if(group==="read"||group==="search"){
+  state.fields=Object.fromEntries(corpusRouteFields.map(id=>[id,$(id).value]));
+  state.gothic=$("gothic").checked;state.lexeme=selectedLexeme;
+  state.slot=selectedToken;state.offset=offset;state.inspector=$("inspector").classList.contains("is-open");
+ }
+ workspaceStates.set(group,state);
+}
+async function switchWorkspace(group){
+ if(group===workspaceGroup[mode])return;
+ rememberWorkspace();
+ const state=workspaceStates.get(group);
+ const next=state?.mode||{read:"reader",search:"lexicon",dictionary:"dictionary",research:"reverse"}[group];
+ setMode(next,false);
+ if(state?.fields){
+  $("book").value=state.fields.book;chapters();
+  for(const id of corpusRouteFields)$(id).value=state.fields[id];
+  $("gothic").checked=state.gothic;selectedLexeme=state.lexeme;
+ }
+ selectedToken=null;
+ $("inspector").classList.remove("is-open");document.body.classList.remove("inspector-open");
+ if(group==="dictionary"||group==="research"){
+  GothicRouter.write("?"+(state?.route||new URLSearchParams({mode:next})));
+  if(group==="dictionary")await WulfilaDictionary.restore();
+  else await ReverseSearch.restore();
+ }else {
+  await search();
+  if(workspaceGroup[mode]!==group)return;
+  while(state?.offset>offset&&!$("more").hidden)render();
+  if(state?.slot!=null&&state.inspector){const token=$("results").querySelector(`[data-slot="${CSS.escape(String(state.slot))}"]`);if(token)token.click();}
+ }
+ if(state&&workspaceGroup[mode]===group)window.scrollTo(0,state.scroll);
+}
 function setMode(next, refresh=true) {
   ++searchGeneration;
   mode = ['reader','lexicon','lab','parallel','reverse','dictionary'].includes(next) ? next : 'reader';
@@ -134,8 +173,8 @@ function setMode(next, refresh=true) {
   $('filters').hidden=mode==='reverse'||mode==='dictionary';
   $('results').hidden=mode==='reverse'||mode==='dictionary';
   $('lexemeSummary').hidden=mode==='reverse'||mode==='dictionary';
-  if(mode==='dictionary'){$('more').hidden=true;$('status').textContent='Local dictionary workspace';history.replaceState(null,'',location.pathname+'?mode=dictionary');if(refresh)WulfilaDictionary.search();}
-  else if(mode==='reverse'){$('more').hidden=true;$('status').textContent='Greek to Gothic research workspace';const p=new URLSearchParams(location.search);p.set('mode','reverse');history.replaceState(null,'',location.pathname+'?'+p);}
+  if(mode==='dictionary'){$('more').hidden=true;$('status').textContent='Local dictionary workspace';if(refresh){GothicRouter.write('?mode=dictionary');WulfilaDictionary.search();}}
+  else if(mode==='reverse'){$('more').hidden=true;$('status').textContent='Greek to Gothic research workspace';if(refresh)GothicRouter.write('?mode=reverse');}
   else if(refresh) search();
 }
 
@@ -167,6 +206,7 @@ function bothScripts(latin,unicode){const a=String(latin??""),b=unicode||gothicF
 function script(t) { return $("gothic").checked ? t.g_word_utf8 : t.word; }
 function lexKey(t) { return JSON.stringify([t.lemma,t.upos]); }
 function showLexeme(t) {
+  if(workspaceGroup[mode]!=="search")rememberWorkspace();
   setMode('lexicon',false);
   selectedLexeme=lexKey(t);
   $("book").value="";chapters();
@@ -311,7 +351,7 @@ function render() {
     article.append(label,document.createElement("br"));
     for (const t of s.tokens) {
       const button=document.createElement("button");
-      button.type="button";button.className="token";
+      button.type="button";button.className="token";button.dataset.slot=t.id;
       if (predicate(t)&&(selectedLexeme||$("query").value||$("pos").value||$("feature").value)) button.classList.add("hit");
       button.textContent=$("gothic").checked?t.g_word_utf8:t.word;
       button.title=t.lemma||"";
@@ -324,7 +364,7 @@ function render() {
   offset+=pageSize;
   $("more").hidden=offset>=matches.length;
 }
-async function search() {
+async function search({replace=false}={}) {
  const generation=++searchGeneration,book=$("book").value;
  try{
   if(loadedScope!=="all"&&loadedScope!==book){$("status").textContent="Loading "+(book||"full corpus")+"…";$("more").hidden=true;}
@@ -360,12 +400,12 @@ async function search() {
   if(mode!=='reader')p.set('mode',mode);
   const slot=new URLSearchParams(location.search).get("slot");
   if(mode==="parallel"&&slot&&matches.some(s=>s.tokens.some(t=>String(t.id)===slot&&predicate(t))))p.set("slot",slot);
-  history.replaceState(null,"",location.pathname+(p.size?"?"+p:""));
+  GothicRouter.write(location.pathname+(p.size?"?"+p:""),{replace});
   render();
  }catch(e){if(generation===searchGeneration)$("status").textContent="Unable to load corpus: "+e.message;}
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
-document.querySelectorAll("[data-workspace]").forEach(b=>b.addEventListener("click",()=>setMode({read:"reader",search:"lexicon",dictionary:"dictionary",research:"reverse"}[b.dataset.workspace])));
+document.querySelectorAll("[data-workspace]").forEach(b=>b.addEventListener("click",()=>switchWorkspace(b.dataset.workspace).catch(e=>{$("status").textContent=e.message;})));
 $("filters").addEventListener("submit",e=>{e.preventDefault();selectedLexeme=null;search();});
 $("book").addEventListener("change",chapters);
 $("more").addEventListener("click",render);
@@ -385,10 +425,10 @@ fetchJSON("corpus-books.json").then(async manifest=>{
  $("query-field").value=p.get("query-field")==="word"?"word":"lemma";
  $("query-match").value=p.get("query-match")==="contains"?"contains":"exact";
  $("gothic").checked=p.get("script")!=="latin";
- if(mode==="dictionary")WulfilaDictionary.search();
+ if(mode==="dictionary")await WulfilaDictionary.restore();
  else if(mode==="reverse")ReverseSearch.restore();
  else{
-  await search();
+  await search({replace:true});
   const slot=p.get("slot");
   if(slot&&mode==="parallel"){
    const b=document.querySelector(`.gothic-token[data-slot="${CSS.escape(slot)}"]`);
