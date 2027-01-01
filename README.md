@@ -14,11 +14,11 @@ Gothic-TF is one corpus with one GitHub release and one Zenodo snapshot per vers
 | PROIEL XML | `editions/tf/proiel` | CC BY-NC-SA 4.0 |
 | Project Wulfila | `editions/tf/wulfila` | Original noncommercial use and attribution conditions, see RIGHTS.md and original-xml |
 
-Run `python check_corpus.py` to verify all three. Cite each edition used. No new license is granted for the combined contents. The merged experimental graph and facsimile images are excluded.
+Install `text-fabric==13.1.0` and run `python check_corpus.py` to verify all three. Cite each edition used. No new license is granted for the combined contents. The merged experimental graph and facsimile images are excluded.
 
 Maintainers publish a single stable `vMAJOR.MINOR.PATCH` release from a tested main commit using the unified workflow archive and SHA256SUMS. Never publish per-edition tags. Keep the data in the tagged tree so the Zenodo GitHub integration archives the same editions.
 
-## Build locally
+## Build locally from a Git clone
 
 ```sh
 python -m pip install -r requirements.txt

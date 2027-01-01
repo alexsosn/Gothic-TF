@@ -2,7 +2,6 @@
 from hashlib import sha256
 import json
 from pathlib import Path
-import subprocess
 from tf.fabric import Fabric
 
 ROOT = Path(__file__).resolve().parent
@@ -15,8 +14,9 @@ COUNTS = {
 
 
 def check():
-    files = subprocess.check_output(["git", "ls-files", "tf", "editions"], cwd=ROOT, text=True)
-    assert {str(Path(f).parent) for f in files.splitlines() if f.endswith("/otype.tf")} == set(COUNTS)
+    paths = {str(f.parent.relative_to(ROOT)) for base in ("tf", "editions")
+             for f in (ROOT / base).rglob("otype.tf")}
+    assert paths == set(COUNTS), paths
     for path, counts in COUNTS.items():
         folder = ROOT / path
         assert (folder / "LICENSE.md").is_file() or (folder / "RIGHTS.md").is_file()

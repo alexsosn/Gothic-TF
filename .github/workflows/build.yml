@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - run: mkdir "$RUNNER_TEMP/previous" && mv tf/ud-1.0/*.tf "$RUNNER_TEMP/previous/"
       - run: python convert_ud.py
       - run: python validate_ud.py
       - run: python inspect_proiel.py
