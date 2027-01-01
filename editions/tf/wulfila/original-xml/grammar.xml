@@ -1,0 +1,1176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="schema/grammar.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<grammar>
+	<classes>
+		<pos id="1">
+			<name>Noun, proper</name>
+			<abbreviation>noun, prop.</abbreviation>
+		</pos>
+		<pos id="2">
+			<name>Noun, common</name>
+			<description>Common noun with unknown, uncertain or mixed gender</description>
+			<abbreviation>noun</abbreviation>
+		</pos>
+		<pos id="3">
+			<name>Noun, common, masculine</name>
+			<abbreviation>noun, masc.</abbreviation>
+		</pos>
+		<pos id="4">
+			<name>Noun, common, feminine</name>
+			<abbreviation>noun, fem.</abbreviation>
+		</pos>
+		<pos id="5">
+			<name>Noun, common, neuter</name>
+			<abbreviation>noun, neut.</abbreviation>
+		</pos>
+		<pos id="6">
+			<name>Adjective</name>
+			<abbreviation>adj.</abbreviation>
+		</pos>
+		<pos id="7">
+			<name>Adjective, comparative</name>
+			<abbreviation>adj., comp.</abbreviation>
+		</pos>
+		<pos id="8">
+			<name>Adjective, superlative</name>
+			<abbreviation>adj., superl.</abbreviation>
+		</pos>
+		<pos id="9">
+			<name>Verb</name>
+			<abbreviation>verb</abbreviation>
+		</pos>
+		<pos id="10">
+			<name>Participle, present</name>
+			<abbreviation>part., pres.</abbreviation>
+		</pos>
+		<pos id="11">
+			<name>Participle, past</name>
+			<abbreviation>part., past</abbreviation>
+		</pos>
+		<pos id="12">
+			<name>Adverb</name>
+			<abbreviation>adv.</abbreviation>
+		</pos>
+		<pos id="13">
+			<name>Adverb, comparative</name>
+			<abbreviation>adv., comp.</abbreviation>
+		</pos>
+		<pos id="14">
+			<name>Adverb, superlative</name>
+			<abbreviation>adv., superl.</abbreviation>
+		</pos>
+		<!-- Record 15 (Adverb, manner) is no longer used. -->
+		<pos id="16">
+			<name>Adverb, locative</name>
+			<abbreviation>adv., loc.</abbreviation>
+		</pos>
+		<pos id="17">
+			<name>Adverb, directional</name>
+			<abbreviation>adv., dir.</abbreviation>
+		</pos>
+		<pos id="18">
+			<name>Adverb, temporal</name>
+			<abbreviation>adv., temp.</abbreviation>
+		</pos>
+		<!-- Record 19 (Preposition) is no longer used. -->
+		<!--
+		<pos id="19">
+			<name>Preposition</name>
+			<abbreviation>prep.</abbreviation>
+		</pos>
+		-->
+		<pos id="20">
+			<name>Preposition, +A</name>
+			<abbreviation>prep.+A</abbreviation>
+		</pos>
+		<pos id="21">
+			<name>Preposition, +D</name>
+			<abbreviation>prep.+D</abbreviation>
+		</pos>
+		<pos id="22">
+			<name>Preposition, +G</name>
+			<abbreviation>prep.+G</abbreviation>
+		</pos>
+		<pos id="23">
+			<name>Preposition, +AD</name>
+			<abbreviation>prep.+AD</abbreviation>
+		</pos>
+		<pos id="24">
+			<name>Preposition, +DG</name>
+			<abbreviation>prep.+DG</abbreviation>
+		</pos>
+		<pos id="25">
+			<name>Preposition, +ADG</name>
+			<abbreviation>prep.+ADG</abbreviation>
+		</pos>
+		<pos id="27">
+			<name>Pronoun, personal</name>
+			<abbreviation>pron., pers.</abbreviation>
+		</pos>
+		<pos id="28">
+			<name>Pronoun, personal, reflexive</name>
+			<abbreviation>pron., pers. refl.</abbreviation>
+		</pos>
+		<pos id="29">
+			<name>Pronoun, personal, relative</name>
+			<abbreviation>pron., pers. rel.</abbreviation>
+		</pos>
+		<pos id="30">
+			<name>Pronoun, possessive</name>
+			<abbreviation>pron., poss.</abbreviation>
+		</pos>
+		<pos id="31">
+			<name>Pronoun, possessive, reflexive</name>
+			<abbreviation>pron., poss. refl.</abbreviation>
+		</pos>
+		<pos id="32">
+			<name>Pronoun, demonstrative</name>
+			<abbreviation>pron., dem.</abbreviation>
+		</pos>
+		<pos id="33">
+			<name>Pronoun, relative</name>
+			<abbreviation>pron., rel.</abbreviation>
+		</pos>
+		<pos id="34">
+			<name>Pronoun, interrogative</name>
+			<abbreviation>pron., int.</abbreviation>
+		</pos>
+		<pos id="35">
+			<name>Pronoun, indefinite</name>
+			<abbreviation>pron., indef.</abbreviation>
+		</pos>
+		<!-- TODO moved, OK? -->
+		<pos id="26">
+			<name>Pronoun, other</name>
+			<abbreviation>pron., other</abbreviation>
+		</pos>
+		<pos id="36">
+			<name>Numeral, cardinal</name>
+			<abbreviation>num., card.</abbreviation>
+		</pos>
+		<pos id="37">
+			<name>Numeral, ordinal</name>
+			<abbreviation>num., ord.</abbreviation>
+		</pos>
+		<pos id="38">
+			<name>Numeral, other</name>
+			<description>Dualistic pronominal (Miller 2019, 3.28)</description>
+			<abbreviation>num., other</abbreviation>
+		</pos>
+		<pos id="39">
+			<name>Conjunction</name>
+			<abbreviation>conj.</abbreviation>
+		</pos>
+		<pos id="40">
+			<name>Conjunction, clitic</name>
+			<abbreviation>conj., clitic</abbreviation>
+		</pos>
+		<pos id="41">
+			<name>Particle</name>
+			<abbreviation>particle</abbreviation>
+		</pos>
+		<pos id="42">
+			<name>Particle, clitic</name>
+			<abbreviation>particle, clitic</abbreviation>
+		</pos>
+		<pos id="43">
+			<name>Interjection</name>
+			<abbreviation>interj.</abbreviation>
+		</pos>
+		<pos id="44">
+			<name>Foreign word</name>
+			<abbreviation>foreign</abbreviation>
+		</pos>
+		<!-- Record 45 (Multiple functions) is no longer used. -->
+		<pos id="46">
+			<name>Unassigned</name>
+			<description>Lemma is problematic or unique (as in EAGLES unique/unassigned)</description>
+			<abbreviation>unassign.</abbreviation>
+		</pos>
+		<pos id="47">
+			<name>None</name>
+			<description>Not applicable, entry is a reference to another lemma</description>
+			<abbreviation>none</abbreviation>
+		</pos>
+	</classes>
+	<inflection>
+		<class id="1" paradigm="Indeclinable">
+			<name>Indecl.</name>
+			<description>Indeclinable word (preposition, conjunction, ...)</description>
+		</class>
+		<class id="2" paradigm="Noun">
+			<name>Noun</name>
+			<description>Unknown/unspecified noun declension</description>
+		</class>
+		<class id="3" paradigm="Noun">
+			<name>Ma</name>
+			<description>Masculine a-stems [St §145; BE §90-91]</description>
+		</class>
+		<class id="4" paradigm="Noun">
+			<name>Na</name>
+			<description>Neuter a-stems [St §145; BE §93-94]</description>
+		</class>
+		<class id="5" paradigm="Noun">
+			<name>Mja</name>
+			<description>Masculine short ja-stems [St §146; BE §90/92]</description>
+		</class>
+		<class id="6" paradigm="Noun">
+			<name>Mia</name>
+			<description>Masculine long ja-stems [St §146; BE §90/92]</description>
+		</class>
+		<class id="7" paradigm="Noun">
+			<name>Nja</name>
+			<description>Neuter short ja-stems [St §146; BE §93/95]</description>
+		</class>
+		<class id="8" paradigm="Noun">
+			<name>Nia</name>
+			<description>Neuter long ja-stems [St §146; BE §93/95]</description>
+		</class>
+		<class id="9" paradigm="Noun">
+			<name>Mwa</name>
+			<description>Masculine wa-stems [St §147]</description>
+		</class>
+		<class id="10" paradigm="Noun">
+			<name>Nwa</name>
+			<description>Neuter wa-stems [St §147]</description>
+		</class>
+		<class id="11" paradigm="Noun">
+			<name>Fo</name>
+			<description>Pure ō-stems (feminine) [St §149; BE §96-97]</description>
+		</class>
+		<class id="12" paradigm="Noun">
+			<name>Fjo</name>
+			<description>Short jō-stems (feminine) [St §150; BE §96-97]</description>
+		</class>
+		<class id="13" paradigm="Noun">
+			<name>Fio</name>
+			<description>Long jō-stems (feminine) [St §150; BE §98]</description>
+		</class>
+		<class id="14" paradigm="Noun">
+			<name>Fwo</name>
+			<description>wō-stems (feminine) [St §151; BE §97.A1]</description>
+		</class>
+		<class id="15" paradigm="Noun">
+			<name>Mi</name>
+			<description>Masculine i-stems [St §152; BE §100-101]</description>
+		</class>
+		<class id="16" paradigm="Noun">
+			<name>Fi</name>
+			<description>Feminine i-stems [St §152; BE §102-103]</description>
+		</class>
+		<class id="17" paradigm="Noun">
+			<name>Fi-o</name>
+			<description>Feminine i/o-stems [St §152.A6; BE §103.A1]</description>
+		</class>
+		<class id="18" paradigm="Noun">
+			<name>u</name>
+			<description>Masculine OR Feminine u-stems [St §153; BE §104: “Bei einigen ist das Geschlecht zweifelhaft.”]</description>
+		</class>
+		<class id="19" paradigm="Noun">
+			<name>Mu</name>
+			<description>Masculine u-stems [St §153; BE §104-105]</description>
+		</class>
+		<class id="20" paradigm="Noun">
+			<name>Fu</name>
+			<description>Feminine u-stems [St §153; BE §104-105]</description>
+		</class>
+		<class id="21" paradigm="Noun">
+			<name>Nu</name>
+			<description>Neuter u-stems [St §153; EB §106]</description>
+		</class>
+		<class id="22" paradigm="Noun">
+			<name>Mu-i</name>
+			<description>Masculine u/i-stems [St §163; EB §120.A1]</description>
+		</class>
+		<class id="23" paradigm="Noun">
+			<name>Mn</name>
+			<description>Masculine n-stems [St §155-156; BE §107-108]</description>
+		</class>
+		<class id="24" paradigm="Noun">
+			<name>Fn</name>
+			<description>Feminine n-stems [St §155-157; BE §111-113]</description>
+		</class>
+		<class id="25" paradigm="Noun">
+			<name>Nn</name>
+			<description>Neuter n-stems [St §155; BE §109-110]</description>
+		</class>
+		<class id="26" paradigm="Noun">
+			<name>Mr</name>
+			<description>Masculine r-stems [St §158; BE §114]</description>
+		</class>
+		<class id="27" paradigm="Noun">
+			<name>Fr</name>
+			<description>Feminine r-stems</description>
+		</class>
+		<class id="28" paradigm="Noun">
+			<name>Mnd</name>
+			<description>Masculine nd-stems [St §159; BE §115]</description>
+		</class>
+		<class id="29" paradigm="Noun">
+			<name>Fkons</name>
+			<description>Feminine root nouns [St §160; BE §116]</description>
+		</class>
+		<class id="30" paradigm="Noun">
+			<name>Mkons</name>
+			<description>Masculine root nouns [St §161; BE §117]</description>
+		</class>
+		<class id="31" paradigm="Adjective">
+			<name>Adj.</name>
+			<description>Unknown/unspecified adjective declension</description>
+		</class>
+		<class id="32" paradigm="Adjective">
+			<name>Adj.a</name>
+			<description>Pure a/o-stems [St §181; BE §123-124]</description>
+		</class>
+		<class id="33" paradigm="Adjective">
+			<name>Adj.ja</name>
+			<description>Short ja/jo-stems [St §182; BE §125-126]</description>
+		</class>
+		<class id="34" paradigm="Adjective">
+			<name>Adj.ia</name>
+			<description>Long ja/jo-stems [St §182; BE §127-128]</description>
+		</class>
+		<class id="35" paradigm="Adjective">
+			<name>Adj.i</name>
+			<description>Partial i-stems (“nur noch in Resten vorhanden”; most forms went over into ja-declension) [St §183; BE §130]</description>
+		</class>
+		<class id="36" paradigm="Adjective">
+			<name>Adj.u</name>
+			<description>Partial u-stems (“nur noch in Resten vorhanden”; most forms went over into ja-declension) [St §184; BE §131]</description>
+		</class>
+		<class id="37" paradigm="Adjective">
+			<name>Part.Pres.</name>
+			<description>Present participle [St §187.3; BE §133]</description>
+		</class>
+		<class id="38" paradigm="Adjective">
+			<name>Comp.</name>
+			<description>Adjectives: comparative degree [St §188; BE §135-136]</description>
+		</class>
+		<class id="39" paradigm="Adjective">
+			<name>Part.Perf.</name>
+			<description>Past participle [St §186.2; BE §134]</description>
+		</class>
+		<class id="40" paradigm="Adjective">
+			<name>Superl.</name>
+			<description>Adjectives: superlative degree [St §189; BE §137]</description>
+		</class>
+		<class id="41" paradigm="Verb">
+			<name>Verb</name>
+			<description>Unknown/unspecified verb conjugation</description>
+		</class>
+		<class id="42" paradigm="Verb">
+			<name>abl.V.1</name>
+			<description>Strong verb (class 1: Ablautreihe ei/ái/i[aí]/i[aí]) [St §203; BE §172]</description>
+		</class>
+		<class id="43" paradigm="Verb">
+			<name>abl.V.2</name>
+			<description>Strong verb (class 2: Ablautreihe iu/áu/u[aú]/u[aú]) [St §204; BE §173]</description>
+		</class>
+		<class id="44" paradigm="Verb">
+			<name>abl.V.3</name>
+			<description>Strong verb (class 3: Ablautreihe i[aí]/a/u[aú]/u[aú]) [St §205-206; BE §174]</description>
+		</class>
+		<class id="45" paradigm="Verb">
+			<name>abl.V.4</name>
+			<description>Strong verb (class 4: Ablautreihe i[aí]/a/e/u[aú]) [St §207; BE §175]</description>
+		</class>
+		<class id="46" paradigm="Verb">
+			<name>abl.V.5</name>
+			<description>Strong verb (class 5: Ablautreihe i[aí]/a/e/i[aí]) [St §208; BE §176]</description>
+		</class>
+		<class id="47" paradigm="Verb">
+			<name>abl.V.6</name>
+			<description>Strong verb (class 6: Ablautreihe a/o/o/a) [St §209; BE §177]</description>
+		</class>
+		<class id="48" paradigm="Verb">
+			<name>red.V.1</name>
+			<description>Reduplicating strong verb (class 1: present stem contains -aiC-) [St §211; BE §178-179]</description>
+		</class>
+		<class id="49" paradigm="Verb">
+			<name>red.V.2</name>
+			<description>Reduplicating strong verb (class 2: present stem contains -auC-) [St §211; BE §178-179]</description>
+		</class>
+		<class id="50" paradigm="Verb">
+			<name>red.V.3</name>
+			<description>Reduplicating strong verb (class 3: present stem contains -ǎCC- or -āC-) [St §211; BE §178-179]</description>
+		</class>
+		<class id="51" paradigm="Verb">
+			<name>red.V.4</name>
+			<description>Reduplicating strong verb (class 4: present stem contains -ēC-) [St §211; BE §178-179]</description>
+		</class>
+		<class id="52" paradigm="Verb">
+			<name>red.V.5</name>
+			<description>Reduplicating strong verb (class 5: present stem contains -ō[C]-)</description>
+		</class>
+		<class id="53" paradigm="Verb">
+			<name>red.-abl.V.</name>
+			<description>Reduplicating strong verb with Ablaut [St §212; BE §180-182]</description>
+		</class>
+		<class id="54" paradigm="Verb">
+			<name>sw.V.1-j</name>
+			<description>Weak verb (class 1: -ja- / short stems) [St §216; BE §185-188]</description>
+		</class>
+		<class id="55" paradigm="Verb">
+			<name>sw.V.1-i</name>
+			<description>Weak verb (class 1: -ja- / long stems) [St §216; BE §185-188]</description>
+		</class>
+		<class id="56" paradigm="Verb">
+			<name>sw.V.2</name>
+			<description>Weak verb (class 2: -o-) [St §217; BE §189-190]</description>
+		</class>
+		<class id="57" paradigm="Verb">
+			<name>sw.V.3</name>
+			<description>Weak verb (class 3: -ai-) [St §218; BE §191-193]</description>
+		</class>
+		<class id="58" paradigm="Verb">
+			<name>sw.V.4</name>
+			<description>Weak verb (class 4: -na-) [St §219; BE §194-195]</description>
+		</class>
+		<class id="59" paradigm="Verb">
+			<name>V.prt.-prs.</name>
+			<description>Preterite present verbs (“Die Verba präterito-präsentia haben Perfektform aber Präsensbedeutung”) [St §220; BE §196]</description>
+		</class>
+		<class id="60" paradigm="Pronoun1">
+			<name>Pers.Pron</name>
+			<description>Personal pronouns of the first and second person (“ungeschlechtige Pronomina”) [St §164; BE §150]</description>
+		</class>
+		<class id="61" paradigm="Pronoun2">
+			<name>Pron.</name>
+			<description>Third person personal pronoun and various demonstratives and determiners [St §165-178; BE §152-166]</description>
+		</class>
+		<class id="62" paradigm="Numeral1">
+			<name>Num.1</name>
+			<description>“Die drei ersten Zahlen sind in allen Kasus und Geschlechtern deklinierbar.” [BE §140]</description>
+		</class>
+		<class id="63" paradigm="Numeral2">
+			<name>Num.2</name>
+			<description>“Die Zahlen 4-19 sind eingeschlechtig. [...] Diese Zahlen werden unflektiert gebraucht, im Gen. und Dat. können sie jedoch flektierte Formen [...] bilden.” [BE §141]</description>
+		</class>
+		<class id="64" paradigm="Indeclinable">
+			<name>none</name>
+			<description>Not applicable, e.g. because the entry in Streitberg's dictionary is a link.</description>
+		</class>
+	</inflection>
+	<tags>
+		<tag id="1" paradigm="Indeclinable">
+			<name>FORM</name>
+			<description>Lemma</description>
+		</tag>
+		<tag id="2" paradigm="Noun">
+			<name>NOM-SING</name>
+			<description>Nominative Singular</description>
+		</tag>
+		<tag id="3" paradigm="Noun">
+			<name>ACC-SING</name>
+			<description>Accusative Singular</description>
+		</tag>
+		<tag id="4" paradigm="Noun">
+			<name>DAT-SING</name>
+			<description>Dative Singular</description>
+		</tag>
+		<tag id="5" paradigm="Noun">
+			<name>GEN-SING</name>
+			<description>Genitive Singular</description>
+		</tag>
+		<tag id="6" paradigm="Noun">
+			<name>VOC-SING</name>
+			<description>Vocative Singular</description>
+		</tag>
+		<tag id="7" paradigm="Noun">
+			<name>NOM-PLUR</name>
+			<description>Nominative Plural</description>
+		</tag>
+		<tag id="8" paradigm="Noun">
+			<name>ACC-PLUR</name>
+			<description>Accusative Plural</description>
+		</tag>
+		<tag id="9" paradigm="Noun">
+			<name>DAT-PLUR</name>
+			<description>Dative Plural</description>
+		</tag>
+		<tag id="10" paradigm="Noun">
+			<name>GEN-PLUR</name>
+			<description>Genitive Plural</description>
+		</tag>
+		<tag id="11" paradigm="Noun">
+			<name>VOC-PLUR</name>
+			<description>Vocative Plural</description>
+		</tag>
+		<tag id="12" paradigm="Adjective">
+			<name>STRONG-MASC-NOM-SING</name>
+			<description>Strong Masculine Nominative Singular</description>
+		</tag>
+		<tag id="13" paradigm="Adjective">
+			<name>STRONG-MASC-ACC-SING</name>
+			<description>Strong Masculine Accusative Singular</description>
+		</tag>
+		<tag id="14" paradigm="Adjective">
+			<name>STRONG-MASC-DAT-SING</name>
+			<description>Strong Masculine Dative Singular</description>
+		</tag>
+		<tag id="15" paradigm="Adjective">
+			<name>STRONG-MASC-GEN-SING</name>
+			<description>Strong Masculine Genitive Singular</description>
+		</tag>
+		<tag id="16" paradigm="Adjective">
+			<name>STRONG-MASC-NOM-PLUR</name>
+			<description>Strong Masculine Nominative Plural</description>
+		</tag>
+		<tag id="17" paradigm="Adjective">
+			<name>STRONG-MASC-ACC-PLUR</name>
+			<description>Strong Masculine Accusative Plural</description>
+		</tag>
+		<tag id="18" paradigm="Adjective">
+			<name>STRONG-MASC-DAT-PLUR</name>
+			<description>Strong Masculine Dative Plural</description>
+		</tag>
+		<tag id="19" paradigm="Adjective">
+			<name>STRONG-MASC-GEN-PLUR</name>
+			<description>Strong Masculine Genitive Plural</description>
+		</tag>
+		<tag id="20" paradigm="Adjective">
+			<name>STRONG-FEM-NOM-SING</name>
+			<description>Strong Feminine Nominative Singular</description>
+		</tag>
+		<tag id="21" paradigm="Adjective">
+			<name>STRONG-FEM-ACC-SING</name>
+			<description>Strong Feminine Accusative Singular</description>
+		</tag>
+		<tag id="22" paradigm="Adjective">
+			<name>STRONG-FEM-DAT-SING</name>
+			<description>Strong Feminine Dative Singular</description>
+		</tag>
+		<tag id="23" paradigm="Adjective">
+			<name>STRONG-FEM-GEN-SING</name>
+			<description>Strong Feminine Genitive Singular</description>
+		</tag>
+		<tag id="24" paradigm="Adjective">
+			<name>STRONG-FEM-NOM-PLUR</name>
+			<description>Strong Feminine Nominative Plural</description>
+		</tag>
+		<tag id="25" paradigm="Adjective">
+			<name>STRONG-FEM-ACC-PLUR</name>
+			<description>Strong Feminine Accusative Plural</description>
+		</tag>
+		<tag id="26" paradigm="Adjective">
+			<name>STRONG-FEM-DAT-PLUR</name>
+			<description>Strong Feminine Dative Plural</description>
+		</tag>
+		<tag id="27" paradigm="Adjective">
+			<name>STRONG-FEM-GEN-PLUR</name>
+			<description>Strong Feminine Genitive Plural</description>
+		</tag>
+		<tag id="28" paradigm="Adjective">
+			<name>STRONG-NEUT-NOM-SING</name>
+			<description>Strong Neuter Nominative Singular</description>
+		</tag>
+		<tag id="29" paradigm="Adjective">
+			<name>STRONG-NEUT-ACC-SING</name>
+			<description>Strong Neuter Accusative Singular</description>
+		</tag>
+		<tag id="30" paradigm="Adjective">
+			<name>STRONG-NEUT-DAT-SING</name>
+			<description>Strong Neuter Dative Singular</description>
+		</tag>
+		<tag id="31" paradigm="Adjective">
+			<name>STRONG-NEUT-GEN-SING</name>
+			<description>Strong Neuter Genitive Singular</description>
+		</tag>
+		<tag id="32" paradigm="Adjective">
+			<name>STRONG-NEUT-NOM-PLUR</name>
+			<description>Strong Neuter Nominative Plural</description>
+		</tag>
+		<tag id="33" paradigm="Adjective">
+			<name>STRONG-NEUT-ACC-PLUR</name>
+			<description>Strong Neuter Accusative Plural</description>
+		</tag>
+		<tag id="34" paradigm="Adjective">
+			<name>STRONG-NEUT-DAT-PLUR</name>
+			<description>Strong Neuter Dative Plural</description>
+		</tag>
+		<tag id="35" paradigm="Adjective">
+			<name>STRONG-NEUT-GEN-PLUR</name>
+			<description>Strong Neuter Genitive Plural</description>
+		</tag>
+		<tag id="36" paradigm="Adjective">
+			<name>WEAK-MASC-NOM-SING</name>
+			<description>Weak Masculine Nominative Singular</description>
+		</tag>
+		<tag id="37" paradigm="Adjective">
+			<name>WEAK-MASC-ACC-SING</name>
+			<description>Weak Masculine Accusative Singular</description>
+		</tag>
+		<tag id="38" paradigm="Adjective">
+			<name>WEAK-MASC-DAT-SING</name>
+			<description>Weak Masculine Dative Singular</description>
+		</tag>
+		<tag id="39" paradigm="Adjective">
+			<name>WEAK-MASC-GEN-SING</name>
+			<description>Weak Masculine Genitive Singular</description>
+		</tag>
+		<tag id="40" paradigm="Adjective">
+			<name>WEAK-MASC-NOM-PLUR</name>
+			<description>Weak Masculine Nominative Plural</description>
+		</tag>
+		<tag id="41" paradigm="Adjective">
+			<name>WEAK-MASC-ACC-PLUR</name>
+			<description>Weak Masculine Accusative Plural</description>
+		</tag>
+		<tag id="42" paradigm="Adjective">
+			<name>WEAK-MASC-DAT-PLUR</name>
+			<description>Weak Masculine Dative Plural</description>
+		</tag>
+		<tag id="43" paradigm="Adjective">
+			<name>WEAK-MASC-GEN-PLUR</name>
+			<description>Weak Masculine Genitive Plural</description>
+		</tag>
+		<tag id="44" paradigm="Adjective">
+			<name>WEAK-FEM-NOM-SING</name>
+			<description>Weak Feminine Nominative Singular</description>
+		</tag>
+		<tag id="45" paradigm="Adjective">
+			<name>WEAK-FEM-ACC-SING</name>
+			<description>Weak Feminine Accusative Singular</description>
+		</tag>
+		<tag id="46" paradigm="Adjective">
+			<name>WEAK-FEM-DAT-SING</name>
+			<description>Weak Feminine Dative Singular</description>
+		</tag>
+		<tag id="47" paradigm="Adjective">
+			<name>WEAK-FEM-GEN-SING</name>
+			<description>Weak Feminine Genitive Singular</description>
+		</tag>
+		<tag id="48" paradigm="Adjective">
+			<name>WEAK-FEM-NOM-PLUR</name>
+			<description>Weak Feminine Nominative Plural</description>
+		</tag>
+		<tag id="49" paradigm="Adjective">
+			<name>WEAK-FEM-ACC-PLUR</name>
+			<description>Weak Feminine Accusative Plural</description>
+		</tag>
+		<tag id="50" paradigm="Adjective">
+			<name>WEAK-FEM-DAT-PLUR</name>
+			<description>Weak Feminine Dative Plural</description>
+		</tag>
+		<tag id="51" paradigm="Adjective">
+			<name>WEAK-FEM-GEN-PLUR</name>
+			<description>Weak Feminine Genitive Plural</description>
+		</tag>
+		<tag id="52" paradigm="Adjective">
+			<name>WEAK-NEUT-NOM-SING</name>
+			<description>Weak Neuter Nominative Singular</description>
+		</tag>
+		<tag id="53" paradigm="Adjective">
+			<name>WEAK-NEUT-ACC-SING</name>
+			<description>Weak Neuter Accusative Singular</description>
+		</tag>
+		<tag id="54" paradigm="Adjective">
+			<name>WEAK-NEUT-DAT-SING</name>
+			<description>Weak Neuter Dative Singular</description>
+		</tag>
+		<tag id="55" paradigm="Adjective">
+			<name>WEAK-NEUT-GEN-SING</name>
+			<description>Weak Neuter Genitive Singular</description>
+		</tag>
+		<tag id="56" paradigm="Adjective">
+			<name>WEAK-NEUT-NOM-PLUR</name>
+			<description>Weak Neuter Nominative Plural</description>
+		</tag>
+		<tag id="57" paradigm="Adjective">
+			<name>WEAK-NEUT-ACC-PLUR</name>
+			<description>Weak Neuter Accusative Plural</description>
+		</tag>
+		<tag id="58" paradigm="Adjective">
+			<name>WEAK-NEUT-DAT-PLUR</name>
+			<description>Weak Neuter Dative Plural</description>
+		</tag>
+		<tag id="59" paradigm="Adjective">
+			<name>WEAK-NEUT-GEN-PLUR</name>
+			<description>Weak Neuter Genitive Plural</description>
+		</tag>
+		<tag id="60" paradigm="Adjective">
+			<name>CMP</name>
+			<description>Comparative degree [→ Adjective]</description>
+		</tag>
+		<tag id="61" paradigm="Adjective">
+			<name>SPR</name>
+			<description>Superlative degree [→ Adjective]</description>
+		</tag>
+		<tag id="62" paradigm="Adjective">
+			<name>ADV</name>
+			<description>Adverb</description>
+		</tag>
+		<tag id="63" paradigm="Pronoun1">
+			<name>NOM-SING</name>
+			<description>Nominative Singular</description>
+		</tag>
+		<tag id="64" paradigm="Pronoun1">
+			<name>ACC-SING</name>
+			<description>Accusative Singular</description>
+		</tag>
+		<tag id="65" paradigm="Pronoun1">
+			<name>DAT-SING</name>
+			<description>Dative Singular</description>
+		</tag>
+		<tag id="66" paradigm="Pronoun1">
+			<name>GEN-SING</name>
+			<description>Genitive Singular</description>
+		</tag>
+		<tag id="67" paradigm="Pronoun1">
+			<name>NOM-DUAL</name>
+			<description>Nominative Dual</description>
+		</tag>
+		<tag id="68" paradigm="Pronoun1">
+			<name>ACC-DUAL</name>
+			<description>Accusative Dual</description>
+		</tag>
+		<tag id="69" paradigm="Pronoun1">
+			<name>DAT-DUAL</name>
+			<description>Dative Dual</description>
+		</tag>
+		<tag id="70" paradigm="Pronoun1">
+			<name>GEN-DUAL</name>
+			<description>Genitive Dual</description>
+		</tag>
+		<tag id="71" paradigm="Pronoun1">
+			<name>NOM-PLUR</name>
+			<description>Nominative Plural</description>
+		</tag>
+		<tag id="72" paradigm="Pronoun1">
+			<name>ACC-PLUR</name>
+			<description>Accusative Plural</description>
+		</tag>
+		<tag id="73" paradigm="Pronoun1">
+			<name>DAT-PLUR</name>
+			<description>Dative Plural</description>
+		</tag>
+		<tag id="74" paradigm="Pronoun1">
+			<name>GEN-PLUR</name>
+			<description>Genitive Plural</description>
+		</tag>
+		<tag id="75" paradigm="Pronoun2">
+			<name>MASC-NOM-SING</name>
+			<description>Masculine Nominative Singular</description>
+		</tag>
+		<tag id="76" paradigm="Pronoun2">
+			<name>MASC-ACC-SING</name>
+			<description>Masculine Accusative Singular</description>
+		</tag>
+		<tag id="77" paradigm="Pronoun2">
+			<name>MASC-DAT-SING</name>
+			<description>Masculine Dative Singular</description>
+		</tag>
+		<tag id="78" paradigm="Pronoun2">
+			<name>MASC-GEN-SING</name>
+			<description>Masculine Genitive Singular</description>
+		</tag>
+		<tag id="79" paradigm="Pronoun2">
+			<name>MASC-NOM-PLUR</name>
+			<description>Masculine Nominative Plural</description>
+		</tag>
+		<tag id="80" paradigm="Pronoun2">
+			<name>MASC-ACC-PLUR</name>
+			<description>Masculine Accusative Plural</description>
+		</tag>
+		<tag id="81" paradigm="Pronoun2">
+			<name>MASC-DAT-PLUR</name>
+			<description>Masculine Dative Plural</description>
+		</tag>
+		<tag id="82" paradigm="Pronoun2">
+			<name>MASC-GEN-PLUR</name>
+			<description>Masculine Genitive Plural</description>
+		</tag>
+		<tag id="83" paradigm="Pronoun2">
+			<name>FEM-NOM-SING</name>
+			<description>Feminine Nominative Singular</description>
+		</tag>
+		<tag id="84" paradigm="Pronoun2">
+			<name>FEM-ACC-SING</name>
+			<description>Feminine Accusative Singular</description>
+		</tag>
+		<tag id="85" paradigm="Pronoun2">
+			<name>FEM-DAT-SING</name>
+			<description>Feminine Dative Singular</description>
+		</tag>
+		<tag id="86" paradigm="Pronoun2">
+			<name>FEM-GEN-SING</name>
+			<description>Feminine Genitive Singular</description>
+		</tag>
+		<tag id="87" paradigm="Pronoun2">
+			<name>FEM-NOM-PLUR</name>
+			<description>Feminine Nominative Plural</description>
+		</tag>
+		<tag id="88" paradigm="Pronoun2">
+			<name>FEM-ACC-PLUR</name>
+			<description>Feminine Accusative Plural</description>
+		</tag>
+		<tag id="89" paradigm="Pronoun2">
+			<name>FEM-DAT-PLUR</name>
+			<description>Feminine Dative Plural</description>
+		</tag>
+		<tag id="90" paradigm="Pronoun2">
+			<name>FEM-GEN-PLUR</name>
+			<description>Feminine Genitive Plural</description>
+		</tag>
+		<tag id="91" paradigm="Pronoun2">
+			<name>NEUT-NOM-SING</name>
+			<description>Neuter Nominative Singular</description>
+		</tag>
+		<tag id="92" paradigm="Pronoun2">
+			<name>NEUT-ACC-SING</name>
+			<description>Neuter Accusative Singular</description>
+		</tag>
+		<tag id="93" paradigm="Pronoun2">
+			<name>NEUT-DAT-SING</name>
+			<description>Neuter Dative Singular</description>
+		</tag>
+		<tag id="94" paradigm="Pronoun2">
+			<name>NEUT-GEN-SING</name>
+			<description>Neuter Genitive Singular</description>
+		</tag>
+		<tag id="95" paradigm="Pronoun2">
+			<name>NEUT-INS-SING</name>
+			<description>Neuter Instrumental Singular</description>
+		</tag>
+		<tag id="96" paradigm="Pronoun2">
+			<name>NEUT-NOM-PLUR</name>
+			<description>Neuter Nominative Plural</description>
+		</tag>
+		<tag id="97" paradigm="Pronoun2">
+			<name>NEUT-ACC-PLUR</name>
+			<description>Neuter Accusative Plural</description>
+		</tag>
+		<tag id="98" paradigm="Pronoun2">
+			<name>NEUT-DAT-PLUR</name>
+			<description>Neuter Dative Plural</description>
+		</tag>
+		<tag id="99" paradigm="Pronoun2">
+			<name>NEUT-GEN-PLUR</name>
+			<description>Neuter Genitive Plural</description>
+		</tag>
+		<tag id="100" paradigm="Numeral1">
+			<name>MASC-NOM</name>
+			<description>Masculine Nominative</description>
+		</tag>
+		<tag id="101" paradigm="Numeral1">
+			<name>MASC-ACC</name>
+			<description>Masculine Accusative</description>
+		</tag>
+		<tag id="102" paradigm="Numeral1">
+			<name>MASC-DAT</name>
+			<description>Masculine Dative</description>
+		</tag>
+		<tag id="103" paradigm="Numeral1">
+			<name>MASC-GEN</name>
+			<description>Masculine Genitive</description>
+		</tag>
+		<tag id="104" paradigm="Numeral1">
+			<name>FEM-NOM</name>
+			<description>Feminine Nominative</description>
+		</tag>
+		<tag id="105" paradigm="Numeral1">
+			<name>FEM-ACC</name>
+			<description>Feminine Accusative</description>
+		</tag>
+		<tag id="106" paradigm="Numeral1">
+			<name>FEM-DAT</name>
+			<description>Feminine Dative</description>
+		</tag>
+		<tag id="107" paradigm="Numeral1">
+			<name>FEM-GEN</name>
+			<description>Feminine Genitive</description>
+		</tag>
+		<tag id="108" paradigm="Numeral1">
+			<name>NEUT-NOM</name>
+			<description>Neuter Nominative</description>
+		</tag>
+		<tag id="109" paradigm="Numeral1">
+			<name>NEUT-ACC</name>
+			<description>Neuter Accusative</description>
+		</tag>
+		<tag id="110" paradigm="Numeral1">
+			<name>NEUT-DAT</name>
+			<description>Neuter Dative</description>
+		</tag>
+		<tag id="111" paradigm="Numeral1">
+			<name>NEUT-GEN</name>
+			<description>Neuter Genitive</description>
+		</tag>
+		<tag id="112" paradigm="Numeral2">
+			<name>INDECL</name>
+			<description>Not declined</description>
+		</tag>
+		<tag id="113" paradigm="Numeral2">
+			<name>DAT</name>
+			<description>Dative</description>
+		</tag>
+		<tag id="114" paradigm="Numeral2">
+			<name>GEN</name>
+			<description>Genitive</description>
+		</tag>
+		<tag id="115" paradigm="Verb">
+			<name>INF</name>
+			<description>Infinitive</description>
+		</tag>
+		<tag id="116" paradigm="Verb">
+			<name>PART-PRES</name>
+			<description>Present participle [→ Adjective]</description>
+		</tag>
+		<tag id="117" paradigm="Verb">
+			<name>PART-PERF</name>
+			<description>Past Participle [→ Adjective]</description>
+		</tag>
+		<tag id="118" paradigm="Verb">
+			<name>ACT-IND-PRES-SING-1</name>
+			<description>Active Indicative Present 1st Person Singular</description>
+		</tag>
+		<tag id="119" paradigm="Verb">
+			<name>ACT-IND-PRES-SING-2</name>
+			<description>Active Indicative Present 2nd Person Singular</description>
+		</tag>
+		<tag id="120" paradigm="Verb">
+			<name>ACT-IND-PRES-SING-3</name>
+			<description>Active Indicative Present 3rd Person Singular</description>
+		</tag>
+		<tag id="121" paradigm="Verb">
+			<name>ACT-IND-PRES-DUAL-1</name>
+			<description>Active Indicative Present 1st Person Dual</description>
+		</tag>
+		<tag id="122" paradigm="Verb">
+			<name>ACT-IND-PRES-DUAL-2</name>
+			<description>Active Indicative Present 2nd Person Dual</description>
+		</tag>
+		<tag id="123" paradigm="Verb">
+			<name>ACT-IND-PRES-DUAL-3</name>
+			<description>Active Indicative Present 3rd Person Dual</description>
+		</tag>
+		<tag id="124" paradigm="Verb">
+			<name>ACT-IND-PRES-PLUR-1</name>
+			<description>Active Indicative Present 1st Person Plural</description>
+		</tag>
+		<tag id="125" paradigm="Verb">
+			<name>ACT-IND-PRES-PLUR-2</name>
+			<description>Active Indicative Present 2nd Person Plural</description>
+		</tag>
+		<tag id="126" paradigm="Verb">
+			<name>ACT-IND-PRES-PLUR-3</name>
+			<description>Active Indicative Present 3rd Person Plural</description>
+		</tag>
+		<tag id="127" paradigm="Verb">
+			<name>ACT-IND-PRET-SING-1</name>
+			<description>Active Indicative Preterite 1st Person Singular</description>
+		</tag>
+		<tag id="128" paradigm="Verb">
+			<name>ACT-IND-PRET-SING-2</name>
+			<description>Active Indicative Preterite 2nd Person Singular</description>
+		</tag>
+		<tag id="129" paradigm="Verb">
+			<name>ACT-IND-PRET-SING-3</name>
+			<description>Active Indicative Preterite 3rd Person Singular</description>
+		</tag>
+		<tag id="130" paradigm="Verb">
+			<name>ACT-IND-PRET-DUAL-1</name>
+			<description>Active Indicative Preterite 1st Person Dual</description>
+		</tag>
+		<tag id="131" paradigm="Verb">
+			<name>ACT-IND-PRET-DUAL-2</name>
+			<description>Active Indicative Preterite 2nd Person Dual</description>
+		</tag>
+		<tag id="132" paradigm="Verb">
+			<name>ACT-IND-PRET-DUAL-3</name>
+			<description>Active Indicative Preterite 3rd Person Dual</description>
+		</tag>
+		<tag id="133" paradigm="Verb">
+			<name>ACT-IND-PRET-PLUR-1</name>
+			<description>Active Indicative Preterite 1st Person Plural</description>
+		</tag>
+		<tag id="134" paradigm="Verb">
+			<name>ACT-IND-PRET-PLUR-2</name>
+			<description>Active Indicative Preterite 2nd Person Plural</description>
+		</tag>
+		<tag id="135" paradigm="Verb">
+			<name>ACT-IND-PRET-PLUR-3</name>
+			<description>Active Indicative Preterite 3rd Person Plural</description>
+		</tag>
+		<tag id="136" paradigm="Verb">
+			<name>ACT-OPT-PRES-SING-1</name>
+			<description>Active Optative Present 1st Person Singular</description>
+		</tag>
+		<tag id="137" paradigm="Verb">
+			<name>ACT-OPT-PRES-SING-2</name>
+			<description>Active Optative Present 2nd Person Singular</description>
+		</tag>
+		<tag id="138" paradigm="Verb">
+			<name>ACT-OPT-PRES-SING-3</name>
+			<description>Active Optative Present 3rd Person Singular</description>
+		</tag>
+		<tag id="139" paradigm="Verb">
+			<name>ACT-OPT-PRES-DUAL-1</name>
+			<description>Active Optative Present 1st Person Dual</description>
+		</tag>
+		<tag id="140" paradigm="Verb">
+			<name>ACT-OPT-PRES-DUAL-2</name>
+			<description>Active Optative Present 2nd Person Dual</description>
+		</tag>
+		<tag id="141" paradigm="Verb">
+			<name>ACT-OPT-PRES-DUAL-3</name>
+			<description>Active Optative Present 3rd Person Dual</description>
+		</tag>
+		<tag id="142" paradigm="Verb">
+			<name>ACT-OPT-PRES-PLUR-1</name>
+			<description>Active Optative Present 1st Person Plural</description>
+		</tag>
+		<tag id="143" paradigm="Verb">
+			<name>ACT-OPT-PRES-PLUR-2</name>
+			<description>Active Optative Present 2nd Person Plural</description>
+		</tag>
+		<tag id="144" paradigm="Verb">
+			<name>ACT-OPT-PRES-PLUR-3</name>
+			<description>Active Optative Present 3rd Person Plural</description>
+		</tag>
+		<tag id="145" paradigm="Verb">
+			<name>ACT-OPT-PRET-SING-1</name>
+			<description>Active Optative Preterite 1st Person Singular</description>
+		</tag>
+		<tag id="146" paradigm="Verb">
+			<name>ACT-OPT-PRET-SING-2</name>
+			<description>Active Optative Preterite 2nd Person Singular</description>
+		</tag>
+		<tag id="147" paradigm="Verb">
+			<name>ACT-OPT-PRET-SING-3</name>
+			<description>Active Optative Preterite 3rd Person Singular</description>
+		</tag>
+		<tag id="148" paradigm="Verb">
+			<name>ACT-OPT-PRET-DUAL-1</name>
+			<description>Active Optative Preterite 1st Person Dual</description>
+		</tag>
+		<tag id="149" paradigm="Verb">
+			<name>ACT-OPT-PRET-DUAL-2</name>
+			<description>Active Optative Preterite 2nd Person Dual</description>
+		</tag>
+		<tag id="150" paradigm="Verb">
+			<name>ACT-OPT-PRET-DUAL-3</name>
+			<description>Active Optative Preterite 3rd Person Dual</description>
+		</tag>
+		<tag id="151" paradigm="Verb">
+			<name>ACT-OPT-PRET-PLUR-1</name>
+			<description>Active Optative Preterite 1st Person Plural</description>
+		</tag>
+		<tag id="152" paradigm="Verb">
+			<name>ACT-OPT-PRET-PLUR-2</name>
+			<description>Active Optative Preterite 2nd Person Plural</description>
+		</tag>
+		<tag id="153" paradigm="Verb">
+			<name>ACT-OPT-PRET-PLUR-3</name>
+			<description>Active Optative Preterite 3rd Person Plural</description>
+		</tag>
+		<tag id="154" paradigm="Verb">
+			<name>PAS-IND-PRES-SING-1</name>
+			<description>Passive Indicative Present 1st Person Singular</description>
+		</tag>
+		<tag id="155" paradigm="Verb">
+			<name>PAS-IND-PRES-SING-2</name>
+			<description>Passive Indicative Present 2nd Person Singular</description>
+		</tag>
+		<tag id="156" paradigm="Verb">
+			<name>PAS-IND-PRES-SING-3</name>
+			<description>Passive Indicative Present 3rd Person Singular</description>
+		</tag>
+		<tag id="157" paradigm="Verb">
+			<name>PAS-IND-PRES-DUAL-1</name>
+			<description>Passive Indicative Present 1st Person Dual</description>
+		</tag>
+		<tag id="158" paradigm="Verb">
+			<name>PAS-IND-PRES-DUAL-2</name>
+			<description>Passive Indicative Present 2nd Person Dual</description>
+		</tag>
+		<tag id="159" paradigm="Verb">
+			<name>PAS-IND-PRES-DUAL-3</name>
+			<description>Passive Indicative Present 3rd Person Dual</description>
+		</tag>
+		<tag id="160" paradigm="Verb">
+			<name>PAS-IND-PRES-PLUR-1</name>
+			<description>Passive Indicative Present 1st Person Plural</description>
+		</tag>
+		<tag id="161" paradigm="Verb">
+			<name>PAS-IND-PRES-PLUR-2</name>
+			<description>Passive Indicative Present 2nd Person Plural</description>
+		</tag>
+		<tag id="162" paradigm="Verb">
+			<name>PAS-IND-PRES-PLUR-3</name>
+			<description>Passive Indicative Present 3rd Person Plural</description>
+		</tag>
+		<tag id="163" paradigm="Verb">
+			<name>PAS-OPT-PRES-SING-1</name>
+			<description>Passive Optative Present 1st Person Singular</description>
+		</tag>
+		<tag id="164" paradigm="Verb">
+			<name>PAS-OPT-PRES-SING-2</name>
+			<description>Passive Optative Present 2nd Person Singular</description>
+		</tag>
+		<tag id="165" paradigm="Verb">
+			<name>PAS-OPT-PRES-SING-3</name>
+			<description>Passive Optative Present 3rd Person Singular</description>
+		</tag>
+		<tag id="166" paradigm="Verb">
+			<name>PAS-OPT-PRES-DUAL-1</name>
+			<description>Passive Optative Present 1st Person Dual</description>
+		</tag>
+		<tag id="167" paradigm="Verb">
+			<name>PAS-OPT-PRES-DUAL-2</name>
+			<description>Passive Optative Present 2nd Person Dual</description>
+		</tag>
+		<tag id="168" paradigm="Verb">
+			<name>PAS-OPT-PRES-DUAL-3</name>
+			<description>Passive Optative Present 3rd Person Dual</description>
+		</tag>
+		<tag id="169" paradigm="Verb">
+			<name>PAS-OPT-PRES-PLUR-1</name>
+			<description>Passive Optative Present 1st Person Plural</description>
+		</tag>
+		<tag id="170" paradigm="Verb">
+			<name>PAS-OPT-PRES-PLUR-2</name>
+			<description>Passive Optative Present 2nd Person Plural</description>
+		</tag>
+		<tag id="171" paradigm="Verb">
+			<name>PAS-OPT-PRES-PLUR-3</name>
+			<description>Passive Optative Present 3rd Person Plural</description>
+		</tag>
+		<tag id="172" paradigm="Verb">
+			<name>ACT-IMP-PRES-SING-1</name>
+			<description>Active Imperative 1st Person Singular</description>
+		</tag>
+		<tag id="173" paradigm="Verb">
+			<name>ACT-IMP-PRES-SING-2</name>
+			<description>Active Imperative 2nd Person Singular</description>
+		</tag>
+		<tag id="174" paradigm="Verb">
+			<name>ACT-IMP-PRES-SING-3</name>
+			<description>Active Imperative 3rd Person Singular</description>
+		</tag>
+		<tag id="175" paradigm="Verb">
+			<name>ACT-IMP-PRES-DUAL-1</name>
+			<description>Active Imperative 1st Person Dual</description>
+		</tag>
+		<tag id="176" paradigm="Verb">
+			<name>ACT-IMP-PRES-DUAL-2</name>
+			<description>Active Imperative 2nd Person Dual</description>
+		</tag>
+		<tag id="177" paradigm="Verb">
+			<name>ACT-IMP-PRES-DUAL-3</name>
+			<description>Active Imperative 3rd Person Dual</description>
+		</tag>
+		<tag id="178" paradigm="Verb">
+			<name>ACT-IMP-PRES-PLUR-1</name>
+			<description>Active Imperative 1st Person Plural</description>
+		</tag>
+		<tag id="179" paradigm="Verb">
+			<name>ACT-IMP-PRES-PLUR-2</name>
+			<description>Active Imperative 2nd Person Plural</description>
+		</tag>
+		<tag id="180" paradigm="Verb">
+			<name>ACT-IMP-PRES-PLUR-3</name>
+			<description>Active Imperative 3rd Person Plural</description>
+		</tag>
+	</tags>
+</grammar>

@@ -1,0 +1,30 @@
+name: Unified Gothic corpus
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install text-fabric==13.1.0
+      - name: Package one reviewed snapshot
+        run: |
+          git archive --format=zip --output=Gothic-TF.zip HEAD tf editions app docs/features.md docs/data-license.md CITATION.cff README.md LICENSE check_corpus.py requirements.txt
+          unzip -q Gothic-TF.zip -d "$RUNNER_TEMP/corpus"
+          python "$RUNNER_TEMP/corpus/check_corpus.py"
+          sha256sum Gothic-TF.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gothic-TF
+          path: |
+            Gothic-TF.zip
+            SHA256SUMS

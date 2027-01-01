@@ -228,3 +228,6 @@ __marimo__/
 /site/manuscript-local.json
 
 /site/wulfila-lexical-local.json
+
+# Local Text-Fabric cache
+.tf/

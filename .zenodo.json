@@ -7,8 +7,8 @@
       "orcid": "0009-0004-3846-8829"
     }
   ],
-  "description": "Conversion software for Gothic linguistic corpora. Upstream data retain their own licenses and must be cited separately.",
-  "license": "mit",
+  "description": "Gothic-TF software and one Gothic corpus with UD Gothic-PROIEL (CC BY-NC-SA 3.0), PROIEL (CC BY-NC-SA 4.0) and Project Wulfila (original noncommercial attribution terms). MIT applies only to conversion code. See the edition notices and cite each source used.",
+  "license": "other-nc",
   "keywords": [
     "Gothic",
     "Text-Fabric",

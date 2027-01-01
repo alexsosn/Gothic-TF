@@ -6,9 +6,19 @@ Gothic linguistic corpora in [Text-Fabric](https://github.com/annotation/text-fa
 
 ## Status
 
-The UD conversion and token-level validation have passed CI, including the BHSA-inspired profile. Native PROIEL XML and Project Wulfila TEI converters pass independent conversion and reload CI; the combined research graph remains local. The standalone UD corpus release is independent of the web interface. See [releases](https://github.com/alexsosn/Gothic-TF/releases).
+Gothic-TF is one corpus with one GitHub release and one Zenodo snapshot per version. Every tag includes all three editions. The directories preserve different source terms and node inventories. The software license applies only to code.
 
-## Build locally
+| Edition | Dataset path | Data terms |
+| --- | --- | --- |
+| UD Gothic-PROIEL (default) | `tf/ud-1.0` | CC BY-NC-SA 3.0 |
+| PROIEL XML | `editions/tf/proiel` | CC BY-NC-SA 4.0 |
+| Project Wulfila | `editions/tf/wulfila` | Original noncommercial use and attribution conditions, see RIGHTS.md and original-xml |
+
+Install `text-fabric==13.1.0` and run `python check_corpus.py` to verify all three. Cite each edition used. No new license is granted for the combined contents. The merged experimental graph and facsimile images are excluded.
+
+Maintainers publish a single stable `vMAJOR.MINOR.PATCH` release from a tested main commit using the unified workflow archive and SHA256SUMS. Never publish per-edition tags. Keep the data in the tagged tree so the Zenodo GitHub integration archives the same editions.
+
+## Build locally from a Git clone
 
 ```sh
 python -m pip install -r requirements.txt
@@ -24,7 +34,7 @@ api = TF.load("word lemma upos dependency")
 F, E = api.F, api.E
 ```
 
-## Additional source-native graphs (local)
+## Optional local graphs with cross-edition links
 
 ```sh
 python convert_proiel.py --output local/proiel-1.0
@@ -35,7 +45,7 @@ PROIEL preserves 57,211 source tokens, including empty tokens, and 55,336 UD cor
 
 ## Text-Fabric browser
 
-Clone the repository (the validated TF dataset is included), then run `text-fabric alexsosn/Gothic-TF:clone` from a conventional Text-Fabric clone location (`~/github/alexsosn/Gothic-TF`). The app configuration is in `app/config.yaml`. The native dataset is published in [`tf/ud-1.0`](tf/ud-1.0).
+Clone the repository (the validated TF dataset is included), then run `text-fabric alexsosn/Gothic-TF:clone` from a conventional Text-Fabric clone location (`~/github/alexsosn/Gothic-TF`). The app configuration is in `app/config.yaml`. The default dataset is published in [`tf/ud-1.0`](tf/ud-1.0).
 
 See the [feature reference](docs/features.md) for BHSA-compatible aliases, original annotations and limitations.
 

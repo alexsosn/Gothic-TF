@@ -4,7 +4,7 @@ on:
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: gothic-build-${{ github.ref }}
   cancel-in-progress: true
@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - run: mkdir "$RUNNER_TEMP/previous" && mv tf/ud-1.0/*.tf "$RUNNER_TEMP/previous/"
       - run: python convert_ud.py
       - run: python validate_ud.py
       - run: python inspect_proiel.py
@@ -28,14 +29,21 @@ jobs:
           name: gothic-tf-ud
           path: tf/ud-1.0/
           if-no-files-found: error
-      - name: Publish validated TF features
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - name: Compare rebuilt UD with the release tree
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp docs/data-license.md tf/ud-1.0/LICENSE.md
-          git add tf/ud-1.0/*.tf tf/ud-1.0/LICENSE.md
-          if ! git diff --cached --quiet; then
-            git commit -m "Publish validated Gothic TF dataset"
-            git push origin HEAD:main
-          fi
+          python - <<'PY'
+          import pathlib, subprocess, re
+          root=pathlib.Path("tf/ud-1.0")
+          tracked=set(subprocess.check_output(["git","ls-files",str(root)],text=True).splitlines())
+          actual={p.as_posix() for p in root.glob("*.tf") if p.is_file() and not p.name.startswith(".")}
+          print("Tracked only:", sorted(tracked-actual))
+          print("Generated only:", sorted(actual-tracked))
+          # git ls-files may include cached TF internals; restrict to direct features.
+          tracked_features={p for p in tracked if p.endswith(".tf") and pathlib.Path(p).parent==root}
+          assert actual==tracked_features, (actual-tracked_features,tracked_features-actual)
+          def normalize(b):
+              return re.sub(rb"(?m)^@dateWritten=[^\r\n]*\r?$",b"@dateWritten=ignored",b)
+          for p in sorted(actual):
+              assert normalize(pathlib.Path(p).read_bytes())==normalize(subprocess.check_output(["git","show","HEAD:"+p])),p
+          print("Validated tracked TF payloads:",len(actual),"features; only dateWritten ignored")
+          PY

@@ -1,0 +1,184 @@
+@node
+@scope=local source-native conversion
+@sha256_dictionary_xml=6cf4b241c4d8fe4ef38eefa0256899e1d085e3fc915288825de27be5ff592986
+@sha256_edition_xml=ef5da62f5327d7acc88ccb78f3e8cca25fa242f18c9b5b9aa18791d032e68d86
+@sha256_grammar_xml=b244730d4352f3b66416e73095952514c60f3068e5fde8ad48adeaafedc83f0c
+@sha256_lemmas_xml=5622a69fab420ec533059afcf48236c2073a86797984a7492fe9dfced6feb044
+@sha256_tokens_xml=cf98ab057e5a4141ee9ca7701da518871f125b6299394db5feaad469263b6e85
+@source=Project Wulfila
+@valueType=str
+@writtenBy=Text-Fabric
+@dateWritten=2026-12-27T22:06:59+00:00Z
+
+227067	true
+227076	true
+227081	true
+227106	true
+227140	true
+227190	true
+227252	true
+227279	true
+227299	true
+227316	true
+227347	true
+227427	true
+true
+227442	true
+227511	true
+227522	true
+227531	true
+true
+227550	true
+227554	true
+227564	true
+227568	true
+227580	true
+227589	true
+227597	true
+227663	true
+227673	true
+227693	true
+227701	true
+true
+227712	true
+true
+227785	true
+227795	true
+227861	true
+227958	true
+true
+227971	true
+227978	true
+227986	true
+227989	true
+true
+228001	true
+228007	true
+228023	true
+228129	true
+228132	true
+228191	true
+228265	true
+228288	true
+228390	true
+228428	true
+228437	true
+228464	true
+true
+228473	true
+228512	true
+228543	true
+true
+228552	true
+228556	true
+228575	true
+228582	true
+228593	true
+true
+228603	true
+228605	true
+228619	true
+228662	true
+228674	true
+228679	true
+228683	true
+228703	true
+228713	true
+228717	true
+228749	true
+228763	true
+228772	true
+true
+228829	true
+228834	true
+228847	true
+228872	true
+228895	true
+true
+228924	true
+228958	true
+true
+228999	true
+true
+229007	true
+229036	true
+229065	true
+229067	true
+229070	true
+229105	true
+229120	true
+229132	true
+229170	true
+229186	true
+229193	true
+229222	true
+229236	true
+229256	true
+229281	true
+229286	true
+true
+229302	true
+229321	true
+true
+229326	true
+229328	true
+229330	true
+true
+229404	true
+229601	true
+229626	true
+true
+229693	true
+229699	true
+229719	true
+229735	true
+229769	true
+229820	true
+229833	true
+229838	true
+229840	true
+229851	true
+229855	true
+229860	true
+true
+229868	true
+true
+229871	true
+229900	true
+229925	true
+229982	true
+229986	true
+230018	true
+230035	true
+230040	true
+230074	true
+230080	true
+true
+230084	true
+230086	true
+230163	true
+230190	true
+true
+230219	true
+230224	true
+230233	true
+230253	true
+230296	true
+230353	true
+230380	true
+230429	true
+230440	true
+230517	true
+230544	true
+230557	true
+230559	true
+230563	true
+230588	true
+230620	true
+true
+230623	true
+230645	true
+230657	true
+230666	true
+230705	true
+230711	true
