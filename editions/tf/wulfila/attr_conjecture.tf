@@ -1,0 +1,117 @@
+@node
+@scope=local source-native conversion
+@sha256_dictionary_xml=6cf4b241c4d8fe4ef38eefa0256899e1d085e3fc915288825de27be5ff592986
+@sha256_edition_xml=ef5da62f5327d7acc88ccb78f3e8cca25fa242f18c9b5b9aa18791d032e68d86
+@sha256_grammar_xml=b244730d4352f3b66416e73095952514c60f3068e5fde8ad48adeaafedc83f0c
+@sha256_lemmas_xml=5622a69fab420ec533059afcf48236c2073a86797984a7492fe9dfced6feb044
+@sha256_tokens_xml=cf98ab057e5a4141ee9ca7701da518871f125b6299394db5feaad469263b6e85
+@source=Project Wulfila
+@valueType=str
+@writtenBy=Text-Fabric
+@dateWritten=2026-12-27T22:06:59+00:00Z
+
+92606	true
+92665	true
+92688	true
+92694	true
+92717	true
+92788	true
+92806	true
+92919	true
+93024	true
+93314	true
+93434	true
+93466	true
+93496	true
+93560	true
+93604	true
+93727	true
+93736	true
+93742	true
+93887	true
+94011	true
+94095	true
+94098	true
+94183	true
+94276	true
+94289	true
+94325	true
+94575	true
+94614	true
+true
+94735	true
+94864	true
+95222	true
+95370	true
+95386	true
+95802	true
+95870	true
+95903	true
+95943	true
+96139	true
+96213	true
+96233	true
+101582	true
+101596	true
+101598	true
+101600	true
+101612	true
+101632	true
+101665	true
+101689	true
+101700	true
+101705	true
+101710	true
+101755	true
+101762	true
+101767	true
+101795	true
+101812	true
+101818	true
+101827	true
+101855	true
+101858	true
+101861	true
+101864	true
+101947	true
+209022	true
+209080	true
+209103	true
+209109	true
+209131	true
+209200	true
+209219	true
+209329	true
+209430	true
+209724	true
+209846	true
+209879	true
+209909	true
+210015	true
+210136	true
+210145	true
+210151	true
+210295	true
+210416	true
+210500	true
+210503	true
+210586	true
+210677	true
+210690	true
+210725	true
+210973	true
+211012	true
+true
+211133	true
+211261	true
+211610	true
+211757	true
+211773	true
+212193	true
+212260	true
+212293	true
+212332	true
+212528	true
+212602	true
+212622	true
+226965	true

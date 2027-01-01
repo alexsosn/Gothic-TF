@@ -1,0 +1,359 @@
+@node
+@scope=local source-native conversion
+@sha256_dictionary_xml=6cf4b241c4d8fe4ef38eefa0256899e1d085e3fc915288825de27be5ff592986
+@sha256_edition_xml=ef5da62f5327d7acc88ccb78f3e8cca25fa242f18c9b5b9aa18791d032e68d86
+@sha256_grammar_xml=b244730d4352f3b66416e73095952514c60f3068e5fde8ad48adeaafedc83f0c
+@sha256_lemmas_xml=5622a69fab420ec533059afcf48236c2073a86797984a7492fe9dfced6feb044
+@sha256_tokens_xml=cf98ab057e5a4141ee9ca7701da518871f125b6299394db5feaad469263b6e85
+@source=Project Wulfila
+@valueType=str
+@writtenBy=Text-Fabric
+@dateWritten=2026-12-27T22:06:59+00:00Z
+
+92608	true
+92716	true
+92746	true
+92767	true
+92776	true
+92829	true
+92932	true
+92939	true
+92943	true
+true
+92971	true
+92987	true
+92990	true
+92992	true
+92994	true
+93036	true
+93098	true
+93109	true
+93148	true
+93177	true
+93196	true
+93292	true
+93305	true
+93336	true
+93414	true
+true
+93433	true
+93486	true
+93496	true
+93498	true
+93517	true
+93528	true
+93613	true
+93632	true
+93652	true
+93724	true
+93747	true
+93787	true
+93855	true
+93862	true
+93864	true
+93962	true
+93972	true
+93979	true
+93996	true
+94042	true
+94063	true
+94074	true
+94077	true
+94115	true
+94117	true
+94124	true
+94131	true
+true
+94135	true
+94140	true
+94149	true
+94159	true
+94192	true
+94214	true
+94220	true
+94232	true
+94237	true
+94252	true
+94255	true
+94268	true
+94270	true
+94276	true
+94283	true
+true
+94289	true
+94291	true
+true
+94297	true
+94316	true
+true
+94321	true
+94326	true
+true
+94369	true
+94376	true
+94388	true
+94413	true
+94455	true
+94465	true
+94483	true
+94495	true
+94517	true
+94526	true
+94533	true
+94535	true
+94548	true
+94554	true
+94570	true
+94572	true
+true
+94594	true
+94610	true
+94617	true
+94627	true
+94633	true
+94635	true
+94647	true
+94687	true
+94695	true
+94734	true
+94738	true
+true
+94746	true
+94795	true
+94834	true
+94839	true
+94846	true
+94852	true
+94866	true
+94874	true
+94877	true
+94948	true
+95000	true
+95012	true
+95018	true
+95053	true
+95091	true
+95111	true
+95123	true
+95166	true
+95208	true
+95217	true
+95221	true
+95223	true
+95239	true
+95297	true
+95306	true
+95308	true
+true
+95329	true
+true
+true
+95356	true
+95370	true
+95385	true
+95411	true
+95426	true
+95431	true
+95450	true
+95533	true
+95557	true
+95561	true
+95588	true
+95595	true
+95607	true
+true
+95615	true
+95627	true
+95658	true
+95684	true
+95771	true
+true
+95774	true
+95802	true
+95860	true
+95862	true
+true
+95902	true
+95971	true
+95982	true
+96016	true
+96024	true
+96047	true
+96110	true
+96137	true
+96179	true
+96199	true
+209024	true
+209130	true
+209159	true
+209179	true
+209187	true
+209241	true
+209342	true
+209348	true
+209352	true
+true
+209380	true
+209382	true
+209394	true
+209397	true
+209399	true
+209401	true
+209442	true
+209504	true
+209515	true
+209555	true
+209584	true
+209603	true
+209700	true
+209715	true
+209746	true
+209826	true
+true
+209845	true
+209899	true
+209909	true
+209911	true
+209930	true
+209941	true
+210024	true
+210043	true
+210062	true
+210133	true
+210156	true
+210196	true
+210264	true
+210270	true
+210272	true
+210368	true
+210378	true
+210385	true
+210401	true
+210447	true
+210468	true
+210479	true
+210482	true
+210520	true
+210522	true
+210529	true
+210534	true
+true
+210538	true
+210552	true
+210562	true
+210595	true
+210616	true
+210621	true
+210633	true
+210638	true
+210653	true
+210656	true
+210669	true
+210671	true
+210677	true
+210684	true
+true
+210690	true
+210692	true
+true
+210698	true
+210717	true
+210721	true
+210726	true
+true
+210768	true
+210775	true
+210787	true
+210812	true
+210854	true
+210864	true
+210882	true
+210894	true
+210925	true
+210932	true
+210934	true
+210947	true
+210953	true
+210968	true
+210970	true
+true
+210992	true
+211008	true
+211015	true
+211025	true
+211031	true
+211033	true
+211045	true
+211085	true
+211093	true
+211132	true
+211136	true
+true
+211144	true
+211193	true
+211232	true
+211238	true
+211245	true
+211251	true
+211263	true
+211271	true
+211274	true
+211344	true
+211393	true
+211405	true
+211410	true
+211445	true
+211483	true
+211502	true
+211514	true
+211556	true
+211597	true
+211606	true
+211609	true
+211611	true
+211627	true
+211684	true
+211693	true
+211695	true
+true
+211716	true
+true
+true
+211743	true
+211757	true
+211772	true
+211798	true
+211812	true
+211817	true
+211837	true
+211920	true
+211944	true
+211948	true
+211974	true
+211981	true
+211993	true
+true
+212003	true
+212017	true
+212050	true
+212076	true
+212164	true
+true
+212167	true
+212193	true
+212251	true
+212253	true
+true
+212292	true
+212360	true
+212371	true
+212395	true
+212405	true
+212413	true
+212436	true
+212499	true
+212526	true
+212568	true
+212588	true
+227012	true
+227041	true

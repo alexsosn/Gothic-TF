@@ -39,3 +39,7 @@ Both source-native graphs passed independent conversion, reload and inventory CI
 ## Wulfila source-native packaging policy
 
 Prepare a standalone source-preserving TF package under the original Project Wulfila noncommercial-use and attribution conditions, without relicensing the scientific annotations. The conversion changes the technical representation, not the source readings or analyses. Retain the original source URLs, snapshot hashes, copyright notices, TEI header and bibliographic credits. Keep derived normalization and cross-corpus bridges separate from the source-native release. The project's consent to distribution of the converted representation has not been independently confirmed; document that distinction and do not claim endorsement. The mixed-license research graph remains a separate local build.
+
+## Unified distribution from v1.1.0
+
+One tagged Gothic-TF distribution contains all three Gothic editions. Earlier packaging notes describe the separate prototypes. UD retains CC BY-NC-SA 3.0, PROIEL retains CC BY-NC-SA 4.0, and the unchanged Wulfila source conversion retains its original terms, notices and XML. See editions/tf/proiel/LICENSE.md and editions/tf/wulfila/RIGHTS.md. These notices apply independently. Greek datasets, facsimile images and the mixed research graph are excluded.
